@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endüstri Sosyolojisi | 7. Hafta: Çalışma Hayatında Çağdaş Kuramlar</title>
+    <!-- Google Fonts: Başlıklar için Lora, gövde metni için Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Değişkenleri ve Tema Tanımları */
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F1EFEA;
+            --bg-accent-soft: #EEF2FF;
+            --text-primary: #1E293B;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --accent-primary: #3730A3;
+            --accent-secondary: #4F46E5;
+            --accent-warm: #B45309;
+            --accent-warm-bg: #FEF3C7;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --font-serif: 'Lora', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --base-font-size: 16.5px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #283548;
+            --bg-accent-soft: #1E1B4B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --accent-primary: #818CF8;
+            --accent-secondary: #6366F1;
+            --accent-warm: #FBBF24;
+            --accent-warm-bg: rgba(245, 158, 11, 0.12);
+            --border-color: #334155;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Temel Sıfırlama ve Tipografi */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: var(--font-serif);
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        /* Üst Okuma İlerleme Çubuğu */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-secondary), #EC4899);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Üst Gezinme Çubuğu (Navbar) */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-color: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        [data-theme="dark"] .navbar {
+            background-color: rgba(15, 23, 42, 0.88);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            min-width: 0;
+        }
+
+        .nav-badge {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .nav-badge {
+            color: #0F172A;
+        }
+
+        .nav-title-text {
+            font-weight: 700;
+            font-size: 0.92rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.45rem 0.65rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn.primary-pill {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            border-color: var(--accent-primary);
+        }
+
+        [data-theme="dark"] .icon-btn.primary-pill {
+            color: #0F172A;
+        }
+
+        .icon-btn.primary-pill:hover {
+            opacity: 0.92;
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .icon-btn.primary-pill:hover {
+            color: #0F172A;
+        }
+
+        /* Mobil Çekmece Menü (Drawer) */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 85%;
+            max-width: 320px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            z-index: 1200;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 1.25rem;
+            overflow-y: auto;
+        }
+
+        .drawer-panel.open {
+            transform: translateX(0);
+        }
+
+        /* Ana Yerleşim Düzeni (Masaüstü Yan Menü + İçerik) */
+        .layout-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .layout-wrapper {
+                grid-template-columns: 270px 1fr;
+                padding-top: 2.25rem;
+            }
+            .mobile-only-btn {
+                display: none !important;
+            }
+        }
+
+        /* Masaüstü Sabit İçindekiler Menüsü */
+        .desktop-sidebar {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-sidebar {
+                display: block;
+                position: sticky;
+                top: 84px;
+                height: calc(100vh - 104px);
+                overflow-y: auto;
+                padding-right: 0.5rem;
+            }
+        }
+
+        .toc-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+
+        .toc-link:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .toc-link.active {
+            background-color: var(--bg-accent-soft);
+            color: var(--accent-primary);
+            font-weight: 600;
+            border-left-color: var(--accent-primary);
+        }
+
+        /* Hero Başlık Alanı */
+        .hero-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .hero-card {
+                padding: 2.75rem 2.5rem;
+            }
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), #EC4899);
+        }
+
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 2.35rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .intro-lead {
+            font-size: 1.02rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Bölüm Kartları ve Tipografik Akış */
+        .content-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 84px;
+        }
+
+        .section-header {
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-number {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .subsection-title {
+            font-size: 1.22rem;
+            font-weight: 700;
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            color: var(--text-primary);
+        }
+
+        /* Kavram Vurgulama (Tooltip / Tıklanabilir Kavramlar) */
+        .concept-term {
+            font-weight: 700;
+            color: var(--accent-primary);
+            background-color: var(--bg-accent-soft);
+            padding: 0.08rem 0.38rem;
+            border-radius: 5px;
+            cursor: pointer;
+            border-bottom: 1.5px dashed var(--accent-primary);
+            transition: all 0.15s ease;
+        }
+
+        .concept-term:hover {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .concept-term:hover {
+            color: #0F172A;
+        }
+
+        /* Zeynep'in 24 Saati - Etkileşimli Vaka Zaman Çizelgesi */
+        .case-banner {
+            background: linear-gradient(135deg, var(--bg-accent-soft), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+            margin: 1.75rem 0;
+            border-left: 2.5px solid var(--accent-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .timeline-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.05rem;
+            top: 1.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--accent-secondary);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--accent-secondary);
+        }
+
+        .timeline-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            background-color: var(--bg-accent-soft);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-scene-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .reveal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.4rem;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .reveal-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .reveal-btn.active {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            border-color: var(--accent-primary);
+        }
+
+        [data-theme="dark"] .reveal-btn.active {
+            color: #0F172A;
+        }
+
+        .theory-reveal-box {
+            display: none;
+            margin-top: 0.85rem;
+            padding: 0.9rem 1rem;
+            background-color: var(--bg-accent-soft);
+            border-left: 3.5px solid var(--accent-primary);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .theory-reveal-box.open {
+            display: block;
+        }
+
+        /* Kutu İçi Bilgi Notları (Callout Boxes) */
+        .info-callout {
+            background-color: var(--accent-warm-bg);
+            border: 1px solid rgba(180, 83, 9, 0.25);
+            border-left: 4px solid var(--accent-warm);
+            border-radius: 12px;
+            padding: 1.35rem 1.4rem;
+            margin: 1.75rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-callout-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--accent-warm);
+            margin-bottom: 0.6rem;
+        }
+
+        .info-callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Kavram Madde Listeleri */
+        .styled-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin: 1rem 0 1.4rem;
+        }
+
+        .styled-list li {
+            position: relative;
+            padding-left: 1.35rem;
+        }
+
+        .styled-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0.2rem;
+            top: -0.05rem;
+            color: var(--accent-primary);
+            font-weight: 900;
+            font-size: 1.25rem;
+        }
+
+        /* Kültür & Sanat Öneri Kartları */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .media-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .media-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .media-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .media-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .media-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Etkileşimli Tartışma Soruları */
+        .discussion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .question-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-header {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            margin-bottom: 0.85rem;
+        }
+
+        .q-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.15rem;
+        }
+
+        [data-theme="dark"] .q-number {
+            color: #0F172A;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .q-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .note-textarea {
+            width: 100%;
+            min-height: 82px;
+            padding: 0.75rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        .note-textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .save-status {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Kaynakça ve Gelecek Hafta Notu */
+        .bib-group {
+            margin-bottom: 1.35rem;
+        }
+
+        .bib-group-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .bib-list {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .bib-list li {
+            margin-bottom: 0.4rem;
+            padding-left: 1.25rem;
+            text-indent: -1.25rem;
+        }
+
+        .next-week-box {
+            margin-top: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #FFFFFF;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        [data-theme="dark"] .next-week-box {
+            color: #0F172A;
+        }
+
+        .next-week-box p {
+            color: inherit;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* Kavram Sözlüğü & Kendini Test Et Modalı */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 1300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 1.15rem 1.4rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem 1.4rem;
+            background-color: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-secondary);
+            color: var(--accent-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .modal-body {
+            padding: 1.4rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.65rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .glossary-item {
+            padding: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            background-color: var(--bg-primary);
+        }
+
+        .glossary-term-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .glossary-term-title {
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-size: 1rem;
+        }
+
+        .glossary-theorist {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        /* Flashcard / Mini Quiz Stilleri */
+        .flashcard-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem 1.35rem;
+            text-align: center;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .flashcard-answer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .flashcard-answer.visible {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        /* Yukarı Çık Butonu */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.2s ease;
+            z-index: 800;
+        }
+
+        [data-theme="dark"] .scroll-top-btn {
+            color: #0F172A;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Yazdırma (Print) Desteği */
+        @media print {
+            .navbar, .desktop-sidebar, .scroll-top-btn, .reveal-btn, .q-actions, .note-textarea, .save-status {
+                display: none !important;
+            }
+            .theory-reveal-box {
+                display: block !important;
+            }
+            body {
+                background: #FFFFFF;
+                color: #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Okuma İlerleme Çubuğu -->
+    <div class="progress-container" aria-hidden="true">
+        <div class="progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
+                <button class="icon-btn mobile-only-btn" id="openDrawerBtn" aria-label="İçindekiler Menüsünü Aç" title="İçindekiler">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <a href="#top" class="nav-brand">
+                    <span class="nav-badge">7. Hafta</span>
+                    <span class="nav-title-text">Endüstri Sosyolojisi</span>
+                </a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="icon-btn primary-pill" id="openGlossaryBtn" title="Kavram Sözlüğü ve Kendini Test Et">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Kavramlar</span>
+                </button>
+                <button class="icon-btn" id="fontDecreaseBtn" aria-label="Yazı Boyutunu Küçült" title="Yazıyı Küçült">A-</button>
+                <button class="icon-btn" id="fontIncreaseBtn" aria-label="Yazı Boyutunu Büyült" title="Yazıyı Büyült">A+</button>
+                <button class="icon-btn" id="themeToggleBtn" aria-label="Karanlık / Aydınlık Mod Değiştir" title="Tema Değiştir">
+                    <svg id="sunIcon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobil İçindekiler Çekmecesi -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer-panel" id="drawerPanel" aria-label="Mobil İçindekiler Menüsü">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+            <span style="font-weight: 700; font-size: 0.95rem;">Ders Bölümleri</span>
+            <button class="icon-btn" id="closeDrawerBtn" aria-label="Menüyü Kapat">✕</button>
+        </div>
+        <nav>
+            <ul class="toc-list" id="mobileTocList"></ul>
+        </nav>
+    </aside>
+
+    <!-- Ana İçerik Düzeni -->
+    <div class="layout-wrapper" id="top">
+        <!-- Masaüstü Yan Menü -->
+        <aside class="desktop-sidebar" aria-label="İçindekiler">
+            <div class="toc-title">İçindekiler</div>
+            <nav>
+                <ul class="toc-list" id="desktopTocList"></ul>
+            </nav>
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <button class="icon-btn" style="width: 100%; justify-content: center;" onclick="openGlossaryModal('quiz')">
+                    🎯 Kendini Test Et
+                </button>
+            </div>
+        </aside>
+
+        <!-- Ana Ders Notu Akışı -->
+        <main>
+            <!-- Kapak / Başlık Kartı -->
+            <div class="hero-card">
+                <div class="course-meta">
+                    <span>ENDÜSTRİ SOSYOLOJİSİ</span>
+                    <span>•</span>
+                    <span>Ders Notları</span>
+                    <span>•</span>
+                    <span>İnsan Kaynakları Yönetimi Bölümü</span>
+                </div>
+                <h1 class="hero-title">7. Hafta: Tarih ve Kuram III — Çalışma Hayatında Çağdaş Kuramlar</h1>
+                <div class="hero-subtitle">Tarih ve Kuram III — Çalışma Hayatında Çağdaş Kuramlar</div>
+                <p class="intro-lead" style="margin-bottom: 0;">
+                    Geçen iki haftada Marx, Durkheim ve Weber'i konuştuk. Bu üç isim, sanayi çağının kaba, görünür sorunlarına (fabrika, sömürü, bürokrasi) bakıyordu. Ama bugünün çalışma hayatı çok daha karmaşık ve görünmez hale geldi: artık kimse bize doğrudan "fazla mesai yap" demiyor, ama biz yine de akşam 11'de e-postalara bakıyoruz. Kimse bize "gülümse" diye emretmiyor, ama biz yine de müşteriye içten gelmeyen bir gülümsemeyi "doğal" gösteriyoruz. Bu hafta, işte bu görünmez, ince, gündelik iktidar biçimlerini deşifre eden çağdaş kuramlara bakacağız.
+                </p>
+            </div>
+
+            <!-- BÖLÜM 1 -->
+            <section class="content-section" id="bolum-1" data-toc="1. Giriş Vakası: Zeynep'in 24 Saati">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 01</span>
+                    <h2 class="section-title">1. Giriş için Başlangıç Vakası: "Zeynep'in Harika (!) Bir Günü"</h2>
+                </div>
+
+                <div class="case-banner">
+                    <h3 class="subsection-title" style="margin-top: 0;">"Kendi Hayatının CEO'su" Bir Çalışanın 24 Saati</h3>
+                    <p style="margin-bottom: 0;">
+                        Tanıştıralım: Zeynep, 29 yaşında, yeni nesil bir dijital ajansın "Müşteri Deneyimi Lideri". Dışarıdan bakıldığında tam bir modern başarı hikâyesi. Sabah saat 07:00'de uyanıyor; önce eşinin ve çocuğunun kahvaltısını hazırlayıp evi toparlıyor, ardından bilgisayarının başına geçiyor.
+                    </p>
+                </div>
+
+                <p>Gün içinde Zeynep'in yaşadığı şu beş sahneye yakından bakalım (her sahnenin altındaki butona tıklayarak hangi kuramın bu durumu açıkladığını kontrol edebilirsiniz):</p>
+
+                <div class="timeline">
+                    <!-- Sahne 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-time">⏰ Sabah 09:30</span>
+                        <h4 class="timeline-scene-title">Kamera Açık Toplantı</h4>
+                        <p>Zeynep gece pek uyuyamamış ve çok yorgun. Ama Zoom toplantısı başlar başlamaz yüzüne geniş bir gülümseme yerleştiriyor, ses tonunu neşeli ve enerjik tutuyor. Şirket kültürü gereği her zaman "pozitif ve ilham verici" görünmek zorunda.</p>
+                        <button class="reveal-btn" onclick="toggleReveal(this)">
+                            <span>🔍 Hangi Kuram Açıklıyor?</span>
+                        </button>
+                        <div class="theory-reveal-box">
+                            <strong>Arlie Hochschild (Duygusal Emek):</strong> Sabah toplantısındaki o yorgun ama mecburi gülümsemeye <em>duygusal emek</em> adını verir.
+                        </div>
+                    </div>
+
+                    <!-- Sahne 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-time">⏰ Öğle 12:30</span>
+                        <h4 class="timeline-scene-title">Yeni Uzman Seçimi</h4>
+                        <p>Ekibe yeni bir uzman alınacak. Zeynep ve yöneticisi iki aday arasında kalıyor. İkisi de teknik olarak çok başarılı. Ama yöneticisi "İkinci aday çok yetenekli ama bizim ekibin enerjisine, espri anlayışına pek uymaz gibi; birinci aday sanki bizden biri" diyor ve birinci adayı seçiyorlar.</p>
+                        <button class="reveal-btn" onclick="toggleReveal(this)">
+                            <span>🔍 Hangi Kuram Açıklıyor?</span>
+                        </button>
+                        <div class="theory-reveal-box">
+                            <strong>Pierre Bourdieu (Habitus ve Kültürel Sermaye):</strong> Mülakatta "bizden biri" denilerek seçilen adayın ardında teknik yetenekten çok sınıfsal bir uyumun (<em>habitus</em> ve <em>kültürel sermaye</em>) yattığını gösterir.
+                        </div>
+                    </div>
+
+                    <!-- Sahne 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-time">⏰ İkindi 16:00</span>
+                        <h4 class="timeline-scene-title">"Esnek" Sözleşme</h4>
+                        <p>Zeynep aslında kadrolu değil; ajansla "proje bazlı ve esnek" bir sözleşmesi var. Ajans bunu "Kendi zamanının patronusun, özgürsün!" diye sunuyor. Ama işler azaldığında geliri düşüyor, kıdem tazminatı ya da özel sağlık sigortası yok.</p>
+                        <button class="reveal-btn" onclick="toggleReveal(this)">
+                            <span>🔍 Hangi Kuram Açıklıyor?</span>
+                        </button>
+                        <div class="theory-reveal-box">
+                            <strong>Zygmunt Bauman ve Ulrich Beck (Akışkan İstihdam ve Risk Toplumu):</strong> Zeynep'e "özgürlük" diye sunulan esnek sözleşmenin aslında şirketin tüm riskleri çalışanın sırtına yıkması (<em>akışkan istihdam</em> ve <em>risk toplumu</em>) olduğunu söyler.
+                        </div>
+                    </div>
+
+                    <!-- Sahne 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-time">⏰ Akşam 19:00</span>
+                        <h4 class="timeline-scene-title">İkinci Vardiya</h4>
+                        <p>Mesai bitiyor ama Zeynep için iş bitmiyor. Akşam yemeği, bulaşıklar, çocuğun ödevleri derken saat 22:00 oluyor. Eşi tüm gün ofiste çalıştığı için "çok yorgun" olduğunu söyleyip dinlenmeye çekiliyor.</p>
+                        <button class="reveal-btn" onclick="toggleReveal(this)">
+                            <span>🔍 Hangi Kuram Açıklıyor?</span>
+                        </button>
+                        <div class="theory-reveal-box">
+                            <strong>Feminist Kuram (Ücretsiz Ev İçi Emek):</strong> Zeynep'in sabah 07:00'de ve akşam 19:00'da yaptığı ama hiç "iş" sayılmayan ücretsiz ev içi emeğine dikkat çeker.
+                        </div>
+                    </div>
+
+                    <!-- Sahne 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-time">⏰ Gece 23:30</span>
+                        <h4 class="timeline-scene-title">Pazarlama ve Özgür Seçim</h4>
+                        <p>Zeynep yatağa girmeden önce yarınki sunumu tekrar gözden geçiriyor, üzerine bir de kendi parasıyla aldığı online eğitimden bir modül izliyor. Kimse ona bunu yapmasını söylemedi. Hatta telefonunu eline alıp açık laptopunun fotoğrafını çekiyor ve LinkedIn'de paylaşıyor: "Gelişim hiç bitmez! Kendi kariyerinin CEO'su ol! #Hustle"</p>
+                        <button class="reveal-btn" onclick="toggleReveal(this)">
+                            <span>🔍 Hangi Kuram Açıklıyor?</span>
+                        </button>
+                        <div class="theory-reveal-box">
+                            <strong>Michel Foucault (Kendi Kendinin Girişimcisi):</strong> Gece 23:30'da kendi isteğiyle çalışan ve bunu gururla paylaşan Zeynep'e bakıp gülümser: Modern iktidar artık emir vermez; insanı kendi kendinin girişimcisi olmaya ikna ederek ona kendi kendini yönettirir.
+                        </div>
+                    </div>
+                </div>
+
+                <p>Şimdi bir İK'cı gözüyle durup düşünelim: Zeynep'e kimse bağırmadı, kimse ona zorla fazla mesai yaptırmadı, kapıda bekleyen bir ustabaşı yoktu. Aksine Zeynep son derece "özgür" ve "mutlu" görünüyor. Peki gerçekten öyle mi?</p>
+
+                <p>Bu hafta tanışacağımız çağdaş kuramcılar, Zeynep'in günündeki o görünmez mekanizmaları tek tek deşifre ediyor:</p>
+
+                <ul class="styled-list">
+                    <li><strong>Feminist Kuram</strong>, Zeynep'in sabah 07:00'de ve akşam 19:00'da yaptığı ama hiç "iş" sayılmayan ücretsiz ev içi emeğine dikkat çeker.</li>
+                    <li><strong>Arlie Hochschild</strong>, sabah toplantısındaki o yorgun ama mecburi gülümsemeye duygusal emek adını verir.</li>
+                    <li><strong>Pierre Bourdieu</strong>, mülakatta "bizden biri" denilerek seçilen adayın ardında teknik yetenekten çok sınıfsal bir uyumun (habitus ve kültürel sermaye) yattığını gösterir.</li>
+                    <li><strong>Zygmunt Bauman ve Ulrich Beck</strong>, Zeynep'e "özgürlük" diye sunulan esnek sözleşmenin aslında şirketin tüm riskleri çalışanın sırtına yıkması (akışkan istihdam ve risk toplumu) olduğunu söyler.</li>
+                    <li><strong>Michel Foucault</strong> ise gece 23:30'da kendi isteğiyle çalışan ve bunu gururla paylaşan Zeynep'e bakıp gülümser: Modern iktidar artık emir vermez; insanı kendi kendinin girişimcisi olmaya ikna ederek ona kendi kendini yönettirir.</li>
+                </ul>
+
+                <p>Gelin, modern ofislerin bu görünmez iplerini birlikte inceleyelim.</p>
+            </section>
+
+            <!-- BÖLÜM 2 -->
+            <section class="content-section" id="bolum-2" data-toc="2. Feminist Kuram: Görünmeyen Emek">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 02</span>
+                    <h2 class="section-title">2. Feminist Kuram: Görünmeyen Emek ve Toplumsal Cinsiyet</h2>
+                </div>
+
+                <h3 class="subsection-title">2.1. Çalışma Sosyolojisinin Gördüğü, Görmediği Emek</h3>
+                <p>
+                    Geleneksel çalışma sosyolojisi, uzun süre "çalışma" derken aklına hep aynı şeyi getirmiştir: bir fabrikada, bir ofiste, ücret karşılığında yapılan iş. Ama feminist sosyologlar önemli bir soru sormuştur: peki o işçinin evine döndüğünde kim yemeği pişiriyor, kim çocuğa bakıyor, kim evi temizliyor? Bu sorunun cevabı çoğunlukla kadındır ve bu emek, çoğu zaman hiç "iş" olarak sayılmaz — çünkü karşılığında ücret ödenmez, bir bordroya yazılmaz, milli gelire dahil edilmez. Feminist kuramcılar buna <span class="concept-term" onclick="openConceptDetail('ev-ici-emek')">ev içi emek (domestic labor)</span> ve <span class="concept-term" onclick="openConceptDetail('ev-ici-emek')">bakım emeği (care work)</span> der.
+                </p>
+                <p>
+                    İtalyan feminist Silvia Federici'nin önemli bir tespiti şudur: kapitalizm, aslında bu ücretsiz ev içi emek üzerine kuruludur. Bir işçinin her gün dinlenmiş, doyurulmuş, temiz kıyafetlerle işe gidebilmesi için birinin (genelde bir kadının) bu "görünmez" işi yapması gerekir. Yani fabrikadaki ücretli emeğin arkasında, hep evdeki ücretsiz emek durur — ama bu emek görünmez olduğu için, hiç "gerçek iş" sayılmaz, hiç ücretlendirilmez, hiç emeklilik hakkı doğurmaz. Federici bu yüzden, ev kadınlarına da ücret ödenmesi gerektiğini savunan bir hareketin de öncülerindendir.
+                </p>
+
+                <h3 class="subsection-title">2.2. Cam Tavan, Cam Asansör, Yapışkan Zemin: Kadınlar İş Hayatında Nerede Takılıyor?</h3>
+                <p>
+                    Feminist çalışma sosyolojisi, kadınların iş hayatında karşılaştığı görünmez engelleri tarif etmek için birkaç güçlü metafor geliştirmiştir. Bunları anlamak için önce şunu düşünelim: bir kadın işe girer, iyi çalışır, ama bir noktadan sonra ilerleyemez. Neden? Cevap, bu üç kavramda saklıdır.
+                </p>
+
+                <ul class="styled-list">
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('cam-tavan')">Cam tavan (glass ceiling)</span>: Kadının üst yönetime doğru yükselirken çarptığı, gözle görülmeyen ama gerçekten var olan bir sınırdır. Kadın, kâğıt üzerinde terfi alabilecek durumdadır, ama bir noktadan sonra (genelde en tepeye yakın kademelerde) ilerlemesi tuhaf bir şekilde durur.
+                    </li>
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('cam-asansor')">Cam asansör (glass escalator)</span>: Bunun ilginç bir tersi vardır — kadınların yoğun olduğu mesleklerde (hemşirelik, ilköğretim öğretmenliği gibi) çalışan erkekler, sanki görünmez bir asansöre binmiş gibi, kadın meslektaşlarından daha hızlı yönetici pozisyonlarına yükselir.
+                    </li>
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('yapiskan-zemin')">Yapışkan zemin (sticky floor)</span>: Bazı kadınlar cam tavana hiç yaklaşamaz bile; düşük ücretli, düşük statülü işlerde âdeta yapışıp kalır, yükselme fırsatı bile bulamazlar. Bir süpermarkette kasiyerlik yapan bir kadının, yıllar geçse de hâlâ aynı pozisyonda kalması buna örnektir.
+                    </li>
+                </ul>
+
+                <p>
+                    Bu üç kavram birlikte düşünüldüğünde, iş hayatındaki eşitsizliğin tek bir noktada değil, kariyerin her aşamasında (girişte, ortada, tepede) farklı biçimlerde ortaya çıktığını görürüz. Bir İK biriminin "biz kadın-erkek eşit ücret veriyoruz" demesi yeterli değildir; kimin hangi pozisyonlara aday gösterildiğine, kimin "potansiyel lider" olarak görüldüğüne de bakmak gerekir.
+                </p>
+            </section>
+
+            <!-- BÖLÜM 3 -->
+            <section class="content-section" id="bolum-3" data-toc="3. Foucaultcu Kuram: Görünmeyen İktidar">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 03</span>
+                    <h2 class="section-title">3. Foucaultcu Kuram: Görünmeyen İktidar ve Kendi Kendinin Girişimcisi Özne</h2>
+                </div>
+
+                <h3 class="subsection-title">3.1. Foucault'ya Göre İktidar Nasıl Çalışır?</h3>
+                <p>
+                    Fransız düşünür Michel Foucault, iktidar denince aklımıza gelen klasik resmi tersine çevirir. Çoğumuz iktidarı şöyle düşünürüz: yukarıda bir kral, bir patron, bir devlet vardır; o, emirler verir, biz de ya itaat ederiz ya da direniriz. Foucault'ya göre modern iktidar böyle çalışmaz. Modern iktidar, bize dışarıdan emir vermek yerine, bizim nasıl düşündüğümüzü, nasıl davrandığımızı, hatta kendimizi nasıl gördüğümüzü şekillendirir. Yani iktidar artık sadece "yapma!" demez; bizi belirli bir şekilde "olmaya" yönlendirir — ve biz bunu çoğu zaman kendi özgür seçimimiz sanırız.
+                </p>
+                <p>
+                    Foucault bunu anlatmak için ünlü bir örnek kullanır: <span class="concept-term" onclick="openConceptDetail('panoptikon')">Panoptikon</span>. Bu, 18. yüzyılda tasarlanmış bir hapishane modelidir. Hücreler dairesel biçimde, ortadaki bir gözetleme kulesinin çevresine dizilmiştir. Mahkûmlar, gözetmenin kendilerine o anda bakıp bakmadığını bilemezler — çünkü kule öyle tasarlanmıştır ki, içeriden dışarısı görülmez. Bunun sonucu ilginçtir: mahkûm, izlenip izlenmediğinden emin olmadığı için, sanki her an izleniyormuş gibi davranmaya başlar. Zamanla, dışarıdan bir gözetmene bile ihtiyaç kalmaz — mahkûm kendi kendini gözetler, kendi kendinin gardiyanı haline gelir. Foucault, modern toplumun (okullar, hastaneler, fabrikalar, ordular) hep bu mantıkla, insanları "uysal bedenlere" (docile bodies) — yani kolayca yönetilebilen, kendi kendini disipline eden bedenlere — dönüştürdüğünü söyler.
+                </p>
+
+                <h3 class="subsection-title">3.2. Neoliberalizm ve "Kendi Kendinin Girişimcisi" Olmak</h3>
+                <p>
+                    Foucault, geç dönem çalışmalarında bu fikri neoliberalizme uygular ve <span class="concept-term" onclick="openConceptDetail('yonetimsellik')">yönetimsellik (governmentality)</span> adını verdiği bir kavram geliştirir: bu, iktidarın bireyleri doğrudan zorlamak yerine, onların kendi davranışlarını nasıl "yönettiğini" şekillendirerek işlediği bir yöntemdir. Foucault'ya göre neoliberalizmde birey artık sadece emeğini satan bir işçi olarak görülmez; kendisi bir tür şirket, bir tür sermaye olarak yeniden tanımlanır. Buna <em>homo economicus</em> (ekonomik insan) ya da <span class="concept-term" onclick="openConceptDetail('kendi-girisimcisi')">"kendi kendisinin girişimcisi"</span> denir.
+                </p>
+                <p>
+                    Bunu somutlaştıralım. Eskiden bir işçi, "ben bir fabrikada çalışıyorum, patronum bana ücret ödüyor" derdi — kendini patrondan ayrı, bağımlı bir konumda görürdü. Bugün ise pek çok kişi kendini şöyle tanımlar: "Ben kendi kariyerimin CEO'suyum", "kendi markamı yönetiyorum", "kendime yatırım yapıyorum". Dikkat ederseniz burada kişi, kendini bir işçi değil, kendi başına bir şirket gibi görüyor. Kendi becerileri, deneyimi, hatta görünüşü ve kişiliği, yönetmesi ve büyütmesi gereken bir "beşeri sermayeye" (human capital) dönüşüyor. Bu, çok özgürleştirici bir söylem gibi görünür — "kendi patronun sen olabilirsin" der — ama Foucault'nun asıl gösterdiği şey, bu söylemin, bireyi kendi sömürüsünü kendi isteğiyle üstlenmeye ikna eden çok etkili bir yöntem olduğudur.
+                </p>
+
+                <h3 class="subsection-title">3.3. İKY Bağlantısı: "Kendi Markanı Yönet" Söylemi Aslında Ne Yapıyor?</h3>
+                <p>
+                    Bugünün İKY dünyasında sıkça duyduğumuz "kendi kariyerinin CEO'su ol", "kişisel markanı inşa et", "sürekli kendini güncelle" (upskilling/reskilling) gibi söylemler, ilk bakışta çalışanı güçlendiren, ona özerklik veren cümleler gibi görünür. Foucaultcu bir gözle bakıldığında ise bu söylemlerin farklı bir işlevi de vardır: şirket artık çalışanına "sen kendini geliştirmek zorundasın" diye emretmez; bunun yerine, çalışanın kendi isteğiyle, mesai dışında, kendi parasıyla kurslara gitmesini, kendi zamanında yeni beceriler öğrenmesini "kendi kariyerine yatırım" olarak sunar. Sonuç olarak şirket, çalışanın kendini geliştirmesinin sorumluluğunu ve maliyetini çalışanın üzerine yıkarken, çalışan bunu bir baskı değil, kendi özgür tercihi olarak yaşar. İşte pazar gecesi laptop fotoğrafı tam da budur: kimse o kişiye çalışmasını emretmemiştir; o kişi, kendi kendini bir "girişim" olarak görmeyi öyle içselleştirmiştir ki, dinlenmek yerine çalışmayı kendi özgür seçimi sanır.
+                </p>
+
+                <h3 class="subsection-title">3.4. Panoptikon'un Dijitalleşmesi: Fabrikadan Bossware'e</h3>
+                <p>
+                    Foucault'nun panoptikon fikri, çalışma tarihinde sürekli yeni biçimler almıştır. Sanayi Devrimi'nde fabrika ustabaşısı işçileri fiziksel olarak gözetlerdi. 20. yüzyılda açık ofis düzeni yaygınlaştı — herkesin birbirini görebildiği, yöneticinin camlı bir odadan herkesi izleyebildiği bir mekân tasarımı, aslında panoptik mantığın mimariye yansımasıydı. Bugün ise bu gözetim dijitalleşti: uzaktan çalışan pek çok kişinin bilgisayarına, ekranını periyodik olarak fotoğraflayan, klavye ve fare hareketlerini kaydeden, hangi uygulamalarda ne kadar süre geçirdiğini raporlayan <span class="concept-term" onclick="openConceptDetail('bossware')">"bossware" (patron yazılımı)</span> adı verilen programlar yüklenmektedir. Çalışan, tıpkı panoptikondaki mahkûm gibi, o anda gerçekten izlenip izlenmediğini tam olarak bilemez — ve bu belirsizlik, onu sürekli "çalışıyormuş gibi görünmeye", yani kendi kendini disipline etmeye iter.
+                </p>
+
+                <h3 class="subsection-title">3.5. İtiraf Mekanizması: Performans Değerlendirmeleri Neden Foucaultcu Bir Ritüeldir?</h3>
+                <p>
+                    Foucault'nun ilgi çekici bir başka fikri, <strong>itiraf (confession)</strong> kavramıdır. Ona göre modern toplumda güç, insanları susturarak değil, tam tersine onları konuşturarak, kendileri hakkında sürekli bilgi vermeye teşvik ederek işler — tıpkı bir dinî itirafta olduğu gibi. Kişi kendi "günahlarını", eksikliklerini, zayıflıklarını bir otoriteye (papaza, doktora, terapiste) anlatır ve bu itiraf sürecinde kendini o otoritenin bakış açısıyla değerlendirmeyi öğrenir.
+                </p>
+                <p>
+                    Şimdi bunu bir şirketteki yıllık performans değerlendirmesiyle karşılaştıralım. Çalışandan genelde önce bir öz-değerlendirme (self-appraisal) formu doldurması istenir: "Bu yıl hangi konularda gelişmeye ihtiyacınız var?", "Zayıf yönleriniz nelerdir?" Çalışan, kimse onu zorlamadan, kendi eksikliklerini, hatalarını kendi ağzıyla yazıya döker — tam olarak bir itiraf gibi. Ardından bir "geri bildirim seansında" bu itiraf, yöneticiyle birlikte gözden geçirilir ve bir "gelişim planına" bağlanır. Foucaultcu bir gözle bakıldığında bu süreç, sadece bir performans ölçüm aracı değildir; aynı zamanda çalışanı, kendi kendini eleştirel biçimde izleyen, kendi eksikliklerini gönüllü olarak ortaya döken ve böylece şirketin beklentilerini kendi iç sesi haline getiren bir özne olarak yeniden şekillendiren bir ritüeldir.
+                </p>
+
+                <div class="info-callout">
+                    <div class="info-callout-header">
+                        <span>📌 Kutu İçi Bilgi Notu: Kurye Bir Uygulamanın Gözünden Nasıl Görünür?</span>
+                    </div>
+                    <p>
+                        Bir yemek kuryesini düşünün. Sabah uygulamayı açar açmaz bir puan görür: teslimat hızı, müşteri memnuniyeti, kabul ettiği/reddettiği sipariş oranı. Kimse ona doğrudan "daha hızlı çalış" demez; ama düşük puan, gelecekte daha az sipariş almak, hatta hesabın askıya alınması anlamına gelebilir. Kurye, bu yüzden trafik kurallarını zorlar, mola vermekten kaçınır, sürekli telefonuna bakar — hepsi kendi "özgür" tercihi gibi görünür. Bu, panoptikonun tam da 21. yüzyıldaki hali gibidir: gözetleyen bir insan yoktur, ama algoritma ve puanlama sistemi, kuryenin kendi kendini disipline etmesi için yeterlidir.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 4 -->
+            <section class="content-section" id="bolum-4" data-toc="4. Duygusal, Estetik ve Erotik Emek">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 04</span>
+                    <h2 class="section-title">4. Duygusal Emek, Estetik Emek ve Erotik Sermaye</h2>
+                </div>
+
+                <h3 class="subsection-title">4.1. Duygusal Emek: Gülümsemek de Bir İş müdür?</h3>
+                <p>
+                    Bir uçakta kabin memurunu düşünün. Yorgun olsa da, sinirli bir yolcuyla karşılaşsa da, güler yüzlü ve sakin görünmek zorundadır. Sosyolog Arlie Hochschild, bu tür işleri incelerken <span class="concept-term" onclick="openConceptDetail('duygusal-emek')">duygusal emek (emotional labor)</span> kavramını ortaya atmıştır: bazı işlerde çalışanın sadece bedensel ya da zihinsel becerisi değil, hissettiği ya da hissetmiyormuş gibi göstermesi gereken duyguları da bir çalışma biçimine dönüşür. Hochschild bu duygusal emeği iki türe ayırır:
+                </p>
+
+                <ul class="styled-list">
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('yuzeysel-rol')">Yüzeysel rol yapma (surface acting)</span>: Çalışan içten içe farklı hissetse de, dışarıdan istenen duyguyu (gülümseme, sakinlik) sergiler. Örneğin sinirli olan bir çağrı merkezi çalışanının, sesini yumuşak tutarak "elbette efendim, hemen yardımcı olayım" demesi.
+                    </li>
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('derin-rol')">Derin rol yapma (deep acting)</span>: Çalışan, sadece dışarıdan bir maske takmakla kalmaz, gerçekten o duyguyu hissetmeye çalışır — kendini gerçekten "bu müşteriye yardım etmekten mutluluk duyuyorum" diye ikna eder. Bu daha sürdürülebilir görünse de, kişinin kendi gerçek duygularıyla arasına daha derin bir mesafe koymasına da yol açabilir.
+                    </li>
+                </ul>
+
+                <p>
+                    Bu ayrım önemlidir çünkü ikisi de bir bedel ister. Sürekli yüzeysel rol yapmak insanı tüketir, çünkü kişi sürekli "gerçek benliği" ile "sergilediği benlik" arasında bir gerilim yaşar. Derin rol yapma ise daha az yıpratıcı görünse de, kişinin kendi duygularını bile şirketin çıkarına göre yeniden biçimlendirmesi anlamına gelebilir — bu da bir tür Marx'ın anlattığı yabancılaşmanın duygusal versiyonu gibi düşünülebilir.
+                </p>
+
+                <h3 class="subsection-title">4.2. Estetik Emek: Bedeninizin de Bir İş Tanımı Var</h3>
+                <p>
+                    Duygusal emeğin yanında, bazı işlerde çalışanın fiziksel görünümü, ses tonu, aksanı, giyim tarzı da işin bir parçası haline gelir. Buna <span class="concept-term" onclick="openConceptDetail('estetik-emek')">estetik emek (aesthetic labor)</span> denir. Bir mağazada çalışan satış danışmanının, markanın "tarzına" uygun giyinmesi, belirli bir ses tonuyla konuşması beklenir; bu, işe alım aşamasında bile bir kriter olabilir. Yani şirket, sadece kişinin becerisini değil, bedenini ve görünümünü de bir çeşit "vitrin" olarak kullanır.
+                </p>
+
+                <h3 class="subsection-title">4.3. Erotik Sermaye: Çekicilik Neden Bir Ekonomik Kaynak Haline Geliyor?</h3>
+                <p>
+                    Sosyolog Catherine Hakim bir adım daha ileri giderek <span class="concept-term" onclick="openConceptDetail('erotik-sermaye')">erotik sermaye (erotic capital)</span> kavramını geliştirir. Hakim'e göre güzellik, fiziksel çekicilik, sosyal beceri, karizma ve kendine özen gösterme, tıpkı ekonomik sermaye (para) ya da kültürel sermaye (diploma) gibi, kişiye gerçek avantajlar sağlayan bir kaynaktır. Yani "çekici" görünen bir kişi, iş görüşmesinde, terfi sürecinde ya da müşteri ilişkilerinde, sırf bu özelliği sayesinde bir avantaj elde edebilir. Bu, ilk bakışta rahatsız edici gelebilir — çünkü adil olmayan bir kriter gibi görünür — ama Hakim'in asıl amacı bunun zaten var olan, ama genelde konuşulmayan bir gerçek olduğunu görünür kılmaktır.
+                </p>
+
+                <h3 class="subsection-title">4.4. İKY Bağlantısı: Mülakatta "İlk İzlenim" Aslında Ne Ölçüyor?</h3>
+                <p>
+                    Bu üç kavram (duygusal emek, estetik emek, erotik sermaye) bir araya geldiğinde, işe alım süreçlerindeki gizli bir mekanizmayı görürüz: <strong>halo etkisi</strong>. Bu, bir kişinin bir alanda (örneğin fiziksel görünüm) olumlu bir izlenim bırakmasının, değerlendiren kişinin o adayı diğer alanlarda (zeka, güvenilirlik, yetkinlik) da olduğundan daha olumlu görmesine yol açması demektir. Özellikle resepsiyon, satış, halkla ilişkiler gibi "vitrin rollerde" (müşteriyle doğrudan yüz yüze temas eden pozisyonlarda), işe alım kriterleri arasında resmi olarak yazılmasa da, adayın görünümü, ses tonu, "enerjisi" gizli bir kriter haline gelebilir. Bu durum, göze hoş gelmeyen ama gerçek bir ayrımcılık biçimi yaratabilir: eşit derecede yetenekli iki aday arasında, iş tanımıyla hiçbir ilgisi olmayan fiziksel özellikler belirleyici olabilir.
+                </p>
+            </section>
+
+            <!-- BÖLÜM 5 -->
+            <section class="content-section" id="bolum-5" data-toc="5. Pierre Bourdieu: Sermayeler ve Habitus">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 05</span>
+                    <h2 class="section-title">5. Pierre Bourdieu: Görünmeyen Sermayeler ve Habitus</h2>
+                </div>
+
+                <h3 class="subsection-title">5.1. Para Tek Sermaye Değildir</h3>
+                <p>
+                    Fransız sosyolog Pierre Bourdieu, bize şunu sorar: bir toplumda başarılı olmak sadece paraya mı bağlıdır? Cevabı hayırdır. Bourdieu'ye göre insanlar, ekonomik sermayenin (para, mülk) yanında, en az onun kadar etkili olan başka "sermaye" biçimlerine de sahiptir:
+                </p>
+
+                <ul class="styled-list">
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('sosyal-sermaye')">Sosyal sermaye</span>: Kişinin sahip olduğu ilişki ağlarıdır — kimi tanıdığı, kimin onu tanıdığı, hangi çevrelere girebildiği. Bir iş başvurusunda "tanıdık aracılığıyla" bir mülakata çağrılmak, sosyal sermayenin işe yaramasıdır.
+                    </li>
+                    <li>
+                        <span class="concept-term" onclick="openConceptDetail('kulturel-sermaye')">Kültürel sermaye</span>: Kişinin sahip olduğu bilgi, diploma, aksan, konuşma tarzı, hangi kitapları okuduğu, hangi müzeleri gezdiği gibi "kültürel" birikimdir. Bourdieu'ye göre bu sermaye, aile içinde küçük yaştan itibaren, çoğu zaman farkına bile varılmadan aktarılır — örneğin "doğru" bir aksanla konuşmak ya da bir mülakatta rahat ve kendinden emin görünmek, genelde belirli bir sosyal sınıfta büyümüş olmanın bir sonucudur.
+                    </li>
+                </ul>
+
+                <p>
+                    Bourdieu'nün asıl can alıcı fikri şudur: bu sermayeler birbirine dönüştürülebilir. Zengin bir aile, çocuğuna iyi okullar, kitaplar, geziler sunarak ona kültürel sermaye kazandırır; bu kültürel sermaye daha sonra iyi bir işe girmesini, dolayısıyla ekonomik sermaye kazanmasını kolaylaştırır. Yani baştaki ekonomik avantaj, kültürel sermaye aracılığıyla kendini yeniden üretir — ve bu süreç genelde "o kişi zeki ve yetenekli olduğu için başardı" diye görünür, oysa arka planda sınıfsal bir avantaj vardır.
+                </p>
+
+                <h3 class="subsection-title">5.2. Habitus: İçimize İşlemiş Toplumsal Sınıf</h3>
+                <p>
+                    Bourdieu'nün belki de en özgün kavramı <span class="concept-term" onclick="openConceptDetail('habitus')">habitus</span>'tur. Habitus, kişinin içinde büyüdüğü toplumsal sınıfın, ona kazandırdığı — ama kişinin kendisinin bile fark etmediği — bir dizi zevk, tavır, beden duruşu, konuşma biçimi ve dünyaya bakış açısıdır. Bunu şöyle düşünebiliriz: habitus, bir kişinin "doğal" hissettiği ama aslında sonradan, toplumsal olarak öğrenilmiş bir davranış kümesidir. Bir mülakat odasına nasıl girileceğini, ne zaman şaka yapılıp yapılmayacağını, hangi konularda ne kadar özgüvenli konuşulacağını bilmek — bunların hepsi habitusun bir parçasıdır ve genelde belirli bir sınıfsal ortamda büyümüş olmakla ilgilidir.
+                </p>
+
+                <h3 class="subsection-title">5.3. İKY Bağlantısı: "Kültüre Uyum" Değerlendirmesi Aslında Neyi Ölçüyor?</h3>
+                <p>
+                    Günümüz işe alım süreçlerinde sıkça duyduğumuz "kültürel uyum" (culture fit) değerlendirmesi, ilk bakışta zararsız bir kriter gibi görünür: "Bu aday bizim şirket kültürümüze uyar mı?" Ama Bourdieu'nün gözünden bakıldığında bu soru, gizlice şu soruya dönüşebilir: "Bu adayın habitus'u, bizim şirketimizdeki (genelde belirli bir sınıfsal kesime ait) çalışanların habitus'una benziyor mu?" Yani mülakatta değerlendirilen şey bazen adayın gerçek yetkinliği değil, onun ne kadar "tanıdık" ve "rahat" hissettirdiğidir — ne kadar aynı espri anlayışına, aynı konuşma tarzına, aynı sosyal referanslara (hangi diziyi izlediği, hangi kahveyi içtiği gibi) sahip olduğudur. Bu, farkında olmadan, farklı bir sosyal sınıftan gelen, aynı yetkinliğe sahip adayların sistematik olarak elenmesine yol açabilir. Bu yüzden "kültürel uyum" kavramı, İKY literatüründe giderek daha fazla eleştirilmekte ve yerini "kültürel katkı" (culture add — adayın mevcut kültüre benzemesi değil, ona farklı bir bakış açısı katması) gibi kavramlara bırakmaktadır.
+                </p>
+
+                <div class="info-callout">
+                    <div class="info-callout-header">
+                        <span>📌 Kutu İçi Bilgi Notu: İki Aday, Aynı Diploma, Farklı Mülakat</span>
+                    </div>
+                    <p>
+                        Aynı üniversiteden, aynı notlarla mezun olmuş iki adayı düşünün. Biri büyük şehirde, üniversite mezunu bir ailede büyümüş; mülakatlara nasıl "rahat" görüneceğini, küçük sohbeti nasıl başlatacağını neredeyse doğuştan bilir. Diğeri ise ailesinde ilk üniversite mezunu; aynı derecede bilgili ve çalışkandır ama mülakat odasındaki gayriresmî "kod"lara aşina değildir, biraz gergin ve resmî durur. İK yetkilisi büyük ihtimalle ilk adayı "daha kendinden emin, daha uyumlu" olarak değerlendirecektir — oysa aradaki fark yetenekten değil, habitustan kaynaklanmaktadır.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 6 -->
+            <section class="content-section" id="bolum-6" data-toc="6. Bauman ve Beck: Akışkan Modernite ve Risk">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 06</span>
+                    <h2 class="section-title">6. Zygmunt Bauman ve Ulrich Beck: Akışkan Modernite ve Risk Toplumu</h2>
+                </div>
+
+                <h3 class="subsection-title">6.1. Katı Modeniteden Akışkan Moderniteye</h3>
+                <p>
+                    Sosyolog Zygmunt Bauman, modern toplumun tarihini iki döneme ayırır. <strong>Katı modernite (solid modernity)</strong>, 20. yüzyılın büyük bölümünde geçerliydi: insanlar genelde tek bir şirkette, hatta bazen ömür boyu çalışırdı; kariyer basamakları önceden bellidir, emeklilik güvencesi vardır, bir işe girmek uzun vadeli bir plan yapmayı mümkün kılardı. Bauman bunu "katı" olarak adlandırır çünkü bu yapılar, tıpkı katı bir madde gibi, şeklini uzun süre korur, kolay kolay değişmezdi.
+                </p>
+                <p>
+                    Ama Bauman'a göre bugün <span class="concept-term" onclick="openConceptDetail('akiskan-modernite')">akışkan modernite (liquid modernity)</span> içindeyiz. Akışkan bir sıvı gibi düşünün: hiçbir kaba sabit biçimde oturmaz, sürekli şekil değiştirir, bulunduğu her yere sızar. Bauman'a göre bugünün çalışma ilişkileri de böyledir: ömür boyu istihdam neredeyse yok olmuştur, insanlar birkaç yılda bir iş değiştirir, proje bazlı ve geçici sözleşmeler yaygınlaşmıştır, kariyer yolları artık önceden belli değildir. Buna <strong>akışkan istihdam</strong> denebilir: hiçbir iş ilişkisi kalıcı bir biçim almaz, her şey geçicidir, esnektir, her an yeniden şekillenebilir.
+                </p>
+
+                <h3 class="subsection-title">6.2. Ulrich Beck: Risk Artık Bireyin Sırtında</h3>
+                <p>
+                    Alman sosyolog Ulrich Beck, benzer bir dönüşümü <span class="concept-term" onclick="openConceptDetail('risk-toplumu')">"risk toplumu"</span> kavramıyla anlatır. Beck'e göre eskiden (katı modernitede) hayatın büyük risklerini (işsizlik, hastalık, yaşlılık) büyük ölçüde kurumlar (devlet, şirket, aile) üstlenirdi — sendikalar, kalıcı iş sözleşmeleri, emeklilik sistemleri vardı. Bugün ise bu riskler giderek bireyin kendi omuzlarına yüklenmektedir; buna <strong>bireyselleşme (individualization)</strong> denir. Örneğin eskiden bir kişi işsiz kaldığında bu, "ekonominin" ya da "şirketin" sorunu olarak görülebilirdi; bugün ise işsiz kalan kişiye çoğu zaman "kendini yeterince geliştirmemiş", "piyasaya ayak uyduramamış" gözüyle bakılır. Yani yapısal bir sorun (ekonomik kriz, otomasyon, şirket kararları), bireysel bir başarısızlık gibi sunulur — Beck'in deyişiyle, toplumsal riskler "bireysel günahlara" dönüştürülür.
+                </p>
+
+                <h3 class="subsection-title">6.3. İKY Bağlantısı: "Esneklik" Güzellemesinin Arkasında Ne Var?</h3>
+                <p>
+                    Bugünün İKY dünyasında sıkça övgüyle bahsedilen kavramlara bakalım: "çeviklik" (agile), "esnek çalışma modelleri", "proje bazlı sözleşmeler", "freelance ekonomi". Bunlar genelde çalışana özgürlük, esneklik, kendi zamanını yönetme imkânı sunan cazip kavramlar olarak sunulur. Bauman ve Beck'in çerçevesinden bakıldığında ise bu kavramların bir de karanlık yüzü vardır: "esneklik", çoğu zaman şirketin, çalışana karşı uzun vadeli hiçbir taahhütte bulunmaması anlamına gelir — sabit maaş yok, emeklilik katkısı yok, iş güvencesi yok. "Kendi patronun ol" söylemiyle sunulan freelance çalışma biçimi, aslında çoğu zaman şirketin, bir çalışanın normalde üstleneceği sosyal güvenlik maliyetlerini ve iş güvencesi riskini, çalışanın kendisine devretmesi anlamına gelebilir. Yani "akışkanlık" ve "esneklik", bir yandan gerçekten bazı çalışanlara özgürlük sunarken, öte yandan güvencesizliği (prekaritesi) süslü bir dille maskeleyen bir söylem olarak da işlev görebilir.
+                </p>
+            </section>
+
+            <!-- BÖLÜM 7 -->
+            <section class="content-section" id="bolum-7" data-toc="7. Ders Dışı Keşif ve Tartışma Soruları">
+                <div class="section-header">
+                    <span class="section-number">Bölüm 07</span>
+                    <h2 class="section-title">7. Ders Dışı Keşif: Popüler Kültür, Edebiyat ve Sanat Köşesi</h2>
+                </div>
+
+                <p>Bu haftanın kuramlarını (gözetim, duygusal emek, güvencesizlik) farklı sanat biçimleri üzerinden derinleştirmek isteyenler için bazı öneriler:</p>
+
+                <h3 class="subsection-title">Dizi ve Sinema</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Dizi • Apple TV+ (2022-)</span>
+                        <h4 class="media-title">Severance</h4>
+                        <p class="media-desc">Çalışanların hafızalarının iş ve özel hayat arasında cerrahi olarak bölündüğü bir şirketi anlatan bu dizi, işyeri kimliği ile "gerçek benlik" arasındaki ayrımı, Foucaultcu özneleşme fikrini uç bir kurguyla görselleştirir.</p>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Film • 2019</span>
+                        <h4 class="media-title">The Assistant</h4>
+                        <p class="media-desc">Bir prodüksiyon şirketinde çalışan genç bir asistanın gündelik rutinini anlatan, kurumsal iktidarın sessiz, gündelik işleyişini gösteren minimalist bir film.</p>
+                    </div>
+                    <div class="media-card" style="grid-column: 1 / -1;">
+                        <span class="media-tag">Film • 2019 (Yön. Ken Loach)</span>
+                        <h4 class="media-title">Sorry We Missed You</h4>
+                        <p class="media-desc">Bir kurye olarak "kendi patronu" olduğuna inandırılan bir işçinin, aslında ne kadar güvencesiz ve denetim altında olduğunu gösteren, Bauman ve Beck'in kavramlarını somutlaştıran gerçekçi bir film.</p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">Kitap</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Kitap • Byung-Chul Han</span>
+                        <h4 class="media-title">Yorgunluk Toplumu</h4>
+                        <p class="media-desc">Modern insanın artık dışarıdan bir otorite tarafından değil, kendi kendini durmadan "daha fazla başar" diye zorlayarak tükendiğini anlatan, Foucaultcu özneleşme fikrine yakın bir çağdaş deneme.</p>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Kitap • David Graeber</span>
+                        <h4 class="media-title">Tırışkadan İşler (Bullshit Jobs)</h4>
+                        <p class="media-desc">Modern ofis hayatındaki anlamsız görünen işlerin nasıl ortaya çıktığını ve bunun çalışanların ruh sağlığına etkisini tartışan, güncel çalışma hayatı üzerine önemli bir eser.</p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title" id="tartisma-sorulari">Tartışma ve Uygulama Soruları</h3>
+                <p style="font-size: 0.92rem; color: var(--text-secondary);">Soruların altındaki alana kendi gözlemlerinizi ve ders notlarınızı yazabilirsiniz; yazdıklarınız otomatik olarak tarayıcınıza kaydedilir.</p>
+
+                <div class="discussion-list">
+                    <!-- Soru 1 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="q-number">1</span>
+                            <p class="q-text">Kendi sosyal medya akışınızda "hustle culture" örnekleri fark ediyor musunuz? Bunları Foucault'nun "kendi kendinin girişimcisi" kavramıyla nasıl açıklarsınız?</p>
+                        </div>
+                        <div class="q-actions">
+                            <button class="reveal-btn" onclick="toggleReveal(this)">💡 İpucu / Kuramsal Bağlantı</button>
+                        </div>
+                        <div class="theory-reveal-box" style="margin-bottom: 0.75rem;">
+                            <strong>Kuramsal İpucu (Bölüm 3.2 & 3.3):</strong> "Gece geç saatlerde çalışmak", "hafta sonu kursları" veya "kendi markanı inşa et" paylaşımlarının dışarıdan bir zorlama olmadan içselleştirilmesine ve beşeri sermaye yatırımına odaklanın.
+                        </div>
+                        <textarea class="note-textarea" data-question="q1" placeholder="Bu soruya dair düşüncelerinizi ve örneklerinizi buraya not alın..."></textarea>
+                        <div class="save-status">
+                            <span>Cihazınıza otomatik kaydedilir</span>
+                            <span id="status-q1"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 2 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="q-number">2</span>
+                            <p class="q-text">Ailenizde ya da çevrenizde, ücretsiz ev içi emeğin (bakım, temizlik, çocuk bakımı) nasıl paylaşıldığını gözlemleyin. Bu paylaşım feminist kuramın anlattığı eşitsizlikleri yansıtıyor mu?</p>
+                        </div>
+                        <div class="q-actions">
+                            <button class="reveal-btn" onclick="toggleReveal(this)">💡 İpucu / Kuramsal Bağlantı</button>
+                        </div>
+                        <div class="theory-reveal-box" style="margin-bottom: 0.75rem;">
+                            <strong>Kuramsal İpucu (Bölüm 2.1):</strong> Silvia Federici'nin "görünmeyen emek" ve Arlie Hochschild'in "ikinci vardiya" tespitlerini düşünün; ücretli işten sonra evde başlayan ücretsiz yeniden üretim emeğini değerlendirin.
+                        </div>
+                        <textarea class="note-textarea" data-question="q2" placeholder="Gözlemlerinizi buraya not alın..."></textarea>
+                        <div class="save-status">
+                            <span>Cihazınıza otomatik kaydedilir</span>
+                            <span id="status-q2"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 3 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="q-number">3</span>
+                            <p class="q-text">Katıldığınız (ya da duyduğunuz) bir iş mülakatını düşünün. Orada "kültürel uyum" adı altında aslında habitus mu değerlendiriliyordu?</p>
+                        </div>
+                        <div class="q-actions">
+                            <button class="reveal-btn" onclick="toggleReveal(this)">💡 İpucu / Kuramsal Bağlantı</button>
+                        </div>
+                        <div class="theory-reveal-box" style="margin-bottom: 0.75rem;">
+                            <strong>Kuramsal İpucu (Bölüm 5.2 & 5.3):</strong> Bourdieu'nün <em>habitus</em> ve <em>kültürel sermaye</em> kavramlarını hatırlayın. Mülakattaki konuşma tarzı, espri anlayışı, rahatlık ve sosyal referansların sınıfsal kökenini sorgulayın.
+                        </div>
+                        <textarea class="note-textarea" data-question="q3" placeholder="Mülakat deneyiminizi veya yorumunuzu buraya yazın..."></textarea>
+                        <div class="save-status">
+                            <span>Cihazınıza otomatik kaydedilir</span>
+                            <span id="status-q3"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 4 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="q-number">4</span>
+                            <p class="q-text">"Esnek çalışma" ve "freelance kariyer" size özgürlük mü, güvencesizlik mi çağrıştırıyor? Beck'in risk toplumu kavramından hareketle tartışın.</p>
+                        </div>
+                        <div class="q-actions">
+                            <button class="reveal-btn" onclick="toggleReveal(this)">💡 İpucu / Kuramsal Bağlantı</button>
+                        </div>
+                        <div class="theory-reveal-box" style="margin-bottom: 0.75rem;">
+                            <strong>Kuramsal İpucu (Bölüm 6.1 & 6.2):</strong> Bauman'ın <em>akışkan istihdamı</em> ile Beck'in <em>bireyselleşme</em> kavramını birleştirin: Kurumsal güvencelerin (sigorta, kıdem, sabit gelir) bireyin omzuna nasıl devredildiğini tartışın.
+                        </div>
+                        <textarea class="note-textarea" data-question="q4" placeholder="Görüşlerinizi buraya not alın..."></textarea>
+                        <div class="save-status">
+                            <span>Cihazınıza otomatik kaydedilir</span>
+                            <span id="status-q4"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 5 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="q-number">5</span>
+                            <p class="q-text">Bir hizmet sektörü işinde (kafe, mağaza, çağrı merkezi) çalıştıysanız, kendi deneyiminizden yüzeysel rol yapmaya (surface acting) bir örnek verebilir misiniz?</p>
+                        </div>
+                        <div class="q-actions">
+                            <button class="reveal-btn" onclick="toggleReveal(this)">💡 İpucu / Kuramsal Bağlantı</button>
+                        </div>
+                        <div class="theory-reveal-box" style="margin-bottom: 0.75rem;">
+                            <strong>Kuramsal İpucu (Bölüm 4.1):</strong> Hochschild'in <em>yüzeysel rol yapma</em> (içten öfkeli/yorgunken dışarıya gülümseme maskesi takma) ve <em>derin rol yapma</em> arasındaki farkı kendi veya gözlemlediğiniz bir deneyimle karşılaştırın.
+                        </div>
+                        <textarea class="note-textarea" data-question="q5" placeholder="Deneyiminizi veya örneğinizi buraya yazın..."></textarea>
+                        <div class="save-status">
+                            <span>Cihazınıza otomatik kaydedilir</span>
+                            <span id="status-q5"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 8: KAYNAKÇA -->
+            <section class="content-section" id="kaynakca" data-toc="Kaynakça ve Okuma Önerileri">
+                <div class="section-header">
+                    <span class="section-number">Referanslar</span>
+                    <h2 class="section-title">Kaynakça ve Okuma Önerileri</h2>
+                </div>
+
+                <div class="bib-group">
+                    <div class="bib-group-title">Feminist Kuram</div>
+                    <ul class="bib-list">
+                        <li>Federici, S. (2004). <em>Caliban and the Witch: Women, the Body and Primitive Accumulation</em>.</li>
+                        <li>Federici, S. (2012). <em>Revolution at Point Zero: Housework, Reproduction, and Feminist Struggle</em>.</li>
+                        <li>Hochschild, A. & Machung, A. (1989). <em>The Second Shift: Working Families and the Revolution at Home</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="bib-group">
+                    <div class="bib-group-title">Foucault ve Yönetimsellik</div>
+                    <ul class="bib-list">
+                        <li>Foucault, M. (1975). <em>Hapishanenin Doğuşu (Surveiller et punir)</em>.</li>
+                        <li>Foucault, M. (2004, ölümünden sonra). <em>The Birth of Biopolitics</em> (Collège de France dersleri, 1978-1979).</li>
+                        <li>Rose, N. (1999). <em>Governing the Soul: The Shaping of the Private Self</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="bib-group">
+                    <div class="bib-group-title">Duygusal, Estetik ve Erotik Emek</div>
+                    <ul class="bib-list">
+                        <li>Hochschild, A. (1983). <em>The Managed Heart: Commercialization of Human Feeling</em>.</li>
+                        <li>Hakim, C. (2011). <em>Erotic Capital: The Power of Attraction in the Boardroom and the Bedroom</em>.</li>
+                        <li>Warhurst, C. & Nickson, D. (2007). <em>Aesthetic Labour</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="bib-group">
+                    <div class="bib-group-title">Bourdieu</div>
+                    <ul class="bib-list">
+                        <li>Bourdieu, P. (1979). <em>Ayrım: Beğeni Yargısının Toplumsal Eleştirisi (La Distinction)</em>.</li>
+                        <li>Bourdieu, P. (1986). "The Forms of Capital".</li>
+                    </ul>
+                </div>
+
+                <div class="bib-group">
+                    <div class="bib-group-title">Bauman ve Beck</div>
+                    <ul class="bib-list">
+                        <li>Bauman, Z. (2000). <em>Akışkan Modernite (Liquid Modernity)</em>.</li>
+                        <li>Bauman, Z. (1998). <em>Çalışma, Tüketimcilik ve Yeni Yoksullar</em>.</li>
+                        <li>Beck, U. (1986). <em>Risk Toplumu (Risikogesellschaft)</em>.</li>
+                        <li>Standing, G. (2011). <em>The Precariat: The New Dangerous Class</em>. (Prekarite kavramı için ileri okuma.)</li>
+                    </ul>
+                </div>
+
+                <div class="next-week-box">
+                    <p><strong>Not:</strong> Bir sonraki hafta (8. Hafta), çalışma sosyolojisinin uygulamalı bir dönüm noktasına geçerek Taylorizm, Fordizm ve İnsan İlişkileri Okulu'nu ele alacağız.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Yukarı Çık Butonu -->
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Sayfa Başına Dön" title="Yukarı Çık">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- Kavramlar Sözlüğü ve Kendini Test Et Modalı -->
+    <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="font-size: 1.2rem; font-weight: 700;">Kavramlar & Kendini Test Et</h3>
+                <button class="icon-btn" id="closeModalBtn" aria-label="Pencereyi Kapat">✕</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" id="tabGlossaryBtn" onclick="switchModalTab('glossary')">📖 Kavram Sözlüğü (14)</button>
+                <button class="tab-btn" id="tabQuizBtn" onclick="switchModalTab('quiz')">🎯 Bilgi Kartları (Flashcards)</button>
+            </div>
+            <div class="modal-body">
+                <!-- Sekme 1: Kavram Sözlüğü -->
+                <div id="glossaryTabContent">
+                    <input type="text" id="conceptSearchInput" class="search-input" placeholder="Kavram veya kuramcı ara (örn. Habitus, Foucault, Cam tavan)...">
+                    <div id="glossaryListContainer"></div>
+                </div>
+
+                <!-- Sekme 2: Kendini Test Et / Flashcards -->
+                <div id="quizTabContent" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
+                        <span id="flashcardCounter">Kart 1 / 14</span>
+                        <span id="flashcardCategory" class="glossary-theorist">Kuramcı</span>
+                    </div>
+                    <div class="flashcard-box">
+                        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.5rem;">Kavramı Tanımla</div>
+                        <h4 id="flashcardTerm" class="font-serif" style="font-size: 1.45rem; font-weight: 700; color: var(--accent-primary);">Kavram</h4>
+                        <div id="flashcardAnswer" class="flashcard-answer">Açıklama burada görünür.</div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;">
+                        <button class="icon-btn" onclick="prevFlashcard()">← Önceki</button>
+                        <button class="icon-btn primary-pill" id="toggleFlashcardAnswerBtn" onclick="toggleFlashcardAnswer()">👁️ Tanımı Göster</button>
+                        <button class="icon-btn" onclick="nextFlashcard()">Sonraki →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. TEMEL SOSYOLOJİK KAVRAMLAR VERİ TABANI
+           ========================================================================== */
+        const CONCEPTS = [
+            {
+                id: 'ev-ici-emek',
+                term: 'Ev İçi Emek ve Bakım Emeği',
+                theorist: 'Feminist Kuram / Silvia Federici',
+                definition: 'Ücret ödenmeyen, bordroya yazılmayan ve milli gelire dahil edilmeyen; yemek pişirme, çocuk bakımı, temizlik gibi işçinin her gün yeniden işe gidebilmesini sağlayan görünmez kadın emeğidir.'
+            },
+            {
+                id: 'cam-tavan',
+                term: 'Cam Tavan (Glass Ceiling)',
+                theorist: 'Feminist Çalışma Sosyolojisi',
+                definition: 'Kadınların üst yönetime doğru yükselirken çarptığı, kâğıt üzerinde görünmeyen ama en tepeye yakın kademelerde ilerlemeyi durduran gerçek toplumsal sınırdır.'
+            },
+            {
+                id: 'cam-asansor',
+                term: 'Cam Asansör (Glass Escalator)',
+                theorist: 'Feminist Çalışma Sosyolojisi',
+                definition: 'Hemşirelik, ilköğretim öğretmenliği gibi kadınların yoğun olduğu mesleklerde çalışan erkeklerin, kadın meslektaşlarından çok daha hızlı yönetici pozisyonlarına yükselmesidir.'
+            },
+            {
+                id: 'yapiskan-zemin',
+                term: 'Yapışkan Zemin (Sticky Floor)',
+                theorist: 'Feminist Çalışma Sosyolojisi',
+                definition: 'Bazı kadınların cam tavana hiç yaklaşamadan düşük ücretli, düşük statülü işlerde (örneğin kasiyerlik) adeta yapışıp kalması ve yükselme fırsatı bulamamasıdır.'
+            },
+            {
+                id: 'panoptikon',
+                term: 'Panoptikon',
+                theorist: 'Michel Foucault',
+                definition: 'Merkezdeki kuleden her an izlenebileceği belirsizliğiyle mahkûmun kendi kendini gözetlemesini ve kendi kendinin gardiyanı haline gelmesini sağlayan gözetim mekanizmasıdır.'
+            },
+            {
+                id: 'yonetimsellik',
+                term: 'Yönetimsellik (Governmentality)',
+                theorist: 'Michel Foucault',
+                definition: 'Modern iktidarın bireyleri dışarıdan doğrudan zorlamak yerine, onların kendi davranışlarını, düşüncelerini ve kendilerini nasıl yönettiğini şekillendirerek işlemesidir.'
+            },
+            {
+                id: 'kendi-girisimcisi',
+                term: 'Kendi Kendinin Girişimcisi (Homo Economicus)',
+                theorist: 'Michel Foucault',
+                definition: 'Neoliberalizmde bireyin kendini emeğini satan bir işçi değil, yönetmesi ve yatırım yapması gereken bir şirket/beşeri sermaye olarak görmesi ve kendi sömürüsünü üstlenmesidir.'
+            },
+            {
+                id: 'bossware',
+                term: 'Bossware (Patron Yazılımı)',
+                theorist: 'Dijital Panoptikon',
+                definition: 'Uzaktan çalışanların ekranlarını fotoğraflayan, klavye/fare hareketlerini kaydeden ve çalışma süresini raporlayarak çalışanı sürekli oto-disipline iten dijital gözetim yazılımlarıdır.'
+            },
+            {
+                id: 'duygusal-emek',
+                term: 'Duygusal Emek (Emotional Labor)',
+                theorist: 'Arlie Hochschild',
+                definition: 'Hizmet ve ofis işlerinde çalışanın sadece bedensel veya zihinsel becerisinin değil, hissettiği ya da müşteriye göstermek zorunda olduğu duygularının da bir çalışma biçimine dönüşmesidir.'
+            },
+            {
+                id: 'yuzeysel-rol',
+                term: 'Yüzeysel Rol Yapma (Surface Acting)',
+                theorist: 'Arlie Hochschild',
+                definition: 'Çalışanın içten içe öfkeli veya yorgun hissetmesine rağmen dışarıya kurumun istediği duyguyu (gülümseme, sakinlik) bir maske gibi sergilemesidir.'
+            },
+            {
+                id: 'derin-rol',
+                term: 'Derin Rol Yapma (Deep Acting)',
+                theorist: 'Arlie Hochschild',
+                definition: 'Çalışanın sadece dışarıdan rol yapmakla kalmayıp, kendini gerçekten kurumun beklediği duyguyu hissetmeye ikna etmesi; duygularını şirket çıkarına göre biçimlendirmesidir.'
+            },
+            {
+                id: 'estetik-emek',
+                term: 'Estetik Emek (Aesthetic Labor)',
+                theorist: 'Warhurst & Nickson',
+                definition: 'Çalışanın fiziksel görünümünün, giyim tarzının, ses tonunun ve aksanının markanın "vitrini" ve iş tanımının bir parçası haline getirilmesidir.'
+            },
+            {
+                id: 'erotik-sermaye',
+                term: 'Erotik Sermaye (Erotic Capital)',
+                theorist: 'Catherine Hakim',
+                definition: 'Fiziksel çekicilik, güzellik, karizma, sosyal beceri ve kendine özen göstermenin tıpkı para veya diploma gibi iş hayatında avantaj sağlayan bir kaynağa dönüşmesidir.'
+            },
+            {
+                id: 'sosyal-sermaye',
+                term: 'Sosyal Sermaye',
+                theorist: 'Pierre Bourdieu',
+                definition: 'Kişinin sahip olduğu ilişki ağları, tanıdıklar ve erişebildiği sosyal çevrelerin işe alım ve kariyer süreçlerinde sağladığı ayrıcalıktır.'
+            },
+            {
+                id: 'kulturel-sermaye',
+                term: 'Kültürel Sermaye',
+                theorist: 'Pierre Bourdieu',
+                definition: 'Aileden itibaren aktarılan eğitim, diploma, konuşma tarzı, aksan, okunan kitaplar ve kültürel birikimin sınıfsal avantajı yeniden üretmesidir.'
+            },
+            {
+                id: 'habitus',
+                term: 'Habitus',
+                theorist: 'Pierre Bourdieu',
+                definition: 'Kişinin içinde büyüdüğü toplumsal sınıfın kazandırdığı, kişinin "doğal" sandığı ama toplumsal olarak öğrenilmiş zevk, tavır, beden duruşu ve konuşma biçimleri bütünüdür.'
+            },
+            {
+                id: 'akiskan-modernite',
+                term: 'Akışkan Modernite ve İstihdam',
+                theorist: 'Zygmunt Bauman',
+                definition: 'Ömür boyu kalıcı işlerin yerini proje bazlı, geçici, sürekli şekil değiştiren ve uzun vadeli güvence sunmayan esnek çalışma ilişkilerinin almasıdır.'
+            },
+            {
+                id: 'risk-toplumu',
+                term: 'Risk Toplumu ve Bireyselleşme',
+                theorist: 'Ulrich Beck',
+                definition: 'İşsizlik, hastalık ve yaşlılık gibi yapısal ve toplumsal risklerin devlet/şirket güvencesinden çıkarılıp bireyin kendi omuzlarına yüklenmesidir.'
+            }
+        ];
+
+        /* ==========================================================================
+           2. TEMA (KARANLIK / AYDINLIK) VE YAZI BOYUTU YÖNETİMİ
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlEl.setAttribute('data-theme', 'dark');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            } else {
+                htmlEl.removeAttribute('data-theme');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            }
+            localStorage.setItem('indSoc_theme', theme);
+        }
+
+        // Başlangıç teması kontrolü
+        const savedTheme = localStorage.getItem('indSoc_theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // Yazı Boyutu Ayarı
+        let currentFontSize = parseFloat(localStorage.getItem('indSoc_fontSize')) || 16.5;
+        function applyFontSize(size) {
+            currentFontSize = Math.min(21, Math.max(14, size));
+            htmlEl.style.setProperty('--base-font-size', currentFontSize + 'px');
+            localStorage.setItem('indSoc_fontSize', currentFontSize);
+        }
+        applyFontSize(currentFontSize);
+
+        document.getElementById('fontIncreaseBtn').addEventListener('click', () => applyFontSize(currentFontSize + 1));
+        document.getElementById('fontDecreaseBtn').addEventListener('click', () => applyFontSize(currentFontSize - 1));
+
+        /* ==========================================================================
+           3. İÇİNDEKİLER (TOC) OLUŞTURMA VE AKTİF BÖLÜM TAKİBİ
+           ========================================================================== */
+        const sections = document.querySelectorAll('.content-section');
+        const desktopTocList = document.getElementById('desktopTocList');
+        const mobileTocList = document.getElementById('mobileTocList');
+
+        sections.forEach(sec => {
+            const id = sec.id;
+            const label = sec.getAttribute('data-toc');
+            if (!id || !label) return;
+
+            const createItem = (isMobile) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.className = 'toc-link';
+                a.textContent = label;
+                a.setAttribute('data-target', id);
+                if (isMobile) {
+                    a.addEventListener('click', closeDrawer);
+                }
+                li.appendChild(a);
+                return li;
+            };
+
+            desktopTocList.appendChild(createItem(false));
+            mobileTocList.appendChild(createItem(true));
+        });
+
+        // Mobil Çekmece Kontrolleri
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerPanel = document.getElementById('drawerPanel');
+        function openDrawer() {
+            drawerOverlay.classList.add('open');
+            drawerPanel.classList.add('open');
+        }
+        function closeDrawer() {
+            drawerOverlay.classList.remove('open');
+            drawerPanel.classList.remove('open');
+        }
+        document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+
+        /* ==========================================================================
+           4. OKUMA İLERLEME ÇUBUĞU VE SCROLL TAKİBİ
+           ========================================================================== */
+        const progressBar = document.getElementById('readingProgress');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+
+            // Yukarı çık butonu görünürlüğü
+            if (scrollTop > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+
+            // Aktif bölüm vurgulama
+            let currentSectionId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (scrollTop >= top) {
+                    currentSectionId = sec.id;
+                }
+            });
+
+            document.querySelectorAll('.toc-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-target') === currentSectionId);
+            });
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ==========================================================================
+           5. ZEYNEP'İN 24 SAATİ VE İPUCU KUTULARI (ACCORDION REVEAL)
+           ========================================================================== */
+        function toggleReveal(btn) {
+            const box = btn.nextElementSibling;
+            const isOpen = box.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+        }
+
+        /* ==========================================================================
+           6. TARTIŞMA SORULARI ÖĞRENCİ NOTLARI (LOCALSTORAGE)
+           ========================================================================== */
+        document.querySelectorAll('.note-textarea').forEach(textarea => {
+            const qKey = 'indSoc_note_' + textarea.getAttribute('data-question');
+            const statusEl = document.getElementById('status-' + textarea.getAttribute('data-question'));
+
+            // Kayıtlı notu yükle
+            const savedNote = localStorage.getItem(qKey);
+            if (savedNote) {
+                textarea.value = savedNote;
+                if (statusEl) statusEl.textContent = '✓ Kayıtlı not yüklendi';
+            }
+
+            // Yazdıkça kaydet
+            textarea.addEventListener('input', () => {
+                localStorage.setItem(qKey, textarea.value);
+                if (statusEl) {
+                    statusEl.textContent = textarea.value.trim() ? '✓ Kaydedildi' : '';
+                }
+            });
+        });
+
+        /* ==========================================================================
+           7. KAVRAM SÖZLÜĞÜ VE BİLGİ KARTLARI (FLASHCARDS) MODALI
+           ========================================================================== */
+        const glossaryModal = document.getElementById('glossaryModal');
+        const glossaryListContainer = document.getElementById('glossaryListContainer');
+        const conceptSearchInput = document.getElementById('conceptSearchInput');
+
+        function renderGlossaryList(filterText = '') {
+            const query = filterText.toLocaleLowerCase('tr-TR').trim();
+            const filtered = CONCEPTS.filter(item =>
+                item.term.toLocaleLowerCase('tr-TR').includes(query) ||
+                item.theorist.toLocaleLowerCase('tr-TR').includes(query) ||
+                item.definition.toLocaleLowerCase('tr-TR').includes(query)
+            );
+
+            if (filtered.length === 0) {
+                glossaryListContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding: 1.5rem 0;">Aramanızla eşleşen kavram bulunamadı.</p>`;
+                return;
+            }
+
+            glossaryListContainer.innerHTML = filtered.map(item => `
+                <div class="glossary-item" id="glossary-${item.id}">
+                    <div class="glossary-term-head">
+                        <span class="glossary-term-title">${item.term}</span>
+                        <span class="glossary-theorist">${item.theorist}</span>
+                    </div>
+                    <p style="margin-bottom:0; font-size:0.92rem; color:var(--text-secondary);">${item.definition}</p>
+                </div>
+            `).join('');
+        }
+
+        conceptSearchInput.addEventListener('input', (e) => {
+            renderGlossaryList(e.target.value);
+        });
+
+        function switchModalTab(tabName) {
+            const isGlossary = tabName === 'glossary';
+            document.getElementById('tabGlossaryBtn').classList.toggle('active', isGlossary);
+            document.getElementById('tabQuizBtn').classList.toggle('active', !isGlossary);
+            document.getElementById('glossaryTabContent').style.display = isGlossary ? 'block' : 'none';
+            document.getElementById('quizTabContent').style.display = isGlossary ? 'none' : 'block';
+            if (!isGlossary) renderFlashcard();
+        }
+
+        function openGlossaryModal(defaultTab = 'glossary') {
+            renderGlossaryList();
+            conceptSearchInput.value = '';
+            switchModalTab(defaultTab);
+            glossaryModal.classList.add('open');
+        }
+
+        // Metin içindeki vurgulu bir kavrama tıklandığında doğrudan o kavramı açar
+        function openConceptDetail(conceptId) {
+            openGlossaryModal('glossary');
+            setTimeout(() => {
+                const targetEl = document.getElementById('glossary-' + conceptId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    targetEl.style.borderColor = 'var(--accent-primary)';
+                    targetEl.style.backgroundColor = 'var(--bg-accent-soft)';
+                }
+            }, 60);
+        }
+
+        function closeGlossaryModal() {
+            glossaryModal.classList.remove('open');
+        }
+
+        document.getElementById('openGlossaryBtn').addEventListener('click', () => openGlossaryModal('glossary'));
+        document.getElementById('closeModalBtn').addEventListener('click', closeGlossaryModal);
+        glossaryModal.addEventListener('click', (e) => {
+            if (e.target === glossaryModal) closeGlossaryModal();
+        });
+
+        // Bilgi Kartları (Flashcards) Mantığı
+        let currentCardIndex = 0;
+        let isAnswerShown = false;
+
+        function renderFlashcard() {
+            const card = CONCEPTS[currentCardIndex];
+            document.getElementById('flashcardCounter').textContent = `Kart ${currentCardIndex + 1} / ${CONCEPTS.length}`;
+            document.getElementById('flashcardCategory').textContent = card.theorist;
+            document.getElementById('flashcardTerm').textContent = card.term;
+            const ansEl = document.getElementById('flashcardAnswer');
+            ansEl.textContent = card.definition;
+            ansEl.classList.remove('visible');
+            isAnswerShown = false;
+            document.getElementById('toggleFlashcardAnswerBtn').textContent = '👁️ Tanımı Göster';
+        }
+
+        function toggleFlashcardAnswer() {
+            const ansEl = document.getElementById('flashcardAnswer');
+            isAnswerShown = !isAnswerShown;
+            ansEl.classList.toggle('visible', isAnswerShown);
+            document.getElementById('toggleFlashcardAnswerBtn').textContent = isAnswerShown ? '🙈 Tanımı Gizle' : '👁️ Tanımı Göster';
+        }
+
+        function nextFlashcard() {
+            currentCardIndex = (currentCardIndex + 1) % CONCEPTS.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentCardIndex = (currentCardIndex - 1 + CONCEPTS.length) % CONCEPTS.length;
+            renderFlashcard();
+        }
+
+        // İlk render
+        renderGlossaryList();
+    </script>
+</body>
+</html>
