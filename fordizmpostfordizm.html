@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20. Yüzyılda Çalışmanın Dönüşümü | Endüstri Sosyolojisi</title>
+<style>
+  :root {
+    --primary: #1b365d;
+    --accent: #2e6b9e;
+    --accent-light: #e8f1f8;
+    --green-bg: #eef6f0;
+    --green-border: #2e7d32;
+    --bg: #f7f9fc;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 70px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #274c7e 100%);
+    color: #fff;
+    padding: 24px 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .course-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    font-weight: 600;
+  }
+  header h1 {
+    font-size: 1.25rem;
+    margin-top: 4px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  /* Container */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Controls bar */
+  .controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .btn-small {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-small:active { background: var(--accent-light); }
+
+  /* Accordion Cards */
+  details.topic-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  details.topic-card summary {
+    padding: 15px 16px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.topic-card summary::-webkit-details-marker { display: none; }
+  details.topic-card summary::after {
+    content: "+";
+    font-size: 1.3rem;
+    color: var(--accent);
+    font-weight: 400;
+    transition: transform 0.2s;
+  }
+  details.topic-card[open] summary::after {
+    content: "−";
+  }
+  details.topic-card[open] summary {
+    border-bottom: 1px solid var(--border);
+    background: #fafcff;
+  }
+  .card-body {
+    padding: 16px;
+    font-size: 0.95rem;
+  }
+  .card-body h3 {
+    color: var(--accent);
+    font-size: 0.98rem;
+    margin: 14px 0 6px;
+  }
+  .card-body h3:first-child { margin-top: 0; }
+  .card-body p { margin-bottom: 10px; }
+  .card-body ul, .card-body ol {
+    padding-left: 20px;
+    margin-bottom: 10px;
+  }
+  .card-body li { margin-bottom: 6px; }
+
+  /* Callouts */
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  .callout.iky {
+    background: var(--green-bg);
+    border-left-color: var(--green-border);
+  }
+  .callout-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .callout.iky .callout-title { color: var(--green-border); }
+
+  /* Interactive Term Highlight */
+  .term {
+    background: #eef4fb;
+    color: var(--primary);
+    border-bottom: 1.5px dashed var(--accent);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Flashcards View */
+  .fc-filter {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .fc-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .flashcard {
+    background: transparent;
+    perspective: 1000px;
+    height: 185px;
+    cursor: pointer;
+  }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .fc-inner {
+    transform: rotateY(180deg);
+  }
+  .fc-front, .fc-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .fc-front {
+    background: #fff;
+  }
+  .fc-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .fc-front h4 {
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  .fc-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .fc-back {
+    background: var(--primary);
+    color: #fff;
+    transform: rotateY(180deg);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    overflow-y: auto;
+  }
+
+  /* Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 11px 12px;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f9fbfd; }
+  td:first-child { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+  /* Modal for inline concept popup */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 28px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    animation: slideUp 0.2s ease;
+  }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; }
+    .modal-sheet { border-radius: 14px; margin: 16px; }
+  }
+  @keyframes slideUp { from { transform: translateY(30px); } to { transform: translateY(0); } }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .modal-header h3 { color: var(--primary); font-size: 1.1rem; }
+  .modal-close {
+    background: #f3f4f6;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* References */
+  .ref-list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.84rem;
+    color: #374151;
+  }
+  .ref-list li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="course-tag">Endüstri Sosyolojisi · İKY Bölümü</div>
+  <h1>20. Yüzyılda Çalışmanın Dönüşümü</h1>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('notes', this)">📖 Ders Notu</button>
+    <button class="tab-btn" onclick="switchTab('cards', this)">🗂️ Bilgi Kartları</button>
+    <button class="tab-btn" onclick="switchTab('compare', this)">📊 Karşılaştırma</button>
+    <button class="tab-btn" onclick="switchTab('refs', this)">📚 Kaynakça & İzleme</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: DERS NOTU -->
+  <div id="tab-notes" class="view-section active">
+    <div class="controls-bar">
+      <span style="font-size:0.8rem; color:var(--muted);">💡 Altı çizili kavramlara dokunarak tanımını görebilirsiniz.</span>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-small" onclick="toggleAll(true)">Tümünü Aç</button>
+        <button class="btn-small" onclick="toggleAll(false)">Kapat</button>
+      </div>
+    </div>
+
+    <!-- Örnek Olay -->
+    <details class="topic-card" open>
+      <summary>Örnek Olay: Highland Park'ta Bir Kış Sabahı</summary>
+      <div class="card-body">
+        <p><strong>5 Ocak 1914.</strong> Ford Motor Company, Detroit yakınlarındaki Highland Park fabrikasında çalışanlara artık günde 5 dolar ödeneceğini ve iş gününün 9 saatten 8 saate indirileceğini duyurdu. O güne kadar günlük ücret 2,34 dolar civarındaydı; yani ücret bir gecede iki katına çıkıyordu. Fabrika kapısında on bini aşan iş arayan toplandı ve 12 Ocak sabahı kalabalık kontrol edilemeyince yönetim itfaiye hortumlarıyla insanların üzerine su sıktırdı.</p>
+        <p>Bu kararın perde arkası cömertlikten çok farklıydı. 1913'te devreye giren hareketli montaj bandı işçiler için o kadar tekdüze ve yıpratıcıydı ki fabrikanın işgücü devir oranı <strong>%370'e</strong> ulaşmıştı: 14 bin kişilik kadroyu korumak için yılda 50 binden fazla kişi işe alınıyordu.</p>
+        <p>Üstelik 5 dolar herkese verilmiyordu. Ücretin önemli bir kısmı <strong>“kâr payı”</strong> olarak ödeniyor ve bunu almak için “uygun” bir özel hayat sürmek gerekiyordu. Bunu denetlemek için kurulan <span class="term" data-term="Sosyoloji Departmanı">Sosyoloji Departmanı</span> müfettişleri işçilerin evlerine giderek temizliğe, içki-kumar alışkanlıklarına, banka birikimlerine ve aile düzenine bakıyordu.</p>
+        <p><strong>Yüz yıl sonra bugün:</strong> Büyük bir e-ticaret deposunda işçi, elindeki terminalin gösterdiği rafa koşuyor ve “görev dışında geçen süre” (<em>time off task</em>) göstergesiyle saniye saniye izleniyor. Kapıda hortum yok, evlere müfettiş gelmiyor; ama ekran her şeyi görüyor.</p>
+        <div class="callout">
+          <span class="callout-title">Okumaya Başlamadan Önce Düşünün</span>
+          <ul>
+            <li>Ford neden ücretleri ikiye katlamayı, bandın hızını düşürmeye tercih etti?</li>
+            <li>İşverenin çalışanın özel hayatıyla ilgilenmesi hangi noktada “refah”, hangi noktada “denetim” olur?</li>
+            <li>1914'teki Sosyoloji Departmanı ile bugünün dijital performans sistemleri arasında ne gibi benzerlikler var?</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- Giriş -->
+    <details class="topic-card">
+      <summary>Giriş: Bir Üretim Yönteminden Fazlası</summary>
+      <div class="card-body">
+        <p>19. yüzyıl fabrikasında işin nasıl yapılacağına ve ne kadar süreceğine çoğu zaman hâlâ ustalar ve kalifiye işçiler karar veriyordu. 20. yüzyıl ise yönetimin bu bilgiye el koymaya çalıştığı yüzyıl oldu. <strong>Taylorizm, Fordizm ve post-Fordizm</strong> bu dönüşümün üç büyük durağıdır.</p>
+        <p>İtalyan düşünür <strong>Antonio Gramsci'nin</strong> belirttiği gibi Fordizm yalnızca bir fabrika düzeni değil; bir yaşam tarzı, tüketim modeli ve yeni bir insan tipi yaratma projesiydi. Post-Fordizm de yalnızca esnek fabrikaları değil, istihdam ilişkilerinin ve devletin rolünün yeniden düzenlenmesini anlatır.</p>
+        <div class="callout iky">
+          <span class="callout-title">İKY Öğrencileri İçin Önemi</span>
+          İş analizi, iş tanımları, bilimsel personel seçimi, performans standartları, teşvik primleri, ekip çalışması ve yetkinlik yönetimi gibi bugünün İK araçları bu tarihsel deneyimlerin içinden doğdu. Bu bölüm mesleğinizin soy ağacını anlatır.
+        </div>
+      </div>
+    </details>
+
+    <!-- 1. Taylorizm -->
+    <details class="topic-card">
+      <summary>1. Bilimsel Yönetim: Taylorizm</summary>
+      <div class="card-body">
+        <h3>1.1. 19. Yüzyıl Sonunda Amerikan Fabrikası ve “Kaytarma”</h3>
+        <p>19. yüzyılın son çeyreğinde ABD'de binlerce göçmen işçiyi toplayan dev fabrikalar kuruldu. Yöneticilerin temel sorunu, işin gerçekte nasıl yapıldığını ve ne kadar sürmesi gerektiğini bilmemeleriydi; bu bilgi ustaların kafasındaydı. Ayrıca yaygın <strong>parça başı ücret</strong> sisteminde işçiler hızlanınca işveren birim ücreti düşürüyordu. İşçiler de buna tepki olarak aralarında anlaşıp üretimi sınırlıyor, fazla çalışanları (“hız kesici” / <em>rate buster</em>) dışlıyordu.</p>
+        <p><strong>Frederick Winslow Taylor (1856–1915)</strong>, işçilerin üretimi bilinçli olarak kısıtlamasını <span class="term" data-term="Kaytarma (Soldiering)">kaytarma (soldiering)</span> olarak adlandırdı ve ikiye ayırdı: İnsan doğasından gelen <em>doğal kaytarma</em> ve işçilerin aralarında anlaşarak tempoyu düşürdüğü <em>sistematik kaytarma</em>. Taylor'a göre çözüm, işin bilgisini işçilerden alıp yönetime aktarmaktı.</p>
+
+        <h3>1.2. Deneyler ve Zaman-Hareket Etüdü</h3>
+        <p>Bethlehem Çelik'teki <strong>pik demir yükleme deneyinde</strong> Taylor, günde ortalama 12,5 ton demir yükleyen işçilerin hareketlerini kronometreyle ölçüp dinlenme aralarını düzenleyerek “Schmidt” adlı işçiye günde <strong>47 ton</strong> yükletti. Üretim yaklaşık 4 kat artarken ücret yalnızca %60 arttı. <strong>Kürek deneyinde</strong> ise her malzeme için yaklaşık 9,5 kiloluk ideal yükü taşıyacak farklı boyda kürekler tasarlatarak işçi sayısını 400–600 kişiden 140'a indirdi.</p>
+        <p>Temel araç <span class="term" data-term="Zaman ve Hareket Etüdü">zaman ve hareket etüdü</span> idi: İş en küçük hareketlere bölünüyor, kronometreyle ölçülüyor ve işi yapmanın <strong>“tek en iyi yolu”</strong> (<em>the one best way</em>) yazılı talimat kartlarına dökülüyordu.</p>
+
+        <h3>1.3. Bilimsel Yönetimin Dört İlkesi</h3>
+        <ol>
+          <li>Kulaktan dolma bilgiler yerine her iş için bilimsel yöntem geliştirilmelidir.</li>
+          <li>İşçiler bilimsel olarak seçilmeli ve eğitilmelidir.</li>
+          <li>Yönetim, bilimsel yönteme uyulması için işçilerle işbirliği yapmalıdır.</li>
+          <li><strong>Düşünme ile yapmanın ayrılması:</strong> Planlama ve tasarım mühendislere/yöneticilere, uygulama ise yalnızca işçiye ait olmalıdır.</li>
+        </ol>
+        <p>Sistem; uzmanlaşmış <strong>fonksiyonel ustabaşılık</strong> ve standardı tutturana yüksek, tutturamayana düşük birim ücret veren <strong>farklılaştırılmış parça başı ücret</strong> ile tamamlandı.</p>
+
+        <h3>1.4. Direniş ve Braverman'ın Vasıfsızlaştırma Tezi</h3>
+        <p>1911'de Watertown Tophanesi'nde kronometre kullanımına karşı grev çıktı ve ABD Kongresi devlet fabrikalarında zaman etüdünü yasakladı. Amerikalı Marksist yazar <strong>Harry Braverman</strong> (1974), Taylorizmin temel sonucunun <span class="term" data-term="Vasıfsızlaştırma (Deskilling)">vasıfsızlaştırma (deskilling)</span> olduğunu gösterdi: İşler basitleştikçe işçinin becerisine ihtiyaç azalır, işçi kolayca değiştirilebilir hale gelir ve pazarlık gücü düşer.</p>
+
+        <div class="callout iky">
+          <span class="callout-title">İKY Bağlantısı: Taylor'ın Mirası</span>
+          İş analizi, iş tanımları, “doğru işe doğru insan” seçimi ve performansa dayalı ücret Taylor'ın mirasıdır. Ancak çalışanı yalnızca parayla motive olan, düşünmeyen bir nesne gibi görmesi, 1920'lerde Elton Mayo ve Hawthorne araştırmalarıyla doğan <strong>İnsan İlişkileri Yaklaşımı'na</strong> zemin hazırladı.
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. Fordizm -->
+    <details class="topic-card">
+      <summary>2. Fordizm: Bant, Ücret ve Toplum</summary>
+      <div class="card-body">
+        <h3>2.1. Hareketli Montaj Bandı ve Fabrika Düzeni</h3>
+        <p><strong>Henry Ford (1863–1947)</strong>, tek bir modelden standart ve ucuz otomobil (Model T) üretmeyi hedefledi. Chicago mezbahalarından esinlenerek 1913'te kurduğu <strong>hareketli montaj bandı</strong> sayesinde şasi montajı 12,5 saatten 1,5 saate indi, Model T'nin fiyatı 850 dolardan 300 doların altına düştü.</p>
+        <ul>
+          <li><strong>Standart ürün ve değiştirilebilir parçalar:</strong> Parçaları el aletleriyle uyduran kalifiye “ayarcılara” gerek kalmadı.</li>
+          <li><strong>Tek amaçlı makineler ve katılık:</strong> Tek işlemi hızla yapan makineler modele özgüydü; ürün değiştirmek fabrikayı baştan kurmak demekti.</li>
+          <li><strong>Teknik kontrol:</strong> İktisatçı Richard Edwards'ın <span class="term" data-term="Teknik Kontrol">teknik kontrol</span> dediği bu düzende işin hızını ustabaşı değil, doğrudan bandın hızı belirliyordu.</li>
+          <li><strong>Aşırı işbölümü ve yarı vasıflı işçi:</strong> Birkaç saniyelik basit hareketler sayesinde dil bilmeyen göçmenler kolayca çalıştırılabildi ve işçi kolayca değiştirilebilir hale geldi.</li>
+          <li><strong>Dikey bütünleşme ve kitle tüketimi:</strong> Hammaddeden son ürüne tüm zinciri tek çatı altında toplayan Ford, üretilen malların satılabilmesi için işçilerin de tüketici olması gerektiğini gördü.</li>
+        </ul>
+
+        <h3>2.2. Bir Toplum Modeli Olarak Fordizm</h3>
+        <p><strong>Antonio Gramsci</strong>, yüksek ücret ve tüketim imkânlarının zorlamanın yerini rızaya bıraktığını ve “hegemonyanın fabrikada doğduğunu” savundu. <strong>Fransız Regülasyon Okulu</strong> ise Fordizmi, kitle üretimi ile kitle tüketiminin uyumunu anlatan <span class="term" data-term="Birikim Rejimi ve Düzenleme Tarzı">birikim rejimi</span> ve bunu destekleyen kurumları (sendikalar, toplu pazarlık, refah devleti) anlatan <strong>düzenleme tarzı</strong> ile açıkladı.</p>
+        <p>1945–1973 arası kapitalizmin <strong>“altın çağı”</strong> olarak anılsa da bu güvenceler ağırlıklı olarak Batı'daki büyük fabrikalarda çalışan beyaz erkek işçilere aitti; kadınlar ve göçmenler büyük ölçüde dışarıdaydı.</p>
+
+        <div class="callout iky">
+          <span class="callout-title">İKY Bağlantısı: Sosyoloji Departmanı Bugün Nerede?</span>
+          Refah kapitalizminin uç örneği olan Sosyoloji Departmanı'nın yerini bugün sağlıklı yaşam (<em>wellness</em>) uygulamaları, adım sayar kampanyaları, adayların sosyal medya incelemeleri ve <em>people analytics</em> aldı. Çalışan refahı ile özel hayatın denetimi arasındaki sınırı Türkiye'de <strong>6698 sayılı KVKK</strong> çizmeye çalışmaktadır.
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. Çalışanlar ve Kriz -->
+    <details class="topic-card">
+      <summary>3. Fordizmde Çalışan Deneyimi ve Fordizmin Krizi</summary>
+      <div class="card-body">
+        <h3>3.1. Çalışanlar Açısından İki Yüzlü Sonuçlar</h3>
+        <p>Fordizm bir yandan gerçek ücretleri artırdı; 8 saatlik iş günü, kıdem, emeklilik ve sağlık güvenceleri getirdi. Öte yandan sosyolog <strong>Robert Blauner</strong> (1964), otomobil montaj bandını <span class="term" data-term="Yabancılaşma (Blauner)">yabancılaşmanın</span> (güçsüzlük, anlamsızlık, yalıtılmışlık, kendine yabancılaşma) en yüksek olduğu yer olarak tanımladı. Goldthorpe ve arkadaşları ise işçilerin işe yalnızca dışarıdaki hayatı finanse etmek için katlandığını (<strong>araçsal tutum</strong>) gösterdi.</p>
+
+        <h3>3.2. 1960'ların Sonunda Fordizmin Krizi</h3>
+        <ul>
+          <li><strong>İşyeri içi direniş:</strong> Genç ve eğitimli kuşak monoton ve aşırı hızlı banda isyan etti; devamsızlık, sabotaj ve “vahşi grevler” (1972 GM Lordstown grevi – “mavi yakalı hüzün”) arttı.</li>
+          <li><strong>Verimlilik sınırları:</strong> Bandı daha fazla hızlandırmak imkânsızlaşınca kârlar sıkıştı.</li>
+          <li><strong>Tüketici talebinin değişmesi:</strong> Standart ürünlere doyan tüketiciler çeşitlilik ve kişiselleştirme istedi.</li>
+          <li><strong>Küresel rekabet ve ekonomik krizler:</strong> Japon otomotiv sanayisinin yükselişi, 1971 Bretton Woods çöküşü ve 1973–79 petrol krizleri (<strong>stagflasyon</strong>) sonrası 1980'lerde Thatcher ve Reagan ile <strong>neoliberal politikalar</strong> öne çıktı.</li>
+          <li><strong>Yeni Uluslararası İşbölümü:</strong> Emek yoğun üretim ucuz işgücü olan Asya ve Latin Amerika'ya kaydırıldı.</li>
+        </ul>
+        <p>Coğrafyacı <strong>David Harvey</strong>, Fordizmin sorununu tek kelimeyle özetler: <span class="term" data-term="Katılık ve Esnek Birikim">Katılık</span>. Yeni dönemin anahtar kelimesi ise <strong>Esneklik (Esnek Birikim)</strong> olacaktı.</p>
+      </div>
+    </details>
+
+    <!-- 4. Post-Fordizm Tartışması ve Volvoizm -->
+    <details class="topic-card">
+      <summary>4. Post-Fordizm Tartışması ve Volvoizm (Bandı Kaldırmak)</summary>
+      <div class="card-body">
+        <h3>4.1. Post-Fordizm mi, Neo-Fordizm mi?</h3>
+        <p><strong>Post-Fordizm (kopuş tezi)</strong>, bilgisayarlı makinelerle çeşitli ürünlere ve çok becerili özerk çalışana geçildiğini savunur. <strong>Neo-Fordizm (süreklilik tezi)</strong> ise esnekliğin yalnızca sermaye lehine işlediğini vurgular. Nitekim George Ritzer fast-food mantığının yayılmasını <strong>“McDonaldlaşma”</strong>, araştırmacılar ise çağrı merkezlerini <strong>“kafadaki montaj bandı”</strong> olarak tanımlamıştır.</p>
+
+        <h3>4.2. Volvoizm: Fordizmin Sakıncalarını Aşmak ve Bandı Kaldırmak</h3>
+        <p>1960'ların sonunda İsveç'te tam istihdam, yüksek refah düzeyi ve güçlü sendikalar sayesinde gençler, Fordist montaj bandının aşırı işbölümüne, tekdüzeliğine ve insana makine muamelesi yapan katı temposuna katlanmak istemiyordu. Torslanda fabrikasında işgücü devri ve devamsızlık krize dönüşmüştü.</p>
+        <p>Volvo yönetimi, Fordizmin yarattığı yabancılaşma ve monotonluk sorununu bizzat üretim örgütlenmesini değiştirerek aşmaya karar verdi. <span class="term" data-term="Sosyoteknik Sistemler">Sosyoteknik sistemler</span> yaklaşımından (işyerinin hem teknik hem sosyal bir sistem olduğu ve teknolojinin tek bir iş örgütlenmesini zorunlu kılmadığı fikri) beslenen Volvo, 1974'te <strong>Kalmar</strong> ve en ileri aşama olarak 1989'da <strong>Uddevalla</strong> fabrikalarında geleneksel montaj bandını tamamen kaldırdı.</p>
+        <p>Fordist bantta bir işçinin işlem süresi bir dakikanın altındayken, Uddevalla'da küçük işçi ekipleri bütün bir otomobili baştan sona birlikte monte ediyor, iş çevrimi saatlerle ölçülüyor ve ekipler iş temposu ile rotasyonu kendileri belirliyordu. Bu uygulama, Fordizmin sakıncalarına doğrudan bir yanıt olarak Taylorizmin düşünme ile yapmayı ayıran mantığının tersine çevrilmesiydi. 1993–94'te ekonomik daralma nedeniyle fabrikalar kapatılsa da Volvo deneyimi, iş örgütlenmesinin teknolojinin zorunlu bir kaderi değil, <strong>yönetimsel ve toplumsal bir tercih</strong> olduğunu kanıtladı.</p>
+
+        <div class="callout iky">
+          <span class="callout-title">İKY Bağlantısı: İş Tasarımı Kavramları</span>
+          İş genişletme, iş zenginleştirme, iş rotasyonu, özerk çalışma grupları ve Hackman-Oldham'ın <strong>İş Özellikleri Modeli</strong> (beceri çeşitliliği, görev bütünlüğü, görev önemi, özerklik, geri bildirim) bu dönemin mirasıdır.
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. Esnek Uzmanlaşma ve Yalın Üretim -->
+    <details class="topic-card">
+      <summary>5. Esnek Uzmanlaşma ve Yalın Üretim (Toyotizm)</summary>
+      <div class="card-body">
+        <h3>5.1. Esnek Uzmanlaşma ve Üçüncü İtalya</h3>
+        <p><strong>Michael Piore ve Charles Sabel</strong> (1984), programlanabilir makineler sayesinde küçük işletmelerin küçük partiler halinde çeşitli ürünler üretebileceğini savundu. En ünlü örnekleri, Kuzey-Orta İtalya'da (<strong>“Üçüncü İtalya”</strong>) hem rekabet eden hem de sipariş paylaşarak işbirliği yapan küçük işletme ağlarıydı (<strong>sanayi bölgeleri</strong>). Ancak eleştirmenler bu tablonun arkasında uzun çalışma saatleri, sendikasızlık ve kayıt dışı göçmen/kadın emeğinin bulunduğunu gösterdi.</p>
+
+        <h3>5.2. Yalın Üretim ve Toyotizm (Japonya)</h3>
+        <p>II. Dünya Savaşı sonrası Japonya'da sermaye kıtlığı ve dar iç pazar nedeniyle az sayıda ama çok çeşitli araç üretmek gerekiyordu. 1949–50 grev yenilgisinin ardından kurulan şirket sendikacılığı zemininde <strong>Taiichi Ohno</strong> Toyota Üretim Sistemi'ni geliştirdi.</p>
+        <ul>
+          <li><strong>İsrafı yok etmek (<span class="term" data-term="Muda (İsraf)">muda</span>):</strong> Değer katmayan her şey (fazla stok, bekleme, gereksiz hareket) israftır.</li>
+          <li><strong>Tam zamanında üretim (<span class="term" data-term="Tam Zamanında Üretim (JIT) ve Kanban">JIT</span>) ve Kanban:</strong> Stok tutulmaz; bir sonraki aşama ihtiyacı olan parçayı <em>kanban</em> kartlarıyla önceki aşamadan çeker.</li>
+          <li><strong>Otonomasyon (<span class="term" data-term="Jidoka ve Andon">Jidoka</span>) ve Andon:</strong> Kalite kaynağında sağlanır; hata gören işçi <em>andon</em> ipini çekerek hattı durdurabilir.</li>
+          <li><strong>Sürekli iyileştirme (<span class="term" data-term="Kaizen">Kaizen</span>):</strong> İşçilerin iş süreçlerini iyileştirmek için sürekli öneride bulunması beklenir.</li>
+        </ul>
+
+        <h3>5.3. Eleştirel Bakış: Yalın mı, Zalim mi?</h3>
+        <p>Eleştirel araştırmacılar (Parker ve Slaughter) yalın üretimi <strong>“stresle yönetim”</strong> (<em>management by stress</em>) olarak tanımlar. Ara stok ve yedek işçi olmadığı için hat sürekli sınırda çalışır. Ekipte yedek işçi bulunmadığından izin alan veya yavaş çalışan işçiye ekip arkadaşlarının baskı yapmasına James Barker <span class="term" data-term="Uyumlu Denetim (Concertive Control)">uyumlu denetim (concertive control)</span> adını verir. İşçiler <em>kaizen</em> ile kendi iş standartlarını yükselterek Taylor'ın rüyasını gönüllü biçimde gerçekleştirirken, aşırı çalışmaya bağlı ölümler (<strong>karoshi</strong>) ve tedarik zinciri kırılganlığı sistemin ağır bedelleri olarak öne çıkar.</p>
+
+        <div class="callout iky">
+          <span class="callout-title">İKY Bağlantısı: Yalın Üretim ve İK</span>
+          Toplam kalite yönetimi, öneri sistemleri, beceri matrisleri, 5S ve tutum odaklı performans değerlendirmeleri yalın üretimin ürünüdür. Bu model İK'dan çalışanın sadece kas gücünü değil, zihnini ve duygusal bağlılığını da harekete geçirmesini ister.
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. Esnek Firma, İKY ve Türkiye -->
+    <details class="topic-card">
+      <summary>6. Esneklik Kimin İçin? Güvencesizleşme ve Türkiye</summary>
+      <div class="card-body">
+        <h3>6.1. Atkinson'ın Esnek Firma Modeli ve Prekarizasyon</h3>
+        <p><strong>John Atkinson</strong> (1984), şirketlerin işgücünü ikiye ayırdığını gösterdi: Kadrolu ve güvenceli, çok yönlü görevler üstlenen <strong>çekirdek işgücü</strong> (<span class="term" data-term="İşlevsel ve Sayısal Esneklik">işlevsel esneklik</span>) ile yarı zamanlı, geçici ve taşeron çalışanlardan oluşan <strong>çevre işgücü</strong> (<strong>sayısal esneklik</strong>). Bu yapı çalışanların büyük kesimi için <span class="term" data-term="Prekarizasyon">prekarizasyon (güvencesizleşme)</span> yarattı. Sosyolog <strong>Richard Sennett</strong> (<em>Karakter Aşınması</em>), uzun vadenin yok olduğu esnek kapitalizmin sadakat ve güven duygusunu aşındırdığını vurgular.</p>
+        <p>1980'lerde toplu pazarlığa dayalı “Personel Yönetimi” yerini “İnsan Kaynakları Yönetimi”ne bırakırken, Karen Legge'in belirttiği gibi çalışan bağlılığını öne çıkaran “yumuşak” söylem, maliyet düşürmeye odaklanan “sert” gerçeklerle birlikte yürüdü. Bugün kuryeler ve depo işçileri <strong>“algoritmik yönetim”</strong> veya <strong>“dijital Taylorizm”</strong> ile denetlenmektedir.</p>
+
+        <h3>6.2. Kısaca Türkiye</h3>
+        <ul>
+          <li><strong>İthal İkameci Dönem ve Çevre Fordizmi:</strong> 1930'larda Sümerbank ile başlayan sanayileşme, 1960'larda iç pazara yönelik üretimle (Otosan, Tofaş, Oyak-Renault) hızlandı. 1961 Anayasası sendikal hakları geliştirse de Alain Lipietz'in <span class="term" data-term="Çevre Fordizmi">çevre Fordizmi</span> dediği gibi teknoloji dışa bağımlıydı, refah devleti zayıftı ve işgücünün çoğunluğu tarım ve kayıt dışı sektördeydi.</li>
+          <li><strong>1980 Sonrası ve Yalın Üretim:</strong> 24 Ocak 1980 kararları ve 12 Eylül darbesiyle ihracata dayalı modele geçildi. 1996 Gümrük Birliği sonrası Bursa, Kocaeli ve Manisa'daki otomotiv ve beyaz eşya fabrikalarında tam zamanında üretim, <em>kaizen</em>, 5S ve taşeronlaşma yaygınlaştı. 2003 tarihli <strong>4857 sayılı İş Kanunu</strong> esnek çalışmaya yasal zemin sağladı.</li>
+          <li><strong>Metal Fırtına (2015):</strong> Bursa'daki otomotiv fabrikalarında binlerce işçinin iş bırakması, stoksuz çalışan tam zamanında üretim sisteminin işçilere verdiği gücü gösterdi: Tek bir fabrikada duran üretim tüm tedarik zincirini ve ihracatı kilitleyebiliyordu.</li>
+        </ul>
+
+        <div class="callout">
+          <span class="callout-title">Bölüm Sonu Tartışma Soruları</span>
+          <ol>
+            <li>Taylor'ın “düşünme ile yapmanın ayrılması” ilkesi bugün gözlemlediğiniz bir işyerinde nasıl görünüyor?</li>
+            <li>Ford'un beş dolarlık günü bir cömertlik mi, yoksa bir kontrol stratejisi miydi?</li>
+            <li>Volvo deneyimi neden yaygınlaşamadı? İşgücü piyasası koşulları iş tasarımını nasıl etkiler?</li>
+            <li>Kaizen ve öneri sistemleri çalışanı güçlendirir mi, yoksa bilgisine el koymanın yeni bir yolu mudur?</li>
+            <li>Bir lojistik şirketinde İK uzmanı olarak algoritmik performans sistemi kurmanız istense hangi etik soruları sorardınız?</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- TAB 2: BİLGİ KARTLARI -->
+  <div id="tab-cards" class="view-section">
+    <input type="text" class="fc-filter" id="fcSearch" placeholder="🔍 Kavram ara (örn. Volvoizm, Muda, Braverman, Teknik Kontrol)..." onkeyup="filterCards()">
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Kartın üzerine dokunarak açıklamasını çevirebilirsiniz.</p>
+    <div class="fc-grid" id="fcContainer"></div>
+  </div>
+
+  <!-- TAB 3: KARŞILAŞTIRMA TABLOSU -->
+  <div id="tab-compare" class="view-section">
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Tabloyu sağa-sola kaydırarak dört üretim modelini karşılaştırabilirsiniz.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Özellik</th>
+            <th>Taylorizm</th>
+            <th>Fordizm</th>
+            <th>Volvoizm</th>
+            <th>Yalın Üretim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Temel Amaç</td>
+            <td>İş süreçlerini bilimselleştirmek, kaytarmayı önlemek</td>
+            <td>Standart ürünlerin kitle üretimi ve kitle tüketimi</td>
+            <td>Fordizmin monotonluğunu ve yabancılaşmayı aşmak</td>
+            <td>İsrafı (<em>muda</em>) yok etmek, esneklik ve sıfır hata</td>
+          </tr>
+          <tr>
+            <td>İşin Tasarımı</td>
+            <td>En küçük parçalara bölünmüş, kronometreyle ölçülmüş hareketler</td>
+            <td>Hareketli montaj bandına bağlı kısa iş çevrimleri (&lt;1 dk)</td>
+            <td>Bandın kaldırılması; özerk ekiplerle bütün araç montajı</td>
+            <td>Ekip çalışması, iş rotasyonu, çok becerili işçi</td>
+          </tr>
+          <tr>
+            <td>Kontrol Biçimi</td>
+            <td>Zaman etüdü, talimat kartları, parça başı ücret</td>
+            <td>Teknik kontrol (bandın hızı) ve Sosyoloji Departmanı</td>
+            <td>Ekip içi öz-yönetim ve sosyoteknik uyum</td>
+            <td>Akran denetimi (<em>concertive control</em>), <em>kaizen</em>, dijital izleme</td>
+          </tr>
+          <tr>
+            <td>Kalite Kontrol</td>
+            <td>Ustabaşları ve standartlara uyum</td>
+            <td>Üretim sonunda ayrı denetçiler tarafından</td>
+            <td>Ekip sorumluluğunda bütünlüklü üretim</td>
+            <td>Kaynağında kalite (<em>jidoka</em>), <em>andon</em> ipi ile hattı durdurma</td>
+          </tr>
+          <tr>
+            <td>Stok Anlayışı</td>
+            <td>Üretimi maksimize etmeye odaklı</td>
+            <td>Her ihtimale karşı yüksek stok (“itme” sistemi)</td>
+            <td>Ekipler arası tampon ara stoklar</td>
+            <td>Sıfır stok, tam zamanında üretim (JIT / “çekme” sistemi)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: KAYNAKÇA & İZLEME -->
+  <div id="tab-refs" class="view-section">
+    <details class="topic-card" open>
+      <summary>🎬 Film ve Roman Önerileri</summary>
+      <div class="card-body">
+        <h3>Filmler</h3>
+        <ul>
+          <li><strong>Modern Zamanlar</strong> (Charlie Chaplin, 1936): Bant hızı ve dijital gözetim hicvi.</li>
+          <li><strong>Mavi Yaka</strong> (Paul Schrader, 1978): Detroit'te bant işçileri ve sendika ilişkileri.</li>
+          <li><strong>Gung Ho</strong> (Ron Howard, 1986): ABD ve Japon çalışma kültürlerinin çatışması.</li>
+          <li><strong>Amerikan Fabrikası</strong> (2019): Küresel üretim, verimlilik baskısı ve sendika mücadelesi.</li>
+          <li><strong>Üzgünüz, Size Ulaşamadık</strong> (Ken Loach, 2019): Algoritmik yönetim ve güvencesiz kuryelik.</li>
+          <li><strong>Bitmeyen Yol</strong> (Duygu Sağıroğlu, 1965): Türkiye'de sanayileşme ve göç.</li>
+        </ul>
+        <h3>Romanlar</h3>
+        <ul>
+          <li><strong>Cesur Yeni Dünya</strong> (Aldous Huxley): Fordist toplum distopyası.</li>
+          <li><strong>Biz</strong> (Yevgeni Zamyatin): Taylorist toplum kurgusu.</li>
+          <li><strong>Gecenin Sonuna Yolculuk</strong> (Louis-Ferdinand Céline): Bant işinin bedene ve zihne etkisi.</li>
+          <li><strong>Bereketli Topraklar Üzerinde</strong> (Orhan Kemal): Türkiye'de erken dönem fabrika işçiliği.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="topic-card" open>
+      <summary>📚 Akademik Kaynakça</summary>
+      <div class="card-body">
+        <ul class="ref-list">
+          <li>Adler, P. S. (1993). Time-and-motion regained. <em>Harvard Business Review</em>, 71(1), 97–108.</li>
+          <li>Aglietta, M. (1979). <em>A theory of capitalist regulation: The US experience</em>. London: New Left Books.</li>
+          <li>Amin, A. (Ed.). (1994). <em>Post-Fordism: A reader</em>. Oxford: Blackwell.</li>
+          <li>Amin, A., &amp; Robins, K. (1990). The re-emergence of regional economies? <em>Environment and Planning D</em>, 8(1), 7–34.</li>
+          <li>Atkinson, J. (1984). Manpower strategies for flexible organisations. <em>Personnel Management</em>, 16(8), 28–31.</li>
+          <li>Barker, J. R. (1993). Tightening the iron cage: Concertive control in self-managing teams. <em>Administrative Science Quarterly</em>, 38(3), 408–437.</li>
+          <li>Berggren, C. (1992). <em>Alternatives to lean production: Work organization in the Swedish auto industry</em>. Ithaca: ILR Press.</li>
+          <li>Beynon, H. (1973). <em>Working for Ford</em>. Harmondsworth: Penguin.</li>
+          <li>Blauner, R. (1964). <em>Alienation and freedom: The factory worker and his industry</em>. Chicago: University of Chicago Press.</li>
+          <li>Braverman, H. (2008). <em>Emek ve tekelci sermaye</em> (Ç. Çidamlı, Çev.). İstanbul: Kaynak Yayınları. (Orijinal eser 1974).</li>
+          <li>Edwards, R. (1979). <em>Contested terrain: The transformation of the workplace in the twentieth century</em>. New York: Basic Books.</li>
+          <li>Goldthorpe, J. H., Lockwood, D., Bechhofer, F., &amp; Platt, J. (1968). <em>The affluent worker</em>. Cambridge: Cambridge University Press.</li>
+          <li>Gramsci, A. (1971). Americanism and Fordism. <em>Selections from the prison notebooks</em> içinde (s. 277–318). London: Lawrence &amp; Wishart.</li>
+          <li>Hackman, J. R., &amp; Oldham, G. R. (1980). <em>Work redesign</em>. Reading, MA: Addison-Wesley.</li>
+          <li>Harvey, D. (1997). <em>Postmodernliğin durumu</em> (S. Savran, Çev.). İstanbul: Metis. (Orijinal eser 1989).</li>
+          <li>Legge, K. (1995). <em>Human resource management: Rhetorics and realities</em>. Basingstoke: Macmillan.</li>
+          <li>Lipietz, A. (1987). <em>Mirages and miracles: The crises of global Fordism</em>. London: Verso.</li>
+          <li>Nichols, T., &amp; Suğur, N. (2004). <em>Global management, local labour: Turkish workers and modern industry</em>. Palgrave Macmillan.</li>
+          <li>Ohno, T. (1988). <em>Toyota production system: Beyond large-scale production</em>. Cambridge, MA: Productivity Press.</li>
+          <li>Parker, M., &amp; Slaughter, J. (1988). <em>Choosing sides: Unions and the team concept</em>. Boston: South End Press.</li>
+          <li>Piore, M. J., &amp; Sabel, C. F. (1984). <em>The second industrial divide</em>. New York: Basic Books.</li>
+          <li>Ritzer, G. (1998). <em>Toplumun McDonaldlaştırılması</em> (Ş. S. Kaya, Çev.). İstanbul: Ayrıntı. (Orijinal eser 1993).</li>
+          <li>Sandberg, Å. (Ed.). (1995). <em>Enriching production: Perspectives on Volvo's Uddevalla plant</em>. Aldershot: Avebury.</li>
+          <li>Sennett, R. (2002). <em>Karakter aşınması</em> (B. Yıldırım, Çev.). İstanbul: Ayrıntı. (Orijinal eser 1998).</li>
+          <li>Taylor, F. W. (1911). <em>The principles of scientific management</em>. New York: Harper &amp; Brothers.</li>
+          <li>Trist, E. L., &amp; Bamforth, K. W. (1951). Some social and psychological consequences of the longwall method of coal-getting. <em>Human Relations</em>, 4(1), 3–38.</li>
+          <li>Womack, J. P., Jones, D. T., &amp; Roos, D. (1990). <em>The machine that changed the world</em>. New York: Rawson Associates.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<!-- Inline Term Modal -->
+<div class="modal-backdrop" id="termModal" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 id="modalTitle">Kavram</h3>
+      <button class="modal-close" onclick="document.getElementById('termModal').classList.remove('open')">×</button>
+    </div>
+    <p id="modalDesc" style="font-size:0.95rem; color:#374151;"></p>
+  </div>
+</div>
+
+<script>
+const concepts = [
+  { term: "Kaytarma (Soldiering)", cat: "Taylorizm", def: "Taylor'ın işçilerin üretimi bilinçli olarak kısıtlamasına verdiği ad. İkiye ayrılır: İnsan doğasından gelen 'doğal kaytarma' ve işçilerin ücret kesintisi korkusuyla aralarında anlaşarak tempoyu düşürdüğü 'sistematik kaytarma'." },
+  { term: "Zaman ve Hareket Etüdü", cat: "Taylorizm", def: "Bir işin en küçük fiziksel hareketlere ayrılması, her hareketin kronometreyle ölçülmesi, gereksiz hareketlerin ayıklanması ve işi yapmanın 'tek en iyi yolunun' belirlenmesi tekniği." },
+  { term: "Vasıfsızlaştırma (Deskilling)", cat: "Taylorizm / Braverman", def: "Harry Braverman'ın kavramı: İşin tasarımının uygulamadan ayrılması ve görevlerin basitleştirilmesiyle işçinin becerisine duyulan ihtiyacın azalması, işçinin kolayca ikame edilebilir hale gelmesi." },
+  { term: "Teknik Kontrol", cat: "Fordizm / Edwards", def: "Richard Edwards'ın kavramı: İşin hızını ve ritmini belirleme yetkisinin ustabaşının kişisel otoritesinden çıkıp doğrudan makinenin (hareketli montaj bandının) kendisine geçmesi." },
+  { term: "Sosyoloji Departmanı", cat: "Fordizm", def: "1914'te Ford'un günde 5 dolarlık 'kâr payı' ücretini hak etmek için işçilerin ev temizliği, içki-kumar alışkanlıkları ve aile düzenlerini ev ziyaretleriyle denetleyen birim." },
+  { term: "Birikim Rejimi ve Düzenleme Tarzı", cat: "Regülasyon Okulu", def: "Birikim rejimi, kitle üretimi ile kitle tüketiminin uyumunu; düzenleme (regülasyon) tarzı ise bu uyumu sağlayan sendikalar, toplu pazarlık ve refah devleti gibi kurumları ifade eder." },
+  { term: "Yabancılaşma (Blauner)", cat: "Fordizm", def: "Robert Blauner'ın otomobil montaj bandında en yüksek düzeyde tespit ettiği dört boyutlu durum: Güçsüzlük, anlamsızlık, yalıtılmışlık ve kendine yabancılaşma." },
+  { term: "Katılık ve Esnek Birikim", cat: "Fordizmin Krizi", def: "David Harvey'e göre Fordizmin kriz nedeni 'katılık'tır (katı yatırımlar, katı sözleşmeler). 1970'ler sonrası çözüm ise üretimde, istihdamda ve tüketimde 'esneklik' (esnek birikim) olmuştur." },
+  { term: "Sosyoteknik Sistemler", cat: "Volvoizm", def: "Tavistock Enstitüsü'nün geliştirdiği, bir işyerinin hem teknik hem sosyal bir sistem olduğunu ve teknolojinin tek bir iş örgütlenmesini zorunlu kılmadığını savunan yaklaşım." },
+  { term: "Volvoizm (Kalmar ve Uddevalla)", cat: "Post-Fordizm", def: "Fordist montaj bandının monotonluk ve yabancılaşma sakıncalarını gidermek için bandın kaldırıldığı, özerk işçi ekiplerinin bütün bir otomobili saatler süren döngülerle monte ettiği İsveç modeli." },
+  { term: "Muda (İsraf)", cat: "Yalın Üretim", def: "Toyota sisteminde değer katmayan her türlü faaliyet: Fazla üretim, bekleme, gereksiz taşıma, gereksiz işlem, fazla stok, gereksiz hareket ve kusurlu ürün." },
+  { term: "Tam Zamanında Üretim (JIT) ve Kanban", cat: "Yalın Üretim", def: "Stok maliyetini sıfırlamak için yalnızca sonraki aşamanın talep ettiği kadar parçanın, 'kanban' adı verilen bilgi kartlarıyla önceki aşamadan çekilmesi ('çekme sistemi')." },
+  { term: "Jidoka ve Andon", cat: "Yalın Üretim", def: "Kalitenin üretim sonunda değil kaynağında sağlanması (otonomasyon). Bir hata gören işçinin 'andon' ipini çekerek veya düğmeye basarak üretim hattını durdurabilmesi." },
+  { term: "Kaizen", cat: "Yalın Üretim", def: "Çalışanların kalite çemberleri ve öneri sistemleri aracılığıyla kendi iş süreçlerini daha verimli hale getirmek için sürekli iyileştirme önerilerinde bulunması." },
+  { term: "Uyumlu Denetim (Concertive Control)", cat: "Yalın Üretim", def: "James Barker'ın kavramı: Yedek işçisi olmayan yalın ekiplerde, izin alan veya yavaş çalışan işçiye yönetimin değil bizzat ekip arkadaşlarının baskı yapması (akran denetimi)." },
+  { term: "İşlevsel ve Sayısal Esneklik", cat: "Atkinson Modeli", def: "John Atkinson'ın Esnek Firma modelinde kadrolu 'çekirdek' işçilerden beklenen çok yönlü görev yapabilme becerisi (işlevsel esneklik) ile taşeron/geçici 'çevre' işçilerin kolayca işe alınıp çıkarılması (sayısal esneklik)." },
+  { term: "Prekarizasyon", cat: "Post-Fordizm", def: "Esnek istihdam biçimlerinin yaygınlaşmasıyla çalışanların iş güvencesinden, sosyal haklardan ve öngörülebilir bir gelecekten yoksun kalarak güvencesizleşmesi." },
+  { term: "Çevre Fordizmi", cat: "Türkiye / Lipietz", def: "Alain Lipietz'in Türkiye gibi orta gelirli ülkeler için kullandığı kavram: İthal ikameci sanayileşmeyle kitle üretimi başlamış ancak teknoloji dışa bağımlı, refah devleti zayıf ve kayıt dışı istihdam yüksek kalmıştır." }
+];
+
+const fcContainer = document.getElementById('fcContainer');
+function renderCards(list) {
+  fcContainer.innerHTML = '';
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.onclick = () => card.classList.toggle('flipped');
+    card.innerHTML = `
+      <div class="fc-inner">
+        <div class="fc-front">
+          <span class="fc-badge">${item.cat}</span>
+          <h4>${item.term}</h4>
+          <span class="fc-hint">Açıklama için dokun ↻</span>
+        </div>
+        <div class="fc-back">
+          <p>${item.def}</p>
+        </div>
+      </div>
+    `;
+    fcContainer.appendChild(card);
+  });
+}
+renderCards(concepts);
+
+function filterCards() {
+  const q = document.getElementById('fcSearch').value.toLowerCase();
+  const filtered = concepts.filter(c => c.term.toLowerCase().includes(q) || c.def.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+  renderCards(filtered);
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAll(openState) {
+  document.querySelectorAll('#tab-notes details.topic-card').forEach(d => d.open = openState);
+}
+
+// Inline term modal trigger
+document.querySelectorAll('.term').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const key = el.getAttribute('data-term');
+    const found = concepts.find(c => c.term.toLowerCase().includes(key.toLowerCase()));
+    document.getElementById('modalTitle').innerText = found ? found.term : key;
+    document.getElementById('modalDesc').innerText = found ? found.def : '';
+    document.getElementById('termModal').classList.add('open');
+  });
+});
+
+function closeModal(e) {
+  if (e.target.id === 'termModal') {
+    document.getElementById('termModal').classList.remove('open');
+  }
+}
+</script>
+</body>
+</html>
