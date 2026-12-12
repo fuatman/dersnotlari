@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ADDIE Modeli – Değerlendirme (Evaluation) | İnteraktif Ders Notu</title>
+  <meta name="description" content="Eğitim ve Geliştirme: ADDIE Modeli Değerlendirme Aşaması, Kirkpatrick Dört Düzeyli Model ve Phillips ROI İnteraktif Ders Notları ve Kelime Kartları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      
+      --brand-primary: #2563eb;
+      --brand-primary-hover: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --brand-border: #bfdbfe;
+
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #f0fdfa;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #fff1f2;
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: #f5f3ff;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ecfdf5;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.14);
+      
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --base-font-size: 16px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --bottom-nav-height: 68px;
+      --top-header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-glass: rgba(19, 28, 49, 0.92);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26334d;
+      --border-strong: #334155;
+
+      --brand-primary: #60a5fa;
+      --brand-primary-hover: #93c5fd;
+      --brand-soft: rgba(37, 99, 235, 0.16);
+      --brand-border: rgba(96, 165, 250, 0.35);
+
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: rgba(13, 148, 136, 0.15);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(217, 119, 6, 0.16);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(225, 29, 72, 0.16);
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(124, 58, 237, 0.16);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-top: var(--top-header-height);
+      padding-bottom: calc(var(--bottom-nav-height) + 28px);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 48px;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       TOP HEADER & READING PROGRESS BAR
+       ========================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-header-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 900px) {
+      .top-header {
+        padding: 0 32px;
+      }
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--accent-teal));
+      transition: width 0.15s ease-out;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--brand-primary), var(--accent-teal));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Desktop Top Tabs */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .desktop-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR (THUMB-FRIENDLY)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 900;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .bottom-nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2.1;
+      transition: transform 0.2s;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--brand-primary);
+    }
+
+    .bottom-nav-btn.active svg {
+      transform: translateY(-2px);
+    }
+
+    .bottom-nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 32px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & VIEW PANELS
+       ========================================================================== */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 24px;
+      }
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       HERO BANNER & LEARNING OBJECTIVES
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #e0f2fe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        padding: 32px 28px;
+      }
+      .hero-card h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .hero-subtitle {
+      color: #bae6fd;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero-tip {
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Quick Section Jump Pills */
+    .toc-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .toc-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-pill {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-pill:hover, .toc-pill:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       CARDS, CALLOUTS & ACCORDIONS
+       ========================================================================== */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 640px) {
+      .section-card {
+        padding: 26px 26px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-border);
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--brand-primary);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+    }
+
+    .callout.teal {
+      border-left-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+
+    .callout.rose {
+      border-left-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .callout.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .callout p, .callout li {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Styled Lists */
+    .styled-list {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+      color: var(--text-secondary);
+    }
+
+    .styled-list li {
+      margin-bottom: 7px;
+    }
+
+    .styled-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       INLINE KEY CONCEPT HIGHLIGHT & TOOLTIP TRIGGER
+       ========================================================================== */
+    .concept-term {
+      display: inline;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border-bottom: 2px dashed var(--brand-primary);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .concept-term:hover, .concept-term:active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TABLES
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin: 14px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE ACCORDIONS (FOR KIRKPATRICK LEVELS & REVEALS)
+       ========================================================================== */
+    .accordion-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--brand-soft);
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--brand-primary);
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* ==========================================================================
+       ELIF STORY STATS & TIMELINE
+       ========================================================================== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 600px) {
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+    }
+
+    .stat-val.warn {
+      color: var(--accent-rose);
+    }
+
+    .stat-val.good {
+      color: var(--accent-emerald);
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TAB 2: INTERACTIVE KIRKPATRICK LADDER & ROI CALCULATOR
+       ========================================================================== */
+    .ladder-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .ladder-step:hover {
+      border-color: var(--brand-primary);
+    }
+
+    .ladder-step.active {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ladder-step-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lvl-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lvl-1 { background: #3b82f6; }
+    .lvl-2 { background: #0d9488; }
+    .lvl-3 { background: #d97706; }
+    .lvl-4 { background: #7c3aed; }
+    .lvl-5 { background: #059669; }
+
+    .ladder-detail-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .detail-row {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* ROI Calculator */
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .calc-control {
+      margin-bottom: 16px;
+    }
+
+    .calc-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .calc-value-pill {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand-primary);
+      height: 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .roi-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .roi-metric-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .roi-metric-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TAB 3: FLASHCARDS (KELİME KARTLARI) & GLOSSARY
+       ========================================================================== */
+    .mode-switch {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .mode-switch-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--bg-card);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 3D Flashcard */
+    .flashcard-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 270px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .flashcard-scene {
+        height: 290px;
+      }
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .flashcard-front {
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--brand-soft) 100%);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      border-color: transparent;
+    }
+
+    .flashcard-category {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .flashcard-back .flashcard-category {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .flashcard-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flashcard-back .flashcard-hint {
+      color: #bae6fd;
+    }
+
+    .flashcard-term {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .flashcard-def {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .flashcard-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fc-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fc-btn:hover, .fc-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .fc-master-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fc-btn.known {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .fc-btn.review {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    /* Searchable Glossary */
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .glossary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .glossary-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .glossary-item-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--brand-primary);
+    }
+
+    .glossary-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TAB 4: QUIZ & SELF-ASSESSMENT
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--accent-emerald-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .quiz-feedback.err {
+      background: var(--accent-rose-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-rose);
+    }
+
+    /* ==========================================================================
+       CONCEPT POPOVER BOTTOM SHEET / MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .concept-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 20px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-drag-pill {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-drag-pill {
+        display: none;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-elevated);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .modal-example {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent-teal);
+    }
+
+    .action-btn {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--brand-primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER & READING PROGRESS BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-title">
+      <span class="brand-badge">ADDIE • 5</span>
+      <span>Değerlendirme</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Ana Menü">
+      <button class="desktop-nav-btn active" data-tab="notes">📖 Ders Notları</button>
+      <button class="desktop-nav-btn" data-tab="explorer">📊 Kirkpatrick & ROI</button>
+      <button class="desktop-nav-btn" data-tab="cards">🗂️ Kelime Kartları</button>
+      <button class="desktop-nav-btn" data-tab="quiz">✅ Kendini Sına</button>
+    </nav>
+
+    <!-- Accessibility & Theme Controls -->
+    <div class="header-controls">
+      <button class="icon-btn" id="fontDecBtn" title="Yazıyı Küçült" aria-label="Yazıyı Küçült">A-</button>
+      <button class="icon-btn" id="fontIncBtn" title="Yazıyı Büyüt" aria-label="Yazıyı Büyüt">A+</button>
+      <button class="icon-btn" id="themeToggleBtn" title="Tema Değiştir" aria-label="Karanlık/Aydınlık Tema">🌙</button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         TAB 1: DERS NOTLARI (LECTURE NOTES)
+         ====================================================================== -->
+    <section id="tab-notes" class="view-panel active">
+      
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <span class="hero-tag">Eğitim ve Geliştirme • Bölüm Notu</span>
+        <h1>ADDIE Modeli – Değerlendirme (Evaluation)</h1>
+        <p class="hero-subtitle">Eğitim işe yaradı mı? Bunu nereden biliyoruz?</p>
+        <div class="hero-tip">
+          <span>💡</span>
+          <span><strong>Mobil Çalışma İpucu:</strong> Metin içinde altı kesikli çizgili <span style="text-decoration: underline dotted; font-weight:700;">anahtar kavramlara</span> dokunarak anında tanım kartlarını açabilirsiniz.</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump Table of Contents -->
+      <div class="toc-strip" aria-label="Hızlı Bölüm Geçişi">
+        <a href="#sec-hedefler" class="toc-pill">🎯 Hedefler</a>
+        <a href="#sec-1" class="toc-pill">1. Elif'in Hikâyesi</a>
+        <a href="#sec-2" class="toc-pill">2. Değerlendirme Nedir?</a>
+        <a href="#sec-3" class="toc-pill">3. Neden Önemli?</a>
+        <a href="#sec-4" class="toc-pill">4. Modeller</a>
+        <a href="#sec-5" class="toc-pill">5. Kirkpatrick (4 Düzey)</a>
+        <a href="#sec-6" class="toc-pill">6. Phillips ROI (5. Düzey)</a>
+        <a href="#sec-7" class="toc-pill">7. Hikâyeye Dönüş</a>
+        <a href="#sec-8" class="toc-pill">8. Özet & Kavramlar</a>
+        <a href="#sec-9" class="toc-pill">9. Sorular & Kaynakça</a>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div id="sec-hedefler" class="section-card">
+        <div class="section-header">
+          <div class="section-num">🎯</div>
+          <h2 class="section-title">Bu Bölümün Sonunda Şunları Yapabileceksiniz</h2>
+        </div>
+        <ul class="styled-list">
+          <li><strong>Eğitim değerlendirmesinin</strong> ne olduğunu açıklayabilir, neden gerekli olduğunu örneklerle savunabilirsiniz.</li>
+          <li><button type="button" class="concept-term" data-concept="formatif">Formatif</button> ve <button type="button" class="concept-term" data-concept="sumatif">sumatif değerlendirme</button> arasındaki farkı ve başlıca değerlendirme modellerini sıralayabilirsiniz.</li>
+          <li><strong>Kirkpatrick’in dört düzeyini</strong> (Tepki, Öğrenme, Davranış, Sonuç) tanımlayabilir, her düzey için uygun ölçme aracı seçebilirsiniz.</li>
+          <li><strong>Phillips’in beşinci düzeyi</strong> olan <button type="button" class="concept-term" data-concept="roi">ROI’yi (yatırım getirisi)</button> basit bir örnekle hesaplayabilirsiniz.</li>
+        </ul>
+      </div>
+
+      <!-- 1. Önce Bir Hikâye -->
+      <div id="sec-1" class="section-card">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <h2 class="section-title">Önce Bir Hikâye: “Beş Yıldızlı Eğitim, Sıfır Değişim”</h2>
+        </div>
+        <p>Konuya girmeden önce Elif’le tanışalım. <em>(Deniz Market ve kişiler kurgusaldır; ama benzer durumlar gerçek iş hayatında çok sık yaşanır.)</em></p>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val">14</span>
+            <span class="stat-lbl">Market Şubesi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val warn">90 / ay</span>
+            <span class="stat-lbl">Müşteri Şikâyeti</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">120</span>
+            <span class="stat-lbl">Eğitilen Çalışan</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">4,7 / 5</span>
+            <span class="stat-lbl">Memnuniyet Puanı</span>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">Sorun</span> Aylık 90 Müşteri Şikâyeti</h3>
+        <p>Deniz Market, bir Ege şehrinde 14 şubesi olan bölgesel bir market zinciri. İnsan kaynakları uzmanı Elif, bir süredir aynı tabloyla karşılaşıyor: müşteri şikâyet sisteminde her ay ortalama <strong>90 kayıt</strong> birikiyor. <em>“Kasiyer kaba davrandı”</em>, <em>“Reyon görevlisi ilgilenmedi”</em>, <em>“Fiyat farkını sorunca tartıştık”</em>…</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">ADDIE</span> İlk Adımlar</h3>
+        <ul class="styled-list">
+          <li><strong>İhtiyaç analizi:</strong> Şikâyet kayıtlarını inceliyor, şube müdürleriyle görüşüyor, çalışanlara anket uyguluyor. Sorunun ürün kalitesinden değil, çalışanların müşteriyle iletişim becerilerinden kaynaklandığını görüyor.</li>
+          <li><strong>Tasarım ve geliştirme:</strong> İki günlük <em>“Müşteri İlişkileri ve Zor Müşteriyle İletişim”</em> eğitimini tasarlıyor; rol oynama, vaka çalışması ve ön test/son test ekliyor.</li>
+          <li><strong>Uygulama:</strong> 120 kasiyer ve reyon görevlisi 6 gruba bölünerek eğitimi alıyor. İlk doğrudan harcama maliyeti: <strong>180.000 TL</strong>.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">Rapor</span> “Başarı” Raporu ve Üç Ay Sonra…</h3>
+        <p>Eğitimin son günü katılımcılar memnuniyet formunu dolduruyor. Ortalama: <strong>5 üzerinden 4,7</strong>. Yorumlar harika: <em>“Eğitmen çok iyiydi”</em>, <em>“Çok eğlendik”</em>, <em>“Yemekler süperdi”</em>. Elif mutlu; yönetime “Eğitim büyük bir başarıyla tamamlandı” diye rapor sunuyor.</p>
+        <p>Üç ay sonra genel müdür toplantıda soruyor: <strong>“Elif Hanım, bu eğitime 180 bin lira harcadık. Raporunuzda 4,7 yazıyor, güzel. Ama şikâyetler azaldı mı? Çalışanlarımız mağazada gerçekten farklı davranıyor mu? Bu para yerine harcandı mı?”</strong></p>
+        <p>Elif önündeki şikâyet raporuna bakıyor: aylık şikâyet sayısı <strong>90’dan 86’ya</strong> inmiş. Neredeyse hiçbir şey değişmemiş. Elif soruya cevap veremiyor, çünkü yalnızca tek bir şeyi ölçmüş: katılımcıların eğitimi sevip sevmediğini.</p>
+
+        <div class="callout amber">
+          <div class="callout-title">🤔 Düşünelim</div>
+          <ol class="styled-list" style="margin-bottom: 10px;">
+            <li>Elif’in topladığı veri neden “eğitim işe yaradı” demek için yeterli değil?</li>
+            <li>Çalışanlar eğitimi çok sevdiği halde davranışları neden değişmemiş olabilir?</li>
+            <li>Genel müdür aslında hangi soruların cevabını arıyor?</li>
+          </ol>
+          <button type="button" class="action-btn" id="toggleStoryAnswersBtn" style="font-size:0.82rem; padding: 8px 13px;">Cevapları Göster / Gizle</button>
+          <div id="storyAnswersBox" style="display:none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--accent-amber);">
+            <p><strong>1.</strong> Yalnızca Düzey 1 (Tepki) ölçüldü. Eğitimi sevmek, öğrenmeyi, işte uygulamayı veya kurumsal kazancı kanıtlamaz.</p>
+            <p><strong>2.</strong> Eğitimde öğrenme gerçekleşmiş olsa bile iş ortamı (şube müdürlerinin “hızlı ol” baskısı, geri bildirim ve pekiştirme eksikliği) yeni davranışı desteklemiyordu.</p>
+            <p><strong>3.</strong> Düzey 4 (Kurumsal sonuçlar iyileşti mi?) ve Düzey 5 ROI (Yatırım parasal karşılığını verdi mi?) sorularının cevabını arıyor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Değerlendirme Nedir? -->
+      <div id="sec-2" class="section-card">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <h2 class="section-title">Değerlendirme Nedir?</h2>
+        </div>
+        <p><strong>Eğitim değerlendirmesi</strong>, bir eğitim programının amaçlarına ne ölçüde ulaştığını, ne kadar etkili olduğunu ve değerini belirlemek için <strong>sistematik</strong> biçimde veri toplayıp bu veriyi <strong>yorumlayarak</strong> <strong>karar vermeyi</strong> sağlayan süreçtir.</p>
+        
+        <ul class="styled-list">
+          <li><strong>Sistematik:</strong> Rastgele “sanki işe yaradı gibi” hisleri değil, önceden planlanmış yöntemler ve araçlar.</li>
+          <li><strong>Yorumlama:</strong> Sayıları toplamak yetmez; “bu sayı ne anlama geliyor?” sorusu cevaplanmalı.</li>
+          <li><strong>Karar:</strong> Değerlendirmenin amacı rapor yazmak değil, karar vermek: eğitimi sürdür, değiştir ya da bitir.</li>
+        </ul>
+
+        <div class="callout rose">
+          <div class="callout-title">⚠️ <button type="button" class="concept-term" data-concept="olcme_degerlendirme">Ölçme ile Değerlendirme</button> Aynı Şey Değil!</div>
+          <p><strong>Ölçme</strong> size bir sayı verir: <em>“Memnuniyet puanı 4,7.”</em></p>
+          <p><strong>Değerlendirme</strong> o sayıya anlam yükler: <em>“4,7 iyi bir puan ama bizim asıl amacımız şikâyetleri azaltmaktı; bu puan o amaca ulaştığımızı göstermiyor.”</em></p>
+          <p>Elif’in hikâyesindeki sorun tam burada: ölçme yaptı ama değerlendirme yapmadı.</p>
+        </div>
+
+        <h3 class="sub-heading">ADDIE’de Değerlendirme Nerede?</h3>
+        <p>ADDIE’de değerlendirme çoğu zaman beşinci ve son kutu olarak gösterilir. Ama aslında bütün aşamalara yayılır. Bu yüzden iki tür değerlendirmeden söz ederiz:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Özellik</th>
+                <th><button type="button" class="concept-term" data-concept="formatif">Formatif (Biçimlendirici)</button></th>
+                <th><button type="button" class="concept-term" data-concept="sumatif">Sumatif (Toplam / Sonuç)</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ne zaman?</strong></td>
+                <td>Süreç devam ederken; analiz, tasarım, geliştirme ve uygulama sırasında</td>
+                <td>Eğitim bittikten sonra, belirli bir süre geçince</td>
+              </tr>
+              <tr>
+                <td><strong>Amaç</strong></td>
+                <td>Eğitimi daha iyi hale getirmek; hataları erkenden yakalamak</td>
+                <td>Eğitimin genel etkisine ve değerine karar vermek</td>
+              </tr>
+              <tr>
+                <td><strong>Örnek</strong></td>
+                <td>Materyali 5 kişilik pilot grupla denemek; eğitmenin ilk günden sonra uyarlama yapması</td>
+                <td>Eğitimden 3 ay sonra şikâyet sayılarına bakmak</td>
+              </tr>
+              <tr>
+                <td><strong>Benzetme</strong></td>
+                <td>🍲 Aşçının yemeği pişirirken tadına bakması</td>
+                <td>🍽️ Müşterinin yemeği yiyip puan vermesi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Bu bölümde ağırlıklı olarak <strong>sumatif değerlendirmeye</strong>, yani eğitimin sonunda ve sonrasında etkisini ölçmeye odaklanacağız.</p>
+      </div>
+
+      <!-- 3. Değerlendirme Neden Önemli ve Gerekli? -->
+      <div id="sec-3" class="section-card">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <h2 class="section-title">Değerlendirme Neden Önemli ve Gerekli?</h2>
+        </div>
+        <p>“Eğitimi verdik, herkes memnun, tamamdır” demek kolaydır. Peki neden daha fazlasına ihtiyaç duyarız?</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 32%;">Neden?</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Etkililiği görmek</strong></td>
+                <td>Eğitimin gerçekten bir şeyi değiştirip değiştirmediğini ancak ölçerek anlarız. Hissetmek yetmez.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Eğitimi geliştirmek</strong></td>
+                <td>Neyin işe yaradığını, neyin yaramadığını bilmeden bir sonraki eğitimi iyileştiremeyiz. Değerlendirme ADDIE’yi bir doğru çizgiden döngüye çevirir.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Doğru karar vermek</strong></td>
+                <td>Eğitimi aynen sürdürelim mi, revize edelim mi, tamamen bırakalım mı? Cevap veri ister.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Hesap verebilmek</strong></td>
+                <td>Yönetim kurumun kaynaklarını harcarken kanıt ister. “Eğitim bir gider değil, yatırımdır” demek için bunu gösterebilmek gerekir.</td>
+              </tr>
+              <tr>
+                <td><strong>5. İK’nın itibarı</strong></td>
+                <td>Sonuç gösteremeyen eğitim birimi, bütçe kısıntısında ilk kesilen birim olur. Kanıt sunabilen İK ise stratejik ortak olarak görülür.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Öğrenene geri bildirim</strong></td>
+                <td>Katılımcılar ne öğrendiklerini ve nerede eksik olduklarını görür; bu da motivasyonu ve öğrenme transferini destekler.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <div class="callout-title">🔍 Gerçek Hayattan Bir Gözlem</div>
+          <p>Birçok kurumda değerlendirme, eğitim sonunda dağıtılan memnuniyet formundan ibarettir. Çünkü o kolay, ucuz ve hızlıdır. Oysa asıl değerli bilgiler (davranış değişti mi, iş sonuçları iyileşti mi) toplaması daha zor olan verilerdir. İyi bir İK profesyoneli bu zor soruları sorabilen kişidir.</p>
+        </div>
+      </div>
+
+      <!-- 4. Hangi Değerlendirme Modelleri Var? -->
+      <div id="sec-4" class="section-card">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <h2 class="section-title">Hangi Değerlendirme Modelleri Var?</h2>
+        </div>
+        <p>Eğitim değerlendirmesi için geliştirilmiş birçok model vardır. Hepsi “Eğitimin değerini nasıl göstereceğiz?” sorusuna farklı bir açıdan yaklaşır:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Geliştiren</th>
+                <th>Ana Fikir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dört Düzeyli Model</strong></td>
+                <td>Donald Kirkpatrick (1959)</td>
+                <td>Eğitimi dört basamakta değerlendirir: Tepki, Öğrenme, Davranış, Sonuç. En yaygın kullanılan modeldir.</td>
+              </tr>
+              <tr>
+                <td><strong>ROI Modeli (Beşinci Düzey)</strong></td>
+                <td>Jack Phillips (1990’lar)</td>
+                <td>Kirkpatrick’e bir düzey ekler: eğitimin parasal faydasını maliyetiyle karşılaştırır.</td>
+              </tr>
+              <tr>
+                <td><strong>CIPP Modeli</strong></td>
+                <td>Daniel Stufflebeam</td>
+                <td>Bağlam (Context), Girdi (Input), Süreç (Process) ve Ürün (Product) olmak üzere programın tamamını inceler. Karar vermeye yöneliktir.</td>
+              </tr>
+              <tr>
+                <td><strong>CIRO Modeli</strong></td>
+                <td>Warr, Bird ve Rackham (1970)</td>
+                <td>Bağlam, Girdi, Tepki (Reaction) ve Çıktı (Output). Eğitimin öncesini de değerlendirmeye katar.</td>
+              </tr>
+              <tr>
+                <td><strong>Kaufman’ın Beş Düzeyi</strong></td>
+                <td>Roger Kaufman</td>
+                <td>Kirkpatrick’i genişletir; kaynakları, süreci ve toplumsal faydayı da kapsar.</td>
+              </tr>
+              <tr>
+                <td><strong>Başarı Vakası Yöntemi</strong></td>
+                <td>Robert Brinkerhoff</td>
+                <td>Ortalamaya bakmak yerine en başarılı ve en başarısız katılımcıların hikâyelerini inceler.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">📌 Bu Bölümde Neden Kirkpatrick?</div>
+          <p>Kirkpatrick’in Dört Düzeyli Değerlendirme Modeli hem basit ve anlaşılırdır hem de İK dünyasında en yaygın kullanılan çerçevedir; diğer modellerin çoğu da onun üzerine kurulmuştur. Ardından Phillips’in eklediği beşinci düzeye (ROI) geçeceğiz.</p>
+        </div>
+      </div>
+
+      <!-- 5. Kirkpatrick'in Dört Düzeyli Değerlendirme Modeli -->
+      <div id="sec-5" class="section-card">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <h2 class="section-title">Kirkpatrick’in Dört Düzeyli Değerlendirme Modeli</h2>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.1</span> Model Nereden Çıktı?</h3>
+        <p>Wisconsin Üniversitesi’nden <strong>Donald Kirkpatrick</strong>, 1959’da eğitim değerlendirmesi üzerine dört makale yayımladı. Model sonraki yıllarda kitaplaştı ve dünyada en çok kullanılan çerçeve haline geldi. 2000’li yıllarda oğlu <strong>James Kirkpatrick</strong> ve gelini <strong>Wendy Kirkpatrick</strong> modeli güncelleyerek <em>“Yeni Dünya Kirkpatrick Modeli”</em>ni ortaya koydu.</p>
+        <p>Modelin temel fikri çok basit: <strong>Eğitimin etkisi bir merdiven gibidir.</strong> Önce katılımcı eğitimden hoşlanır, sonra bir şey öğrenir, sonra öğrendiğini işte uygular, en sonunda bu uygulama kurumun sonuçlarını iyileştirir.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.2</span> Dört Düzeye Genel Bakış</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Düzey</th>
+                <th>Temel Soru</th>
+                <th>Neyi Ölçer?</th>
+                <th>Örnek Araçlar</th>
+                <th>Ne Zaman?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tepki</strong></td>
+                <td>Katılımcılar eğitimi nasıl buldu?</td>
+                <td>Memnuniyet, katılım, işe uygunluk algısı</td>
+                <td>Anket, geri bildirim formu, tartışma</td>
+                <td>Eğitim sırasında / hemen sonunda</td>
+              </tr>
+              <tr>
+                <td><strong>2. Öğrenme</strong></td>
+                <td>Katılımcılar ne öğrendi?</td>
+                <td>Bilgi, beceri, tutum, özgüven, kararlılık</td>
+                <td>Ön test / son test, rol oynama, simülasyon</td>
+                <td>Eğitim sırasında / sonunda</td>
+              </tr>
+              <tr>
+                <td><strong>3. Davranış</strong></td>
+                <td>Öğrendiklerini işte uyguluyorlar mı?</td>
+                <td>İş başında davranış değişimi</td>
+                <td>Gözlem, gizli müşteri, 360° geri bildirim, yönetici görüşmesi</td>
+                <td>Eğitimden 1–6 ay sonra</td>
+              </tr>
+              <tr>
+                <td><strong>4. Sonuç</strong></td>
+                <td>Kurum bundan ne kazandı?</td>
+                <td>İş sonuçlarındaki iyileşme</td>
+                <td>Kurumsal veriler: şikâyet, satış, kalite, kaza, devir oranı</td>
+                <td>Eğitimden 6–12 ay sonra</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>Merdiven çıktıkça verinin değeri artar, ama toplanması da zorlaşır, pahalılaşır ve zaman alır.</em></p>
+
+        <!-- Collapsible Detailed Levels 5.3 - 5.6 -->
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger">
+            <span>5.3. Düzey 1 – Tepki (Reaction)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list">
+              <li><strong>Temel soru:</strong> Katılımcılar eğitimi nasıl buldu? Eğitim ilgi çekici ve işlerine uygun muydu?</li>
+              <li><strong>Ne ölçülür?</strong> Memnuniyet (eğitmen, içerik, ortam), katılım (derse ne kadar dahil oldular) ve ilgililik (işlerinde kullanabileceklerini düşünüyorlar mı).</li>
+              <li><strong>Araçlar:</strong> Eğitim sonu anketi (Likert ölçeği), açık uçlu sorular, sözlü geri bildirim, eğitmen gözlemi, tartışma grubu.</li>
+              <li><strong>Elif’te:</strong> Memnuniyet formundan <strong>4,7</strong> aldı. Ama formu yeniden incelediğinde dikkat çekici bir ayrıntı gördü: “Eğitmen” ve “ortam” maddeleri 4,9 civarındayken <strong>“Öğrendiklerimi işimde uygulayabilirim” maddesi yalnızca 3,4 idi.</strong> Uyarı işareti en baştan oradaydı!</li>
+            </ul>
+            <p><strong>İyi bir Düzey 1 formunda üç tür soru bulunmalı:</strong> Memnuniyet (<em>“Eğitmenin anlatımı anlaşılırdı”</em>), Katılım (<em>“Etkinliklere aktif olarak katılabildim”</em>) ve İlgililik (<em>“Öğrendiklerimi işimde kullanabileceğimi düşünüyorum”</em>).</p>
+            <div class="callout rose">
+              <div class="callout-title">⚠️ Dikkat: “Mutlu katılımcı = öğrenen katılımcı” yanılgısı</div>
+              <p>Eğlenceli bir eğitmen yüksek puan alabilir; ama bu, katılımcıların bir şey öğrendiği ya da davranışlarını değiştireceği anlamına gelmez. Elif’in düştüğü tuzak tam olarak buydu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.4. Düzey 2 – Öğrenme (Learning)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list">
+              <li><strong>Temel soru:</strong> Katılımcılar eğitimde hedeflenen bilgi ve becerileri kazandı mı?</li>
+              <li><strong>Ne ölçülür?</strong> Bilgi (ne yapılacağını biliyor mu), beceri (yapabiliyor mu), tutum (önemli olduğuna inanıyor mu), özgüven (yapabileceğine güveniyor mu), kararlılık (uygulamaya niyetli mi).</li>
+              <li><strong>Araçlar:</strong> Ön test–son test, yazılı/sözlü sınav, rol oynama, simülasyon, vaka analizi, gözlem listesi, öz değerlendirme.</li>
+              <li><strong>Elif’te:</strong> Eğitmen ön test ve son test yapmıştı ama Elif bunları rapora koymamıştı. Veriye bakınca: test ortalaması <strong>48’den 82’ye</strong> çıkmıştı. Rol oynama puanları da yüksekti. Yani çalışanlar öğrenmişti!</li>
+            </ul>
+            <p><strong>İyi bir ölçme için ipuçları:</strong> (1) Ön test yapın, (2) Hedefle uyumlu ölçün (beceri için rol oynama kullanın), (3) Mümkünse kontrol grubu kullanın.</p>
+            <div class="callout amber">
+              <div class="callout-title">⚠️ Dikkat: “Öğrendi” ile “uygular” aynı şey değil</div>
+              <p>Bir kişi bir şeyi sınavda bilebilir ama iş yerinde yapmayabilir. Elif’in çalışanları sakinleşme tekniğini test sorusunda doğru yazıyor, ama kasada sıra uzadığında kullanmıyordu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.5. Düzey 3 – Davranış (Behavior)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list">
+              <li><strong>Temel soru:</strong> Katılımcılar öğrendiklerini işe aktarıyor mu? İş başında davranışları değişti mi?</li>
+              <li><strong>Ne ölçülür?</strong> <button type="button" class="concept-term" data-concept="ogrenme_transferi">Öğrenme transferi</button>: eğitimde öğrenilenin gerçek iş ortamında uygulanması, yani hedeflenen <button type="button" class="concept-term" data-concept="kritik_davranislar">kritik davranışların</button> sıklığı ve kalitesi.</li>
+              <li><strong>Araçlar:</strong> Yapılandırılmış gözlem, gizli müşteri uygulaması, yönetici ve iş arkadaşı değerlendirmesi (360°), performans kayıtları, görüşmeler, kontrol listeleri.</li>
+              <li><strong>Ne zaman?</strong> Eğitimden hemen sonra değil; uygulama fırsatı tanınan <strong>1–6 ay sonra</strong>.</li>
+              <li><strong>Elif’te:</strong> Üçüncü ayda gizli müşteri ve gözlem formlarıyla hedef davranışlara baktı (selamlama, göz teması, “özür + çözüm” cümlesi, sakin kalma). Hedef davranışları gösterenlerin oranı yalnızca <strong>%35</strong> idi.</li>
+            </ul>
+            <p><strong>Davranış değişiminin 4 koşulu:</strong> (1) Kişinin değişme isteği olmalı, (2) Ne ve nasıl yapacağını bilmeli, (3) Doğru bir iş ortamında çalışmalı, (4) Değiştiğinde ödüllendirilmeli/fark edilmeli.</p>
+            <p>Elif araştırdığında gördü ki şube müdürleri kasadakilere <em>“Kimseyle uzun konuşma, sıra uzuyor, hızlı ol”</em> diyordu; geri bildirim ve pekiştirme yoktu.</p>
+            <div class="callout emerald">
+              <div class="callout-title">✅ Elif’in Çözümü ve Sonuç</div>
+              <p>Şube müdürlerine koçluk çalışması yaptı; davranış kontrol listeleri hazırladı; aylık “Ayın Müşteri Dostu Şubesi” ödülü başlattı; üçüncü ayda hatırlatma oturumu yaptı. Altıncı ayda hedef davranış oranı <strong>%72’ye</strong> çıktı.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.6. Düzey 4 – Sonuç (Results)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list">
+              <li><strong>Temel soru:</strong> Eğitim ve sonrasındaki davranış değişimi sayesinde kurum hedeflerine ulaştı mı?</li>
+              <li><strong>Ne ölçülür?</strong> Kurumsal sonuçlar (KPI): üretkenlik, kalite, maliyet azalması, satış artışı, müşteri memnuniyeti, işten ayrılma oranı, iş kazaları, hata ve şikâyet sayıları.</li>
+              <li><strong>Ne zaman?</strong> Eğitimden <strong>6–12 ay sonra</strong>.</li>
+              <li><strong>Elif’te:</strong> Dokuzuncu ayda aylık şikâyet sayısı <strong>90’dan 54’e</strong> düştü (yaklaşık <strong>%40 azalma</strong>). Müşteri memnuniyet endeksi <strong>%72’den %81’e</strong> yükseldi.</li>
+            </ul>
+            <div class="callout teal">
+              <div class="callout-title">💡 İpucu: <button type="button" class="concept-term" data-concept="oncu_gosterge">Öncü Göstergeler (Leading Indicators)</button></div>
+              <p>Bazı sonuçlar (ör. müşteri sadakati) yıllar sonra görülür. Bu durumda sonucu önceden haber veren erken işaretler kullanılır (Elif için gizli müşteri puanları veya teşekkür mesajı sayısı).</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.7</span> Dört Düzeyi Birlikte Okumak (Teşhis Aracı)</h3>
+        <p>Düzeyler birbirinden bağımsız dört anket değildir; bir <button type="button" class="concept-term" data-concept="kanit_zinciri">kanıt zinciri</button> oluşturur:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Düzey</th>
+                <th>Elif’in Bulgusu</th>
+                <th>Teşhis / Yorum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tepki</strong></td>
+                <td>4,7 / 5 (ilgililik 3,4)</td>
+                <td>Eğitimi sevdiler ama uygulanabilirliğinden emin değildiler.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Öğrenme</strong></td>
+                <td>Test: 48 → 82</td>
+                <td>Öğrenme gerçekleşti; eğitim içeriği ve yöntemi çalıştı.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Davranış</strong></td>
+                <td>İlk ölçümde %35</td>
+                <td><strong>Zincir burada koptu:</strong> İş ortamı ve yönetici desteği eksikti.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Sonuç</strong></td>
+                <td>3. ay: 86 → 9. ay: 54</td>
+                <td>Davranış düzelince sonuç da düzeldi; zincir tamamlandı.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout purple">
+          <div class="callout-title">🧭 Sondan Başlayın!</div>
+          <p>Planlamaya <strong>Düzey 4’ten</strong> başlayın: Önce <em>“hangi iş sonucunu iyileştirmek istiyoruz?”</em> sorusunu cevaplayın; sonra bunun için hangi davranışların gerektiğine, sonra hangi öğrenmeye, en son da hangi eğitim deneyimine karar verin.</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.8</span> Yeni Dünya Kirkpatrick Modeli ve ROE</h3>
+        <ul class="styled-list">
+          <li><strong>Düzey 1’e “katılım” ve “ilgililik”</strong> eklenir (sadece memnuniyet değil).</li>
+          <li><strong>Düzey 2’ye “özgüven” ve “kararlılık”</strong> eklenir (“yapabilirim” ve “yapacağım”).</li>
+          <li><strong>Düzey 3’te <button type="button" class="concept-term" data-concept="gerekli_destekler">“gerekli destekler” (required drivers)</button></strong> vurgulanır (izleme, pekiştirme, teşvik ve ödüllendirme).</li>
+          <li><strong><button type="button" class="concept-term" data-concept="roe">Beklentilerin Karşılanması (ROE)</button>:</strong> Eğitimin başarısı, paydaşların eğitimden ne beklediği ile ölçülür.</li>
+          <li><strong>Kanıt zinciri:</strong> Dört düzeyin birbirine bağlanarak eğitimin katkısının bir hikâye olarak anlatılması.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.9</span> Modelin Güçlü ve Zayıf Yönleri</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Güçlü Yönleri</th>
+                <th>Sınırlılıkları</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Basit, akılda kalıcı ve herkesin anlayabileceği bir yapı</td>
+                <td>Düzey 3 ve 4’ü ölçmek zaman, emek ve para gerektirir; çoğu kez atlanır</td>
+              </tr>
+              <tr>
+                <td>Ölçümü Tepkiden Sonuca kadar genişletir</td>
+                <td>Düzeylerin birbirini otomatik izleyeceğini varsayar; iş ortamı araya girer</td>
+              </tr>
+              <tr>
+                <td>Teşhis aracı olarak kullanılabilir (zincir nerede koptu?)</td>
+                <td>Sonuçları parasal değere çevirmez ve etkiyi izole etmez</td>
+              </tr>
+              <tr>
+                <td>Her sektöre ve eğitim türüne uyarlanabilir</td>
+                <td>Her eğitimin dört düzeyde değerlendirilmesi pratik ve gerekli değildir</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Beşinci Düzey: Yatırım Getirisi (ROI) -->
+      <div id="sec-6" class="section-card">
+        <div class="section-header">
+          <div class="section-num">6</div>
+          <h2 class="section-title">Beşinci Düzey: Yatırım Getirisi (ROI)</h2>
+        </div>
+        <p>Genel müdürün <em>“Bu para yerine harcandı mı?”</em> sorusu için <strong>Jack Phillips</strong>’in geliştirdiği beşinci düzey olan <button type="button" class="concept-term" data-concept="roi">ROI (Return on Investment – Yatırım Getirisi)</button> yaklaşımına ihtiyaç vardır: <em>“Eğitime harcadığım her 1 TL, bana kaç TL kazandırdı?”</em></p>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.1</span> Temel Formüller</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gösterge</th>
+                <th>Formül ve Anlamı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Net Faydalar</strong></td>
+                <td><code>Net Faydalar = Parasal Faydalar – Program Maliyetleri</code></td>
+              </tr>
+              <tr>
+                <td><strong>ROI (%)</strong></td>
+                <td><code>ROI (%) = (Net Faydalar ÷ Program Maliyetleri) × 100</code><br>Her 1 TL’den elde edilen net kazanç yüzdesi (%0 = başa baş).</td>
+              </tr>
+              <tr>
+                <td><strong><button type="button" class="concept-term" data-concept="bcr">Fayda/Maliyet Oranı (BCR)</button></strong></td>
+                <td><code>BCR = Parasal Faydalar ÷ Program Maliyetleri</code><br>1’den büyükse getiri maliyetten fazladır.</td>
+              </tr>
+              <tr>
+                <td><strong>Geri Ödeme Süresi</strong></td>
+                <td><code>(Program Maliyetleri ÷ Yıllık Parasal Faydalar) × 12 ay</code><br>Eğitim maliyetinin kaç ayda geri döndüğünü gösterir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.2</span> ROI Hesabı Adım Adım (Elif’in Örneği)</h3>
+        <ul class="styled-list">
+          <li><strong>Adım 1 – Veriyi toplayın (Düzey 1–4):</strong> Şikâyet sayıları, müşteri memnuniyet endeksi ve davranış verileri toplanır.</li>
+          <li><strong>Adım 2 – <button type="button" class="concept-term" data-concept="etki_izolasyonu">Eğitimin etkisini izole edin</button>:</strong> İyileşmenin ne kadarı eğitimden geliyor? Kontrol grubu, trend analizi veya yönetici tahmini kullanılır. Yeni kasa yazılımı da devreye girdiği için iyileşmenin <strong>%60’ının</strong> eğitime bağlı olduğu hesaplandı.</li>
+          <li><strong>Adım 3 – Sonuçları paraya çevirin:</strong> Yıllık brüt iyileşme <strong>600.000 TL</strong> bulundu. Eğitime atfedilen kısım: <code>600.000 × %60 = 360.000 TL</code>.</li>
+          <li><strong>Adım 4 – Tüm maliyetleri hesaplayın:</strong> Sadece eğitmen ücreti değil, katılımcı zamanı ve koçluk dahil tüm kalemler sayılır:</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Maliyet Kalemi</th>
+                <th>Tutar (TL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>İhtiyaç analizi ve tasarım/geliştirme</td><td>30.000</td></tr>
+              <tr><td>Eğitmen ücreti ve materyal</td><td>60.000</td></tr>
+              <tr><td>Salon, ikram ve ulaşım</td><td>20.000</td></tr>
+              <tr><td>Katılımcıların eğitimde geçirdiği çalışma zamanı (120 kişi × 2 gün)</td><td>50.000</td></tr>
+              <tr><td>Yönetim ve koordinasyon</td><td>20.000</td></tr>
+              <tr><td>Eğitim sonrası yönetici koçluğu ve pekiştirme çalışmaları</td><td>20.000</td></tr>
+              <tr><td>Değerlendirme çalışmasının kendisi</td><td>10.000</td></tr>
+              <tr><td><strong>Toplam Maliyet</strong></td><td><strong>210.000 TL</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Adım 5 – ROI’yi hesaplayın:</strong></p>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val good">150.000 TL</span>
+            <span class="stat-lbl">Net Fayda</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val good">≈ %71</span>
+            <span class="stat-lbl">ROI Oranı</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">1,71</span>
+            <span class="stat-lbl">BCR Oranı</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">≈ 7 Ay</span>
+            <span class="stat-lbl">Geri Ödeme</span>
+          </div>
+        </div>
+
+        <div class="callout emerald">
+          <div class="callout-title">🛡️ Daha Temkinli Bir Hesap (Güven Düzeyi Ayarı)</div>
+          <p>Phillips, tahminlere dayanan değerler için ayrıca bir <strong>güven düzeyi ayarlaması</strong> önerir. Elif tahminlerine <strong>%80</strong> güveniyorsa faydayı <code>360.000 × 0,80 = 288.000 TL</code> olarak alır. Bu durumda <code>ROI = (288.000 – 210.000) ÷ 210.000 ≈ %37</code> olur. Hâlâ pozitiftir ve yönetimin sonuçlara güvenini artırır.</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.3</span> Parasal Olmayan (Soyut) Faydalar</h3>
+        <p>Her şey paraya çevrilemez. Çalışanların özgüveni ve iş tatmini, şubeler arası iş birliği, marka itibarı ve müşteri güveni gibi kazanımlar ROI’ye zorla sokulmak yerine <strong>ayrı bir başlıkta</strong> raporlanmalıdır.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.4</span> Her Eğitim İçin ROI Hesaplanmalı mı?</h3>
+        <p><strong>Hayır.</strong> ROI analizi zahmetlidir; genellikle şu özelliklere sahip programlar için tercih edilir:</p>
+        <ul class="styled-list">
+          <li>Maliyeti yüksek ya da çok sayıda çalışanı kapsayan eğitimler,</li>
+          <li>Kurumun stratejik hedefleriyle doğrudan ilişkili eğitimler,</li>
+          <li>Uzun süre tekrarlanacak programlar,</li>
+          <li>Üst yönetimin özellikle sonuç görmek istediği eğitimler.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.5</span> ROI’nin Sınırlılıkları</h3>
+        <ul class="styled-list">
+          <li>Etkiyi izole etmek ve paraya çevirmek tahminlere dayanır; yöntemin açıkça belirtilmesi gerekir.</li>
+          <li>Her eğitimin faydası kolayca parasallaştırılamaz (ör. etik, liderlik).</li>
+          <li>Süreç zaman ve uzmanlık ister; küçük kurumlar için maliyetli olabilir.</li>
+          <li>Yalnızca ROI’ye odaklanmak, parasal olmayan değerleri gözden kaçırmaya yol açabilir.</li>
+        </ul>
+      </div>
+
+      <!-- 7. Elif'in Hikâyesine Dönüş -->
+      <div id="sec-7" class="section-card">
+        <div class="section-header">
+          <div class="section-num">7</div>
+          <h2 class="section-title">Elif’in Hikâyesine Dönüş & Nihai Değerlendirme Planı</h2>
+        </div>
+        <p>Elif’in ilk hatası eğitimi kötü tasarlaması değil, <strong>değerlendirmeyi eğitimin sonuna bırakmasıydı</strong>. Analiz aşamasında başlasaydı nihai planı şu şekilde olurdu:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Düzey</th>
+                <th>Ne Ölçüldü?</th>
+                <th>Araç / Zaman</th>
+                <th>Bulgu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tepki</strong></td>
+                <td>Memnuniyet, ilgililik</td>
+                <td>Eğitim sonu anketi (hemen)</td>
+                <td>4,7 / 5; uygulanabilirlik 3,4</td>
+              </tr>
+              <tr>
+                <td><strong>2. Öğrenme</strong></td>
+                <td>Bilgi ve beceri</td>
+                <td>Ön test/son test, rol oynama (eğitim sırasında)</td>
+                <td>48 → 82</td>
+              </tr>
+              <tr>
+                <td><strong>3. Davranış</strong></td>
+                <td>Hedef davranışların uygulanması</td>
+                <td>Gizli müşteri, gözlem formu (3. ve 6. ay)</td>
+                <td>%35 → %72</td>
+              </tr>
+              <tr>
+                <td><strong>4. Sonuç</strong></td>
+                <td>Şikâyet sayısı, müşteri memnuniyeti</td>
+                <td>Kurum verileri (9.–12. ay)</td>
+                <td>90 → 54; %72 → %81</td>
+              </tr>
+              <tr>
+                <td><strong>5. ROI</strong></td>
+                <td>Parasal fayda / maliyet</td>
+                <td>Etki izolasyonu ve maliyet analizi (12. ay)</td>
+                <td>ROI ≈ %71; geri ödeme ≈ 7 ay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8. Bölüm Özeti & Anahtar Kavramlar -->
+      <div id="sec-8" class="section-card">
+        <div class="section-header">
+          <div class="section-num">8</div>
+          <h2 class="section-title">Bölüm Özeti & Anahtar Kavramlar</h2>
+        </div>
+        <ul class="styled-list">
+          <li><strong>Değerlendirme</strong>, sistematik veriyle karar vermeyi sağlayan süreçtir; ölçmeden farklıdır.</li>
+          <li><strong>Formatif değerlendirme</strong> süreç boyunca geliştirmeye, <strong>sumatif değerlendirme</strong> sonunda etkiyi yargılamaya hizmet eder.</li>
+          <li><strong>Kirkpatrick’in dört düzeyi:</strong> (1) Tepki, (2) Öğrenme, (3) Davranış, (4) Sonuç. Düzeyler yükseldikçe değer artar, ölçmek zorlaşır.</li>
+          <li>Birçok eğitim öğrenme gerçekleştiği halde <strong>davranış düzeyinde</strong> takılır; sorun çoğu zaman iş ortamı ve yönetici desteğidir.</li>
+          <li><strong>Phillips’in beşinci düzeyi ROI:</strong> <code>ROI (%) = (Net Faydalar ÷ Maliyetler) × 100</code>. Etkiyi izole etmek ve tüm maliyetleri saymak şarttır.</li>
+          <li><strong>En iyi uygulama:</strong> Sondan başlayarak planlayın ve değerlendirmeyi analiz aşamasında tasarlayın.</li>
+        </ul>
+
+        <h3 class="sub-heading">🔑 Anahtar Kavramlar Özeti (Dokun ve İncele)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kavram</th>
+                <th>Kısa Anlamı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="olcme_degerlendirme">Ölçme / Değerlendirme</button></td>
+                <td>Ölçme sayı üretir; değerlendirme o sayıya anlam yükleyip karara dönüştürür.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="formatif">Formatif / Sumatif</button></td>
+                <td>Süreç içi geliştirme amaçlı / süreç sonu etki değerlendirmesi.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="ogrenme_transferi">Öğrenme transferi</button></td>
+                <td>Eğitimde öğrenilenlerin iş ortamına aktarılması.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="kritik_davranislar">Kritik davranışlar</button></td>
+                <td>İstenen sonuca ulaşmak için iş başında gösterilmesi gereken belirli davranışlar.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="oncu_gosterge">Öncü gösterge</button></td>
+                <td>Nihai sonuçtan önce görülen, onu önceden haber veren erken işaretler.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="etki_izolasyonu">Etki izolasyonu</button></td>
+                <td>İyileşmenin ne kadarının eğitimden kaynaklandığını diğer etkenlerden ayırma.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="roi">ROI / BCR</button></td>
+                <td>Yatırım getirisi yüzdesi / fayda–maliyet oranı.</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="concept-term" data-concept="roe">Beklentilerin karşılanması (ROE)</button></td>
+                <td>Eğitimin başarısının paydaşların beklentisine göre ölçülmesi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 9. Tartışma Soruları & Kaynakça -->
+      <div id="sec-9" class="section-card">
+        <div class="section-header">
+          <div class="section-num">9</div>
+          <h2 class="section-title">Tartışma Soruları & Kaynakça</h2>
+        </div>
+
+        <h3 class="sub-heading">💬 Tartışma ve Uygulama Soruları</h3>
+        <ol class="styled-list">
+          <li>Katıldığınız bir eğitimi (ders, kurs, seminer) düşünün. Hangi düzeyde değerlendirildi? Siz olsaydınız hangi düzeyleri nasıl ölçerdiniz?</li>
+          <li>Bir bankada “satış becerileri” eğitimi verilecek. Dört düzeyin her biri için bir hedef, bir ölçme aracı ve bir ölçme zamanı önerin.</li>
+          <li>Eğitimden 3 ay sonra çalışanların davranışı değişmemiş. Eğitimi yeniden tasarlamadan önce hangi soruları sormalısınız? Listeleyin.</li>
+          <li>Maliyeti 100.000 TL olan bir eğitimin yıllık parasal faydası 250.000 TL bulunmuştur. ROI’yi, BCR’yi ve geri ödeme süresini hesaplayın. <em>(Cevap: Net fayda 150.000 TL; ROI %150; BCR 2,5; geri ödeme 4,8 ay — ROI Hesaplayıcıda test edebilirsiniz!)</em></li>
+          <li>Sizce her eğitim için ROI hesaplamak doğru mu? Savunduğunuz görüşü örneklerle açıklayın.</li>
+        </ol>
+
+        <h3 class="sub-heading">📚 Kaynakça (Önerilen Okumalar)</h3>
+        <ul class="styled-list" style="font-size: 0.86rem;">
+          <li>Brinkerhoff, R. O. (2003). <em>The Success Case Method: Find Out Quickly What’s Working and What’s Not.</em> Berrett-Koehler.</li>
+          <li>Kirkpatrick, D. L. (1994). <em>Evaluating Training Programs: The Four Levels.</em> Berrett-Koehler.</li>
+          <li>Kirkpatrick, J. D., & Kirkpatrick, W. K. (2016). <em>Kirkpatrick’s Four Levels of Training Evaluation.</em> ATD Press.</li>
+          <li>Phillips, J. J. (1997). <em>Return on Investment in Training and Performance Improvement Programs.</em> Gulf Publishing.</li>
+          <li>Stufflebeam, D. L., & Shinkfield, A. J. (2007). <em>Evaluation Theory, Models, and Applications.</em> Jossey-Bass.</li>
+          <li>Warr, P., Bird, M., & Rackham, N. (1970). <em>Evaluation of Management Training.</em> Gower Press.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: KIRKPATRICK & ROI KEŞFET (INTERACTIVE LADDER & CALCULATOR)
+         ====================================================================== -->
+    <section id="tab-explorer" class="view-panel">
+      
+      <!-- Interactive 5-Level Ladder -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🪜</div>
+          <h2 class="section-title">Kirkpatrick & Phillips 5 Düzey Merdiveni</h2>
+        </div>
+        <p style="font-size:0.92rem;">Bir basamağa dokunarak temel sorusunu, ölçme araçlarını, zamanlamasını ve <strong>Elif’in Deniz Market vakasındaki</strong> teşhis verisini inceleyin:</p>
+
+        <div class="ladder-btn-group" id="ladderContainer">
+          <button type="button" class="ladder-step active" data-lvl="1">
+            <div class="ladder-step-left">
+              <span class="lvl-badge lvl-1">D1</span>
+              <div>
+                <div style="font-weight:800; color:var(--text-primary);">Düzey 1: Tepki (Reaction)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Katılımcılar eğitimi nasıl buldu?</div>
+              </div>
+            </div>
+            <span>👉</span>
+          </button>
+
+          <button type="button" class="ladder-step" data-lvl="2">
+            <div class="ladder-step-left">
+              <span class="lvl-badge lvl-2">D2</span>
+              <div>
+                <div style="font-weight:800; color:var(--text-primary);">Düzey 2: Öğrenme (Learning)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Hedeflenen bilgi ve beceri kazanıldı mı?</div>
+              </div>
+            </div>
+            <span>👉</span>
+          </button>
+
+          <button type="button" class="ladder-step" data-lvl="3">
+            <div class="ladder-step-left">
+              <span class="lvl-badge lvl-3">D3</span>
+              <div>
+                <div style="font-weight:800; color:var(--text-primary);">Düzey 3: Davranış (Behavior)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Öğrenilenler iş ortamına aktarıldı mı?</div>
+              </div>
+            </div>
+            <span>👉</span>
+          </button>
+
+          <button type="button" class="ladder-step" data-lvl="4">
+            <div class="ladder-step-left">
+              <span class="lvl-badge lvl-4">D4</span>
+              <div>
+                <div style="font-weight:800; color:var(--text-primary);">Düzey 4: Sonuç (Results)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Kurum hedeflerine (KPI) ulaştı mı?</div>
+              </div>
+            </div>
+            <span>👉</span>
+          </button>
+
+          <button type="button" class="ladder-step" data-lvl="5">
+            <div class="ladder-step-left">
+              <span class="lvl-badge lvl-5">D5</span>
+              <div>
+                <div style="font-weight:800; color:var(--text-primary);">Düzey 5: Phillips ROI (Yatırım Getirisi)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Parasal fayda maliyeti karşıladı mı?</div>
+              </div>
+            </div>
+            <span>👉</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Level Details Output -->
+        <div class="ladder-detail-card" id="ladderDetailBox"></div>
+      </div>
+
+      <!-- Interactive ROI & BCR Calculator -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🧮</div>
+          <h2 class="section-title">İnteraktif ROI & BCR Hesaplayıcı</h2>
+        </div>
+        <p style="font-size:0.9rem;">Kaydırıcıları hareket ettirin veya hazır senaryoları seçerek Phillips’in 5 adımlı ROI, BCR ve Geri Ödeme Süresi hesabını canlı test edin:</p>
+
+        <div class="calc-presets">
+          <button type="button" class="preset-btn active" data-preset="elif">🛒 Elif'in Vakası (Standart)</button>
+          <button type="button" class="preset-btn" data-preset="elif_conservative">🛡️ Elif (%80 Güven Ayarlı)</button>
+          <button type="button" class="preset-btn" data-preset="soru4">📝 Bölüm Soru 4 (100k / 250k)</button>
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Toplam Program Maliyeti (TL)</span>
+            <span class="calc-value-pill" id="lblCost">210.000 TL</span>
+          </div>
+          <input type="range" id="inpCost" min="50000" max="500000" step="10000" value="210000" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Yıllık Brüt Parasal Fayda (TL)</span>
+            <span class="calc-value-pill" id="lblGross">600.000 TL</span>
+          </div>
+          <input type="range" id="inpGross" min="50000" max="1000000" step="10000" value="600000" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Etki İzolasyon Oranı (Eğitime Atfedilen %)</span>
+            <span class="calc-value-pill" id="lblIso">%60</span>
+          </div>
+          <input type="range" id="inpIso" min="10" max="100" step="5" value="60" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Tahmin Güven Düzeyi (%)</span>
+            <span class="calc-value-pill" id="lblConf">%100</span>
+          </div>
+          <input type="range" id="inpConf" min="50" max="100" step="5" value="100" />
+        </div>
+
+        <div class="callout" style="margin-bottom: 10px;">
+          <div style="font-size:0.86rem; display:flex; justify-content:space-between;">
+            <span><strong>Eğitime Atfedilen Netleştirilmiş Fayda:</strong></span>
+            <span id="resAttrBenefit" style="font-weight:800; color:var(--brand-primary);">360.000 TL</span>
+          </div>
+        </div>
+
+        <div class="roi-results-grid">
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resNet" style="color:var(--accent-emerald);">150.000 TL</span>
+            <span class="roi-metric-lbl">Net Fayda (Fayda - Maliyet)</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resRoi" style="color:var(--accent-emerald);">%71,4</span>
+            <span class="roi-metric-lbl">ROI (%) Yatırım Getirisi</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resBcr" style="color:var(--brand-primary);">1,71</span>
+            <span class="roi-metric-lbl">Fayda / Maliyet (BCR)</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resPayback" style="color:var(--accent-purple);">7,0 Ay</span>
+            <span class="roi-metric-lbl">Geri Ödeme Süresi</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: KELİME KARTLARI & ANAHTAR KAVRAMLAR (FLASHCARDS & GLOSSARY)
+         ====================================================================== -->
+    <section id="tab-cards" class="view-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🗂️</div>
+          <h2 class="section-title">Anahtar Kavramlar & Kelime Kartları</h2>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-switch-btn active" id="btnModeCards">🎴 Kelime Kartları (3D)</button>
+          <button type="button" class="mode-switch-btn" id="btnModeGlossary">📖 Kavram Sözlüğü</button>
+        </div>
+
+        <!-- Flashcards View -->
+        <div id="flashcardsContainer">
+          <div class="flashcard-progress-row">
+            <span id="fcCounter">Kart 1 / 12</span>
+            <span id="fcMasteredCount" style="color:var(--accent-emerald);">Öğrenilen: 0 / 12</span>
+          </div>
+
+          <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Kartı çevirmek için dokunun">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-category" id="fcCatFront">Temel Kavram</span>
+                <div class="flashcard-term" id="fcTermFront">Ölçme ve Değerlendirme</div>
+                <span class="flashcard-hint">👆 Tanımı görmek için karta dokun</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-category" id="fcCatBack">Tanım</span>
+                <div class="flashcard-def" id="fcDefBack">Ölçme size bir sayı verir (ör. 4,7); değerlendirme ise o sayıya anlam yükleyip karar vermenizi sağlar.</div>
+                <span class="flashcard-hint">🔄 Kavrama dönmek için dokun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button type="button" class="fc-btn" id="fcPrevBtn">⬅️ Önceki</button>
+            <button type="button" class="fc-btn" id="fcShuffleBtn">🔀 Karıştır</button>
+            <button type="button" class="fc-btn" id="fcNextBtn">Sonraki ➡️</button>
+          </div>
+
+          <div class="fc-master-row">
+            <button type="button" class="fc-btn review" id="fcReviewBtn">🔁 Tekrar Et</button>
+            <button type="button" class="fc-btn known" id="fcKnownBtn">✅ Biliyorum</button>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary View -->
+        <div id="glossaryContainer" style="display:none;">
+          <input type="search" class="search-input" id="glossarySearch" placeholder="Kavram veya tanım ara (ör. ROI, transfer, formatif)..." />
+          <div id="glossaryList"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: KENDİNİ SINA (SELF-ASSESSMENT QUIZ)
+         ====================================================================== -->
+    <section id="tab-quiz" class="view-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">✅</div>
+          <h2 class="section-title">Kendini Sına – Doğru mu, Yanlış mı & Vaka Testi</h2>
+        </div>
+        <p style="font-size:0.9rem;">Ders notundaki 4 Doğru/Yanlış sorusunu ve vaka analiz sorularını çözerek bilginizi anında test edin.</p>
+
+        <div id="quizScoreBanner" class="callout teal" style="display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>İlerleme & Puan:</strong> <span id="quizScoreText">0 / 7 Doğru</span></span>
+          <button type="button" class="preset-btn" id="resetQuizBtn">Sıfırla</button>
+        </div>
+
+        <div id="quizQuestionsContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Alt Gezinme Çubuğu">
+    <button type="button" class="bottom-nav-btn active" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Ders Notu</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Düzey & ROI</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="3"></rect><line x1="6" y1="9" x2="18" y2="9"></line><line x1="6" y1="14" x2="14" y2="14"></line></svg>
+      <span>Kartlar</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Kendini Sına</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       INLINE CONCEPT POPOVER MODAL / BOTTOM SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="conceptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalConceptTitle">
+    <div class="concept-modal">
+      <div class="modal-drag-pill"></div>
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Kapat">✕</button>
+      <span class="modal-cat" id="modalConceptCat">Anahtar Kavram</span>
+      <h3 class="modal-title" id="modalConceptTitle">Kavram Başlığı</h3>
+      <p class="modal-body" id="modalConceptDef">Kavram açıklaması burada görünür.</p>
+      <div class="modal-example" id="modalConceptExample"><strong>Örnek:</strong> ...</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT (DATA, INTERACTIVITY, CALCULATOR, FLASHCARDS, QUIZ)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. KEY CONCEPTS & FLASHCARDS DATA
+         ---------------------------------------------------------------------- */
+      const CONCEPTS_DATA = [
+        {
+          id: "olcme_degerlendirme",
+          term: "Ölçme ve Değerlendirme",
+          category: "Temel Kavram",
+          definition: "Ölçme size ham bir sayı verir (ör. memnuniyet puanı 4,7). Değerlendirme ise bu veriyi sistematik biçimde yorumlayarak eğitimi sürdürme, değiştirme veya sonlandırma kararı vermeyi sağlar.",
+          example: "Elif memnuniyet anketiyle ölçme yaptı (4,7); ancak şikâyetlerin azalıp azalmadığına bakmadığı için değerlendirme yapamadı."
+        },
+        {
+          id: "formatif",
+          term: "Formatif (Biçimlendirici) Değerlendirme",
+          category: "ADDIE Süreci",
+          definition: "Eğitim süreci devam ederken (analiz, tasarım, geliştirme ve uygulama sırasında) eğitimi iyileştirmek ve hataları erkenden yakalamak amacıyla yapılan değerlendirmedir.",
+          example: "Aşçının yemeği pişirirken tadına bakması veya eğitim materyalini 5 kişilik pilot grupla denemek."
+        },
+        {
+          id: "sumatif",
+          term: "Sumatif (Toplam / Sonuç) Değerlendirme",
+          category: "ADDIE Süreci",
+          definition: "Eğitim tamamlandıktan belirli bir süre sonra programın genel etkisini, kurumsal katkısını ve değerini yargılamak için yapılan değerlendirmedir.",
+          example: "Müşterinin yemeği yiyip puan vermesi veya eğitimden 3-9 ay sonra şikâyet sayılarına bakmak."
+        },
+        {
+          id: "ogrenme_transferi",
+          term: "Öğrenme Transferi (Learning Transfer)",
+          category: "Kirkpatrick Düzey 3",
+          definition: "Katılımcıların eğitim sınıfında öğrendikleri bilgi ve becerileri gerçek iş ortamına aktarması ve günlük iş yapış biçimlerinde kalıcı olarak uygulamasıdır.",
+          example: "Kasiyerlerin eğitimde öğrendiği 'özür + çözüm' cümlesini yoğun kasa sırasında gerçek müşterilere kullanması."
+        },
+        {
+          id: "kritik_davranislar",
+          term: "Kritik Davranışlar (Critical Behaviors)",
+          category: "Kirkpatrick Düzey 3",
+          definition: "İstenen kurumsal sonuca (Düzey 4) ulaşmak için çalışanların iş başında tutarlı şekilde göstermesi gereken en önemli birkaç somut davranıştır.",
+          example: "Deniz Market'te selamlama, göz teması kurma, sakin kalma ve 'özür + çözüm' cümlesi kullanma."
+        },
+        {
+          id: "gerekli_destekler",
+          term: "Gerekli Destekler (Required Drivers)",
+          category: "Yeni Dünya Kirkpatrick",
+          definition: "Eğitim sonrasında çalışanların öğrendikleri kritik davranışları iş yerinde sürdürmelerini sağlayan izleme, pekiştirme, koçluk, teşvik ve ödüllendirme sistemleridir.",
+          example: "Şube müdürlerinin koçluk yapması, kontrol listeleri ve 'Ayın Müşteri Dostu Şubesi' ödülü."
+        },
+        {
+          id: "oncu_gosterge",
+          term: "Öncü Gösterge (Leading Indicator)",
+          category: "Kirkpatrick Düzey 4",
+          definition: "Nihai kurumsal sonuçların (ör. uzun vadeli müşteri sadakati) ortaya çıkmasından önce görülen ve doğru yolda olunduğunu haber veren erken işaretlerdir.",
+          example: "Yıllık sadakat verisi gelmeden önce gizli müşteri puanlarının yükselmesi veya teşekkür mesajlarının artması."
+        },
+        {
+          id: "kanit_zinciri",
+          term: "Kanıt Zinciri (Chain of Evidence)",
+          category: "Kirkpatrick Modeli",
+          definition: "Tepki, Öğrenme, Davranış ve Sonuç düzeylerinden toplanan verilerin birbirine bağlanarak eğitimin kurumsal sonuca katkısının tutarlı bir hikâye olarak kanıtlanmasıdır.",
+          example: "Test puanı 82'ye çıktı → Koçlukla davranış %72'ye yükseldi → Şikâyetler 90'dan 54'e düştü."
+        },
+        {
+          id: "roe",
+          term: "Beklentilerin Karşılanması (ROE)",
+          category: "Yeni Dünya Kirkpatrick",
+          definition: "Return on Expectations: Eğitimin başarısının, üst yönetim ve yöneticiler gibi kilit paydaşların eğitimden en başta ne beklediği ile ölçülmesidir.",
+          example: "Genel müdürün temel beklentisi olan 'aylık 90 şikâyetin düşürülmesi' hedefinin karşılanması."
+        },
+        {
+          id: "etki_izolasyonu",
+          term: "Etki İzolasyonu (Isolating Effects)",
+          category: "Phillips ROI (Adım 2)",
+          definition: "Kurumsal sonuçlardaki iyileşmenin ne kadarının gerçekten eğitimden kaynaklandığını diğer etkenlerden (yeni yazılım, mevsimsellik vb.) ayırma işlemidir.",
+          example: "Yeni kasa yazılımı da devreye girdiği için şikâyet azalışının %60'ının eğitime atfedilmesi."
+        },
+        {
+          id: "roi",
+          term: "Yatırım Getirisi (ROI)",
+          category: "Phillips Beşinci Düzey",
+          definition: "Eğitimin sağladığı net parasal faydanın toplam program maliyetine oranıdır. Formül: ROI (%) = (Net Faydalar ÷ Program Maliyetleri) × 100.",
+          example: "150.000 TL net fayda ÷ 210.000 TL maliyet = %71,4 ROI (harcanan her 1 TL için 0,71 TL net kazanç)."
+        },
+        {
+          id: "bcr",
+          term: "Fayda / Maliyet Oranı (BCR)",
+          category: "Phillips Beşinci Düzey",
+          definition: "Parasal faydaların toplam program maliyetlerine bölünmesiyle elde edilen orandır (Parasal Faydalar ÷ Maliyetler). 1'den büyük olması yatırımın kârlı olduğunu gösterir.",
+          example: "360.000 TL parasal fayda ÷ 210.000 TL maliyet = 1,71 BCR."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. KIRKPATRICK & PHILLIPS 5-LEVEL DATA
+         ---------------------------------------------------------------------- */
+      const LADDER_DATA = {
+        1: {
+          title: "Düzey 1 – Tepki (Reaction)",
+          badgeClass: "lvl-1",
+          question: "Katılımcılar eğitimi nasıl buldu? Eğitim ilgi çekici ve işlerine uygun muydu?",
+          measures: "Memnuniyet (eğitmen, içerik, ortam), Katılım (derse aktif dahil olma) ve İlgililik (işte kullanabilirlik algısı).",
+          tools: "Eğitim sonu anketi (Likert), açık uçlu sorular, günlük nabız yoklaması, tartışma grubu.",
+          timing: "Eğitim sırasında ve eğitimin hemen sonunda.",
+          elif: "Genel memnuniyet 4,7/5 çıktı; ancak 'Öğrendiklerimi işimde uygulayabilirim' maddesi 3,4 idi. Uyarı işareti baştan oradaydı!"
+        },
+        2: {
+          title: "Düzey 2 – Öğrenme (Learning)",
+          badgeClass: "lvl-2",
+          question: "Katılımcılar eğitimde hedeflenen bilgi ve becerileri kazandı mı?",
+          measures: "Bilgi, Beceri, Tutum, Özgüven ('yapabilirim') ve Kararlılık ('yapacağım').",
+          tools: "Ön test – son test, rol oynama, simülasyon, vaka analizi, gözlem listesi.",
+          timing: "Eğitim öncesinde (ön test), sırasında ve sonunda (son test).",
+          elif: "Test ortalaması 48'den 82'ye yükseldi ve rol oynama puanları yüksekti. Çalışanlar öğrenmişti; sorun öğrenmede değildi."
+        },
+        3: {
+          title: "Düzey 3 – Davranış (Behavior)",
+          badgeClass: "lvl-3",
+          question: "Katılımcılar öğrendiklerini iş ortamına aktarıyor mu? İş başında davranış değişti mi?",
+          measures: "Öğrenme transferi: kritik davranışların gerçek iş ortamındaki sıklığı ve kalitesi.",
+          tools: "Gizli müşteri uygulaması, yapılandırılmış gözlem, 360° geri bildirim, yönetici görüşmeleri.",
+          timing: "Eğitimden 1–6 ay sonra (uygulama fırsatı tanındıktan sonra).",
+          elif: "3. ayda hedef davranış oranı yalnızca %35'ti (müdür baskısı ve geri bildirim eksikliği). Koçluk ve ödül sistemiyle 6. ayda %72'ye çıktı."
+        },
+        4: {
+          title: "Düzey 4 – Sonuç (Results)",
+          badgeClass: "lvl-4",
+          question: "Eğitim ve davranış değişimi sayesinde kurum iş hedeflerine (KPI) ulaştı mı?",
+          measures: "Üretkenlik, kalite, maliyet azalması, satış artışı, müşteri memnuniyeti, şikâyet ve devir oranları.",
+          tools: "Kurumsal KPI kayıtları, trend analizi, kontrol grubu karşılaştırması, öncü göstergeler.",
+          timing: "Eğitimden 6–12 ay sonra.",
+          elif: "9. ayda aylık şikâyet sayısı 90'dan 54'e düştü (%40 azalma); müşteri memnuniyet endeksi %72'den %81'e yükseldi."
+        },
+        5: {
+          title: "Düzey 5 – Phillips ROI (Yatırım Getirisi)",
+          badgeClass: "lvl-5",
+          question: "Eğitimin sağladığı parasal fayda, programın toplam maliyetini karşıladı mı?",
+          measures: "Net Faydalar, ROI (%), Fayda/Maliyet Oranı (BCR), Geri Ödeme Süresi ve soyut faydalar.",
+          tools: "Etki izolasyonu, verilerin parasallaştırılması ve tam maliyet analizi (katılımcı zamanı dahil).",
+          timing: "Eğitimden 12 ay sonra (yıllık fayda ve maliyet verileri olgunlaşınca).",
+          elif: "360.000 TL atfedilen fayda ve 210.000 TL toplam maliyet ile Net Fayda 150.000 TL, ROI ≈ %71, BCR = 1,71 ve geri ödeme 7 ay bulundu."
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. SELF-ASSESSMENT QUIZ DATA
+         ---------------------------------------------------------------------- */
+      const QUIZ_QUESTIONS = [
+        {
+          type: "Doğru / Yanlış (Bölüm Testi 1)",
+          question: "1. Katılımcı memnuniyetinin yüksek olması (ör. 5 üzerinden 4,7), eğitimin başarılı olduğunu kanıtlar.",
+          options: ["Doğru", "Yanlış"],
+          answerIndex: 1,
+          explanation: "Yanlış! Yüksek memnuniyet yalnızca Düzey 1 (Tepki) göstergesidir. Katılımcıların öğrendiğini, işinde uyguladığını veya kuruma kazanç sağladığını kanıtlamaz ('Mutlu katılımcı = öğrenen katılımcı' yanılgısı)."
+        },
+        {
+          type: "Doğru / Yanlış (Bölüm Testi 2)",
+          question: "2. Davranış düzeyi (Düzey 3), eğitimden hemen sonra sınıf kapısından çıkarken ölçülmelidir.",
+          options: ["Doğru", "Yanlış"],
+          answerIndex: 1,
+          explanation: "Yanlış! Davranış değişimi için çalışanlara öğrendiklerini gerçek iş ortamında uygulama fırsatı verilmelidir. Bu nedenle eğitimden 1–6 ay sonra ölçülür."
+        },
+        {
+          type: "Doğru / Yanlış (Bölüm Testi 3)",
+          question: "3. ROI hesaplarken yalnızca eğitmen ücretini program maliyeti olarak almak yeterlidir.",
+          options: ["Doğru", "Yanlış"],
+          answerIndex: 1,
+          explanation: "Yanlış! İhtiyaç analizi, tasarım, materyal, salon, katılımcıların eğitimde geçirdiği çalışma zamanı (ücret karşılığı), koçluk ve değerlendirme maliyetlerinin tamamı dahil edilmelidir."
+        },
+        {
+          type: "Doğru / Yanlış (Bölüm Testi 4)",
+          question: "4. Düzey 2 (Öğrenme) sonuçları iyi, ancak Düzey 3 (Davranış) sonuçları kötüyse sorunun iş ortamında olması muhtemeldir.",
+          options: ["Doğru", "Yanlış"],
+          answerIndex: 0,
+          explanation: "Doğru! Çalışanlar bilgi ve beceriyi kazanmış ancak işte uygulamıyorsa sorun eğitimin kendisinde değil; yönetici desteği, geri bildirim veya ödül sistemi gibi transfer ortamındadır."
+        },
+        {
+          type: "Kavram Uygulama",
+          question: "5. Bir eğitmenin materyali 5 kişilik pilot grupla deneyip ilk günden sonra içerikte uyarlama yapması hangi değerlendirme türüdür?",
+          options: ["Sumatif değerlendirme", "Formatif değerlendirme", "ROI analizi"],
+          answerIndex: 1,
+          explanation: "Formatif (biçimlendirici) değerlendirme, süreç devam ederken eğitimi iyileştirmek ve hataları erkenden yakalamak için yapılır (aşçının yemeği pişirirken tadına bakması gibi)."
+        },
+        {
+          type: "ROI Hesaplama (Bölüm Soru 4)",
+          question: "6. Maliyeti 100.000 TL olan bir eğitimin yıllık parasal faydası 250.000 TL bulunmuştur. Bu eğitimin ROI oranı nedir?",
+          options: ["%100", "%150", "%250"],
+          answerIndex: 1,
+          explanation: "Net Fayda = 250.000 - 100.000 = 150.000 TL. ROI (%) = (150.000 ÷ 100.000) × 100 = %150."
+        },
+        {
+          type: "Yeni Dünya Kirkpatrick",
+          question: "7. Yeni Dünya Kirkpatrick Modeli'nde Düzey 3'te davranışı sürdürmeyi sağlayan izleme, pekiştirme ve ödüllendirme sistemlerine ne ad verilir?",
+          options: ["Öncü göstergeler (Leading indicators)", "Gerekli destekler (Required drivers)", "Etki izolasyonu"],
+          answerIndex: 1,
+          explanation: "Gerekli destekler (required drivers), eğitim sonrasında çalışanların öğrendiklerini işte uygulamasını teşvik eden koçluk, izleme ve ödül mekanizmalarıdır."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. THEME & FONT SIZE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const fontIncBtn = document.getElementById("fontIncBtn");
+      const fontDecBtn = document.getElementById("fontDecBtn");
+
+      let currentTheme = localStorage.getItem("addie_theme") || "light";
+      let currentFontSize = parseInt(localStorage.getItem("addie_font_size") || "16", 10);
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        rootEl.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("addie_theme", theme);
+      }
+
+      function applyFontSize(size) {
+        currentFontSize = Math.min(20, Math.max(14, size));
+        rootEl.style.setProperty("--base-font-size", currentFontSize + "px");
+        localStorage.setItem("addie_font_size", String(currentFontSize));
+      }
+
+      applyTheme(currentTheme);
+      applyFontSize(currentFontSize);
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      fontIncBtn.addEventListener("click", () => applyFontSize(currentFontSize + 1));
+      fontDecBtn.addEventListener("click", () => applyFontSize(currentFontSize - 1));
+
+      /* ----------------------------------------------------------------------
+         5. READING PROGRESS BAR
+         ---------------------------------------------------------------------- */
+      const progressBar = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         6. TAB NAVIGATION (DESKTOP + MOBILE BOTTOM BAR)
+         ---------------------------------------------------------------------- */
+      const allTabButtons = document.querySelectorAll("[data-tab]");
+      const viewPanels = document.querySelectorAll(".view-panel");
+
+      function switchTab(tabName) {
+        allTabButtons.forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        viewPanels.forEach(panel => {
+          panel.classList.toggle("active", panel.id === "tab-" + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      allTabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. ACCORDIONS & ELIF REFLECTION TOGGLE
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".accordion-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          trigger.parentElement.classList.toggle("open");
+        });
+      });
+
+      const toggleStoryAnswersBtn = document.getElementById("toggleStoryAnswersBtn");
+      const storyAnswersBox = document.getElementById("storyAnswersBox");
+      toggleStoryAnswersBtn.addEventListener("click", () => {
+        const isHidden = storyAnswersBox.style.display === "none";
+        storyAnswersBox.style.display = isHidden ? "block" : "none";
+      });
+
+      /* ----------------------------------------------------------------------
+         8. INLINE CONCEPT POPOVER MODAL
+         ---------------------------------------------------------------------- */
+      const modalBackdrop = document.getElementById("conceptModalBackdrop");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalConceptCat = document.getElementById("modalConceptCat");
+      const modalConceptTitle = document.getElementById("modalConceptTitle");
+      const modalConceptDef = document.getElementById("modalConceptDef");
+      const modalConceptExample = document.getElementById("modalConceptExample");
+
+      function openConceptModal(conceptId) {
+        const found = CONCEPTS_DATA.find(c => c.id === conceptId);
+        if (!found) return;
+        modalConceptCat.textContent = found.category;
+        modalConceptTitle.textContent = found.term;
+        modalConceptDef.textContent = found.definition;
+        modalConceptExample.innerHTML = "<strong>Örnek:</strong> " + found.example;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeConceptModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.querySelectorAll(".concept-term").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openConceptModal(el.getAttribute("data-concept"));
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeConceptModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeConceptModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeConceptModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. KIRKPATRICK 5-LEVEL LADDER EXPLORER
+         ---------------------------------------------------------------------- */
+      const ladderSteps = document.querySelectorAll(".ladder-step");
+      const ladderDetailBox = document.getElementById("ladderDetailBox");
+
+      function renderLadderLevel(lvl) {
+        const d = LADDER_DATA[lvl];
+        if (!d) return;
+        ladderDetailBox.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span class="lvl-badge ${d.badgeClass}">D${lvl}</span>
+            <h3 style="font-size:1.1rem; font-weight:800;">${d.title}</h3>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Temel Soru</span>
+            <div>${d.question}</div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Neyi Ölçer?</span>
+            <div>${d.measures}</div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Ölçme Araçları</span>
+            <div>${d.tools}</div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Ne Zaman Ölçülür?</span>
+            <div>${d.timing}</div>
+          </div>
+          <div class="detail-row" style="background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
+            <span class="detail-label" style="color:var(--brand-primary);">🛒 Elif'in Deniz Market Bulgusu</span>
+            <div>${d.elif}</div>
+          </div>
+        `;
+      }
+
+      ladderSteps.forEach(step => {
+        step.addEventListener("click", () => {
+          ladderSteps.forEach(s => s.classList.remove("active"));
+          step.classList.add("active");
+          renderLadderLevel(step.getAttribute("data-lvl"));
+        });
+      });
+      renderLadderLevel(1);
+
+      /* ----------------------------------------------------------------------
+         10. INTERACTIVE ROI & BCR CALCULATOR
+         ---------------------------------------------------------------------- */
+      const inpCost = document.getElementById("inpCost");
+      const inpGross = document.getElementById("inpGross");
+      const inpIso = document.getElementById("inpIso");
+      const inpConf = document.getElementById("inpConf");
+
+      const lblCost = document.getElementById("lblCost");
+      const lblGross = document.getElementById("lblGross");
+      const lblIso = document.getElementById("lblIso");
+      const lblConf = document.getElementById("lblConf");
+
+      const resAttrBenefit = document.getElementById("resAttrBenefit");
+      const resNet = document.getElementById("resNet");
+      const resRoi = document.getElementById("resRoi");
+      const resBcr = document.getElementById("resBcr");
+      const resPayback = document.getElementById("resPayback");
+
+      function formatTL(val) {
+        return Math.round(val).toLocaleString("tr-TR") + " TL";
+      }
+
+      function calculateROI() {
+        const cost = parseFloat(inpCost.value);
+        const gross = parseFloat(inpGross.value);
+        const iso = parseFloat(inpIso.value) / 100;
+        const conf = parseFloat(inpConf.value) / 100;
+
+        lblCost.textContent = formatTL(cost);
+        lblGross.textContent = formatTL(gross);
+        lblIso.textContent = "%" + Math.round(iso * 100);
+        lblConf.textContent = "%" + Math.round(conf * 100);
+
+        const attrBenefit = gross * iso * conf;
+        const netBenefit = attrBenefit - cost;
+        const roiPct = cost > 0 ? (netBenefit / cost) * 100 : 0;
+        const bcr = cost > 0 ? attrBenefit / cost : 0;
+        const paybackMonths = attrBenefit > 0 ? (cost / attrBenefit) * 12 : 0;
+
+        resAttrBenefit.textContent = formatTL(attrBenefit);
+        resNet.textContent = formatTL(netBenefit);
+        resNet.style.color = netBenefit >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+
+        resRoi.textContent = "%" + roiPct.toFixed(1).replace(".", ",");
+        resRoi.style.color = roiPct >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+
+        resBcr.textContent = bcr.toFixed(2).replace(".", ",");
+        resPayback.textContent = paybackMonths > 0 ? paybackMonths.toFixed(1).replace(".", ",") + " Ay" : "—";
+      }
+
+      [inpCost, inpGross, inpIso, inpConf].forEach(el => {
+        el.addEventListener("input", calculateROI);
+      });
+
+      document.querySelectorAll(".preset-btn[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn[data-preset]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.getAttribute("data-preset");
+          if (p === "elif") {
+            inpCost.value = 210000;
+            inpGross.value = 600000;
+            inpIso.value = 60;
+            inpConf.value = 100;
+          } else if (p === "elif_conservative") {
+            inpCost.value = 210000;
+            inpGross.value = 600000;
+            inpIso.value = 60;
+            inpConf.value = 80;
+          } else if (p === "soru4") {
+            inpCost.value = 100000;
+            inpGross.value = 250000;
+            inpIso.value = 100;
+            inpConf.value = 100;
+          }
+          calculateROI();
+        });
+      });
+
+      calculateROI();
+
+      /* ----------------------------------------------------------------------
+         11. FLASHCARDS (KELİME KARTLARI) & SEARCHABLE GLOSSARY
+         ---------------------------------------------------------------------- */
+      let deck = [...CONCEPTS_DATA];
+      let cardIndex = 0;
+      let knownSet = new Set(JSON.parse(localStorage.getItem("addie_known_cards") || "[]"));
+
+      const flashcardScene = document.getElementById("flashcardScene");
+      const fcCounter = document.getElementById("fcCounter");
+      const fcMasteredCount = document.getElementById("fcMasteredCount");
+      const fcCatFront = document.getElementById("fcCatFront");
+      const fcTermFront = document.getElementById("fcTermFront");
+      const fcCatBack = document.getElementById("fcCatBack");
+      const fcDefBack = document.getElementById("fcDefBack");
+
+      function renderFlashcard() {
+        const card = deck[cardIndex];
+        flashcardScene.classList.remove("flipped");
+        fcCounter.textContent = `Kart ${cardIndex + 1} / ${deck.length}`;
+        fcMasteredCount.textContent = `Öğrenilen: ${knownSet.size} / ${CONCEPTS_DATA.length}`;
+        fcCatFront.textContent = card.category + (knownSet.has(card.id) ? " • ✅" : "");
+        fcTermFront.textContent = card.term;
+        fcCatBack.textContent = card.term;
+        fcDefBack.textContent = card.definition;
+      }
+
+      flashcardScene.addEventListener("click", () => {
+        flashcardScene.classList.toggle("flipped");
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        cardIndex = 0;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcKnownBtn").addEventListener("click", () => {
+        knownSet.add(deck[cardIndex].id);
+        localStorage.setItem("addie_known_cards", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcReviewBtn").addEventListener("click", () => {
+        knownSet.delete(deck[cardIndex].id);
+        localStorage.setItem("addie_known_cards", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      renderFlashcard();
+
+      // Mode Toggle (Cards vs Glossary)
+      const btnModeCards = document.getElementById("btnModeCards");
+      const btnModeGlossary = document.getElementById("btnModeGlossary");
+      const flashcardsContainer = document.getElementById("flashcardsContainer");
+      const glossaryContainer = document.getElementById("glossaryContainer");
+      const glossaryList = document.getElementById("glossaryList");
+      const glossarySearch = document.getElementById("glossarySearch");
+
+      function renderGlossary(filter = "") {
+        const q = filter.trim().toLocaleLowerCase("tr-TR");
+        const filtered = CONCEPTS_DATA.filter(item =>
+          item.term.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.definition.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.category.toLocaleLowerCase("tr-TR").includes(q)
+        );
+        glossaryList.innerHTML = filtered.map(item => `
+          <div class="glossary-item">
+            <div class="glossary-item-head">
+              <span class="glossary-item-title">${item.term}</span>
+              <span class="glossary-badge">${item.category}</span>
+            </div>
+            <p style="font-size:0.9rem; margin-bottom:6px;">${item.definition}</p>
+            <div style="font-size:0.82rem; color:var(--text-muted);"><strong>Örnek:</strong> ${item.example}</div>
+          </div>
+        `).join("") || `<p style="text-align:center; color:var(--text-muted); padding:20px;">Eşleşen kavram bulunamadı.</p>`;
+      }
+
+      btnModeCards.addEventListener("click", () => {
+        btnModeCards.classList.add("active");
+        btnModeGlossary.classList.remove("active");
+        flashcardsContainer.style.display = "block";
+        glossaryContainer.style.display = "none";
+      });
+
+      btnModeGlossary.addEventListener("click", () => {
+        btnModeGlossary.classList.add("active");
+        btnModeCards.classList.remove("active");
+        flashcardsContainer.style.display = "none";
+        glossaryContainer.style.display = "block";
+        renderGlossary(glossarySearch.value);
+      });
+
+      glossarySearch.addEventListener("input", () => {
+        renderGlossary(glossarySearch.value);
+      });
+
+      /* ----------------------------------------------------------------------
+         12. SELF-ASSESSMENT QUIZ RENDERER
+         ---------------------------------------------------------------------- */
+      const quizQuestionsContainer = document.getElementById("quizQuestionsContainer");
+      const quizScoreText = document.getElementById("quizScoreText");
+      let userAnswers = {};
+
+      function updateQuizScore() {
+        let correctCount = 0;
+        QUIZ_QUESTIONS.forEach((q, idx) => {
+          if (userAnswers[idx] === q.answerIndex) correctCount++;
+        });
+        quizScoreText.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Doğru`;
+      }
+
+      function renderQuiz() {
+        quizQuestionsContainer.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+          const answered = userAnswers[qIdx] !== undefined;
+          const isCorrect = userAnswers[qIdx] === q.answerIndex;
+          return `
+            <div class="quiz-card">
+              <span class="quiz-q-num">${q.type}</span>
+              <div class="quiz-q-text">${q.question}</div>
+              <div class="quiz-options">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = "quiz-opt-btn";
+                  if (answered) {
+                    if (oIdx === q.answerIndex) cls += " correct";
+                    else if (oIdx === userAnswers[qIdx]) cls += " wrong";
+                  }
+                  return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}" ${answered ? "disabled" : ""}>${opt}</button>`;
+                }).join("")}
+              </div>
+              <div class="quiz-feedback ${answered ? "show " + (isCorrect ? "ok" : "err") : ""}">
+                ${q.explanation}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        quizQuestionsContainer.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qIdx = parseInt(btn.getAttribute("data-q"), 10);
+            const oIdx = parseInt(btn.getAttribute("data-o"), 10);
+            userAnswers[qIdx] = oIdx;
+            updateQuizScore();
+            renderQuiz();
+          });
+        });
+      }
+
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        userAnswers = {};
+        updateQuizScore();
+        renderQuiz();
+      });
+
+      renderQuiz();
+      updateQuizScore();
+
+    })();
+  </script>
+</body>
+</html>
