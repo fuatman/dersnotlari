@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Eğitim ve Geliştirme Metrikleri ve İK Analitiği | İnteraktif Ders Notu</title>
+  <meta name="description" content="Eğitim ve Geliştirme Kapanış Bölümü: Eğitim ve Geliştirme Metrikleri, İK Analitiği, Ege Çağrı Eğitim Karnesi, Canlı Metrik Hesaplayıcılar ve Kavram Kartları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (SLATE / INDIGO / EMERALD / AMBER PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.93);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand-primary: #4f46e5;
+      --brand-primary-hover: #4338ca;
+      --brand-soft: #eef2ff;
+      --brand-border: #c7d2fe;
+
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #fff1f2;
+      --accent-cyan: #0284c7;
+      --accent-cyan-soft: #f0f9ff;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 32px -4px rgba(15, 23, 42, 0.16);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --base-font-size: 16px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --bottom-nav-height: 68px;
+      --top-header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090d16;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --bg-glass: rgba(17, 24, 39, 0.94);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #243044;
+      --border-strong: #334155;
+
+      --brand-primary: #818cf8;
+      --brand-primary-hover: #a5b4fc;
+      --brand-soft: rgba(79, 70, 229, 0.18);
+      --brand-border: rgba(129, 140, 248, 0.35);
+
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.18);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(217, 119, 6, 0.18);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(225, 29, 72, 0.18);
+      --accent-cyan: #38bdf8;
+      --accent-cyan-soft: rgba(2, 132, 199, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-top: var(--top-header-height);
+      padding-bottom: calc(var(--bottom-nav-height) + 28px);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 52px;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg-elevated);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TOP HEADER & READING PROGRESS BAR
+       ========================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-header-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 900px) {
+      .top-header {
+        padding: 0 32px;
+      }
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--accent-emerald));
+      transition: width 0.15s ease-out;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .desktop-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 900;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .bottom-nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2.1;
+      transition: transform 0.2s;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--brand-primary);
+    }
+
+    .bottom-nav-btn.active svg {
+      transform: translateY(-2px);
+    }
+
+    .bottom-nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 32px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & VIEW PANELS
+       ========================================================================== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 24px;
+      }
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       HERO BANNER & QUICK TOC
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #312e81 0%, #065f46 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #e0e7ff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        padding: 32px 28px;
+      }
+      .hero-card h1 {
+        font-size: 1.95rem;
+      }
+    }
+
+    .hero-subtitle {
+      color: #fde68a;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-tip {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .toc-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .toc-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-pill {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-pill:hover, .toc-pill:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       CARDS, CALLOUTS & COLLAPSIBLE MODULES
+       ========================================================================== */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 640px) {
+      .section-card {
+        padding: 26px 26px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-border);
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .sub-heading {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--brand-primary);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+    }
+
+    .callout.rose {
+      border-left-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+    }
+
+    .callout.cyan {
+      border-left-color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .callout p, .callout li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .styled-list {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+      color: var(--text-secondary);
+    }
+
+    .styled-list li {
+      margin-bottom: 7px;
+    }
+
+    .styled-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       INLINE KEY CONCEPT CHIPS
+       ========================================================================== */
+    .concept-term {
+      display: inline;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border-bottom: 2px dashed var(--brand-primary);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: inherit;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .concept-term:hover, .concept-term:active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TABLES & FORMULA CARDS
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin: 14px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 500px;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    .formula-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .formula-title {
+      font-weight: 800;
+      color: var(--brand-primary);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .formula-math {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin: 6px 0;
+      overflow-x: auto;
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE ACCORDIONS
+       ========================================================================== */
+    .accordion-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--brand-soft);
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--brand-primary);
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* ==========================================================================
+       STATS GRID
+       ========================================================================== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 600px) {
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+    }
+
+    .stat-val.warn {
+      color: var(--accent-rose);
+    }
+
+    .stat-val.good {
+      color: var(--accent-emerald);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TAB 2: 3D FLASHCARDS & SEARCHABLE GLOSSARY + FORMULA SHEET
+       ========================================================================== */
+    .mode-switch {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+      gap: 4px;
+    }
+
+    .mode-switch-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--bg-card);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .flashcard-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 300px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .flashcard-scene {
+        height: 320px;
+      }
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .flashcard-front {
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--brand-soft) 100%);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(145deg, #312e81 0%, #065f46 100%);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      border-color: transparent;
+      overflow-y: auto;
+    }
+
+    .flashcard-category {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .flashcard-back .flashcard-category {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .flashcard-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-back .flashcard-hint {
+      color: #c7d2fe;
+    }
+
+    .flashcard-term {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .flashcard-def {
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: #f8fafc;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .flashcard-ex-box {
+      font-size: 0.79rem;
+      background: rgba(15, 23, 42, 0.34);
+      padding: 8px 11px;
+      border-radius: 10px;
+      color: #fde68a;
+      max-width: 96%;
+    }
+
+    .flashcard-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fc-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fc-btn:hover, .fc-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .fc-master-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fc-btn.known {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .fc-btn.review {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .glossary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .glossary-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .glossary-item-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--brand-primary);
+    }
+
+    .glossary-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TAB 3: ANALYTICS LAB (SCORECARD, TRAP GAME, 4-IN-1 CALCULATORS, WORKSHOP)
+       ========================================================================== */
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .calc-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .calc-tab-btn {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 10px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .calc-tab-btn.active {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .calc-subpanel {
+      display: none;
+    }
+
+    .calc-subpanel.active {
+      display: block;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .input-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .metrics-output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .metrics-output-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .metric-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric-tile-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+    }
+
+    .metric-tile-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Trap Diagnostic Game & Leading/Lagging Workshop */
+    .trap-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .trap-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .trap-opt-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .trap-opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .trap-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .trap-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* ==========================================================================
+       TAB 4: QUIZ, BANK CASE AUTO-GRADER & ANSWER KEY
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--accent-emerald-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .quiz-feedback.err {
+      background: var(--accent-rose-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-rose);
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .bank-row label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .bank-row input {
+      width: 110px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .bank-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .app-q-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .app-q-answer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.9rem;
+    }
+
+    .app-q-answer.open {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CONCEPT POPOVER BOTTOM SHEET / MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .concept-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 500px;
+      padding: 22px 20px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-drag-pill {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-drag-pill {
+        display: none;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-elevated);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .modal-example {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .action-btn {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--brand-primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER & READING PROGRESS BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-title">
+      <span class="brand-badge">KAPANIŞ</span>
+      <span>Metrikler & İK Analitiği</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Ana Menü">
+      <button type="button" class="desktop-nav-btn active" data-tab="notes">📖 Konu & Vaka</button>
+      <button type="button" class="desktop-nav-btn" data-tab="cards">🗂️ Kavram Kartları</button>
+      <button type="button" class="desktop-nav-btn" data-tab="lab">🧪 Analitik Lab</button>
+      <button type="button" class="desktop-nav-btn" data-tab="quiz">✅ Kendini Sına</button>
+    </nav>
+
+    <!-- Accessibility & Theme Controls -->
+    <div class="header-controls">
+      <button type="button" class="icon-btn" id="fontDecBtn" title="Yazıyı Küçült" aria-label="Yazıyı Küçült">A-</button>
+      <button type="button" class="icon-btn" id="fontIncBtn" title="Yazıyı Büyüt" aria-label="Yazıyı Büyüt">A+</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Tema Değiştir" aria-label="Karanlık/Aydınlık Tema">🌙</button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         TAB 1: KONU & VAKA (COMPLETE STRUCTURED LECTURE NOTES)
+         ====================================================================== -->
+    <section id="tab-notes" class="view-panel active">
+
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <span class="hero-tag">Eğitim ve Geliştirme | Kapanış Bölümü</span>
+        <h1>Eğitim ve Geliştirme Metrikleri ve İK Analitiği</h1>
+        <p class="hero-subtitle">Ölçmediğimiz şeyin değerini gösteremeyiz; yanlış ölçtüğümüz şeyi de yanlış yönetiriz</p>
+        <div class="hero-tip">
+          <span>💡</span>
+          <span><strong>Mobil Çalışma İpucu:</strong> Metin içindeki <span style="text-decoration: underline dotted; font-weight:700;">anahtar kavramlara</span> dokunarak formül, tanım ve Ege Çağrı örneklerini açabilir; <strong>Analitik Lab</strong> sekmesinden tüm metrikleri canlı hesaplayabilirsiniz.</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump TOC -->
+      <div class="toc-strip" aria-label="Hızlı Bölüm Geçişi">
+        <a href="#sec-1" class="toc-pill">1. Ege Çağrı Hikâyesi</a>
+        <a href="#sec-2" class="toc-pill">2. İK Analitiği Verileri</a>
+        <a href="#sec-3" class="toc-pill">3. Metrik, KPI & 4 Düzey</a>
+        <a href="#sec-4" class="toc-pill">4. Ege Çağrı Veri Seti</a>
+        <a href="#sec-5" class="toc-pill">5. E&G Metrikleri</a>
+        <a href="#sec-6" class="toc-pill">6. Genel İK Metrikleri</a>
+        <a href="#sec-7" class="toc-pill">7. Eğitim Karnesi</a>
+        <a href="#sec-8" class="toc-pill">8. Tuzaklar & KVKK</a>
+        <a href="#sec-9" class="toc-pill">9. Burcu'nun Karnesi</a>
+        <a href="#sec-10" class="toc-pill">10. Kapanış & Kaynakça</a>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🎯</div>
+            <h2 class="section-title">Bu Bölümün Öğrenme Hedefleri</h2>
+          </div>
+        </div>
+        <ul class="styled-list">
+          <li>Ölçümün neden önemli olduğunu ve <button type="button" class="concept-term" data-concept="ik_analitigi">İK analitiğinin</button> yükselişini güncel küresel ve Türkiye verileriyle açıklamak,</li>
+          <li><strong>Metrik</strong>, <button type="button" class="concept-term" data-concept="kpi">KPI</button>, <button type="button" class="concept-term" data-concept="oncu_geciken">öncü ve geciken gösterge</button> kavramlarını ayırt etmek,</li>
+          <li>Eğitim ve geliştirme metriklerini (kapsam, maliyet, tepki, öğrenme, davranış, sonuç, ROI) hesaplamak,</li>
+          <li>Eğitimden etkilenen genel İK metriklerini (devir, erken devir, verimliliğe ulaşma süresi, bağlılık, iç doldurma, halef kapsama) hesaplamak,</li>
+          <li>Bu metrikleri bir <strong>eğitim karnesinde</strong> birleştirmek ve veriyle çalışırken nedensellik, veri kalitesi ve <button type="button" class="concept-term" data-concept="kvkk">KVKK</button> açısından dikkatli olmak.</li>
+        </ul>
+      </div>
+
+      <!-- 1. Önce Bir Hikâye: “Çok Rapor, Az Cevap” -->
+      <div id="sec-1" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Önce Bir Hikâye: “Çok Rapor, Az Cevap”</h2>
+          </div>
+        </div>
+        <p><em>(Ege Çağrı ve kişiler kurgusaldır; ama benzer sahneler birçok şirketin yönetim kurulunda yaşanır.)</em></p>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val">500</span>
+            <span class="stat-lbl">Ortalama Çalışan</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">2,4 M TL</span>
+            <span class="stat-lbl">Eğitim Harcaması</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val good">%96 / 4,6</span>
+            <span class="stat-lbl">Tamamlama / Memnuniyet</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val warn">160 Kişi</span>
+            <span class="stat-lbl">Yıllık İşten Ayrılan</span>
+          </div>
+        </div>
+
+        <p>Ege Çağrı, İzmir’de yaklaşık <strong>500 çalışanı</strong> olan bir müşteri hizmetleri ve çağrı merkezi şirketi. İK müdürü <strong>Burcu</strong>, yıllık eğitim raporunu yönetim kuruluna sunuyor: <em>“Bu yıl eğitime toplam 2,4 milyon TL harcadık, 12.000 saat eğitim verdik, tamamlama oranımız yüzde 96, katılımcı memnuniyetimiz 5 üzerinden 4,6.”</em></p>
+        <p>Mali işler direktörü <strong>Sibel Hanım</strong> sakin sakin dinliyor, sonra üç soru soruyor:</p>
+        <ol class="styled-list">
+          <li>Bu eğitimler, müşterinin sorununun <strong>ilk çağrıda çözülme oranını (FCR)</strong> etkiledi mi?</li>
+          <li>Bu yıl 160 kişi şirketten ayrıldı, özellikle yeni başlayanlar <strong>ilk üç ayda gidiyor</strong> ve her biri şirkete ciddi bir maliyet yüklüyor; eğitimin bununla ilgisi var mı?</li>
+          <li>Yeni bir temsilcinin <strong>tam verimliliğe ulaşması</strong> kaç hafta sürüyor ve eğitimler bu süreyi kısaltıyor mu?</li>
+        </ol>
+        <p>Burcu duraksıyor. Çünkü eğitim verisi <strong>LMS</strong>’te, ayrılma verisi <strong>HRIS</strong>’te, çağrı kalitesi ise <strong>çağrı merkezi yazılımında</strong> duruyor. Üç sistemde çalışan numaraları bile farklı biçimlerde yazılmış. Sibel Hanım toplantıyı şöyle kapatıyor: <strong>“Ben her ay finansal verilerle konuşuyorum. İK neden hâlâ saat sayıyor?”</strong></p>
+
+        <div class="callout amber">
+          <div class="callout-title">🤔 Düşünelim</div>
+          <p>Burcu’nun raporundaki göstergeler (saat, tamamlama, memnuniyet) neden Sibel Hanım’ın sorularını cevaplamıyor? Üç farklı sistemin verisini birleştirirken ne gibi sorunlar çıkabilir?</p>
+          <button type="button" class="action-btn" id="toggleStoryQBtn" style="margin-top:8px;">Yanıtları Gör / Gizle</button>
+          <div id="storyQBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--accent-amber);">
+            <p><strong>1.</strong> Saat, tamamlama ve memnuniyet yalnızca <em>faaliyet ve Düzey 1</em> göstergeleridir; iş sonuçlarını (FCR, erken devir, verimlilik) göstermezler.</p>
+            <p><strong>2.</strong> Veri siloları, farklı çalışan numaraları, tanım tutarsızlıkları, korelasyon-nedensellik tuzakları ve <strong>KVKK</strong> (amaçla sınırlılık, aydınlatma, toplulaştırma) kurallarına dikkat edilmelidir.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Neden Ölçüyoruz? İK Analitiğinin Yükselişi -->
+      <div id="sec-2" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Neden Ölçüyoruz? İK Analitiğinin Yükselişi</h2>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">2.1</span> Ölçümün Dört Temel Amacı</h3>
+        <ul class="styled-list">
+          <li><strong>Karar vermek:</strong> Hangi eğitim sürdürülecek, hangisi değiştirilecek, hangisi bırakılacak? Sezgi yerine kanıtla karar almak.</li>
+          <li><strong>Hesap verebilmek:</strong> Eğitim bir kaynak kullanır; finans yöneticileri bu kaynağın parasal ve operasyonel karşılığını görmek ister.</li>
+          <li><strong>İyileştirmek:</strong> Neyin işe yaradığını bilmeden ADDIE bir çizgi olmaktan çıkıp döngüye dönüşemez.</li>
+          <li><strong>İK’nın itibarı:</strong> Etkisini yönetimin diliyle anlatabilen birim bütçe kısıntısında kesilen ilk yer değil, stratejik ortak olur.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">2.2</span> Küresel ve Türkiye Araştırma Verileri</h3>
+        <p><button type="button" class="concept-term" data-concept="ik_analitigi">İK analitiği (People / HR Analytics)</button>, çalışanlara ilişkin verileri sistematik biçimde toplayıp analiz ederek insanla ilgili kararları kanıta dayandırma yaklaşımıdır.</p>
+
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger">
+            <span>🌍 Küresel Araştırma Bulguları (Deloitte, SHRM, ATD, LinkedIn, Aon)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Deloitte & Bersin (2018):</strong> Katılımcıların <strong>%84’ü</strong> İK analitiğini önemli/çok önemli görürken, büyük kurumların <strong>%69’u</strong> analitik ekibi kurmuştu.</li>
+              <li><strong>SHRM Research (2023):</strong> İK analitiği en çok elde tutma/devir (<strong>%82</strong>), işe alım (<strong>%71</strong>) ve ücret/yan haklarda (<strong>%59</strong>) kullanılıyor. Ancak kurumların <strong>%77’si</strong> temel/geçmişe dönük analizde kalıyor ve yalnızca <strong>%58’i</strong> veriyi kurum genelinde karar almada kullanıyor.</li>
+              <li><strong>ATD State of the Industry (2025 – 2024 verileri):</strong> Çalışan başına yıllık ortalama resmi öğrenme süresi <strong>13,7 saat</strong>, doğrudan öğrenme harcaması <strong>1.254 dolar</strong>.</li>
+              <li><strong>LinkedIn Workplace Learning Report (2025):</strong> Öğrenme ekiplerinden artık katılım değil; gelir, elde tutma ve verimlilik gibi iş etkisini göstermeleri bekleniyor.</li>
+              <li><strong>Aon İK Trendleri Araştırması (2026):</strong> Şirketlerin yaklaşık <strong>%73’ü</strong> yapay zekâyı süreçlerine dahil ederken, çalışanları bu dönüşüme hazırlayan yetkinlik programları yaklaşık <strong>%18</strong> bandında kalıyor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>🇹🇷 Türkiye’den Veriler (PERYÖN-BCG, Kolay İK, Akademik Bulgular)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>PERYÖN, BCG & WFPMA (Mart 2026):</strong> Türkiye’deki katılımcıların <strong>%75’i</strong> İK’dan iş kararlarını besleyen içgörüler üretmesinin beklendiğini, <strong>%70’i</strong> İK’nın iş performansının itici gücü olduğunu söylüyor; ancak iş liderlerinin yalnızca <strong>%57’sinde</strong> İK’nın sunduğu değere dair net bir anlayış var.</li>
+              <li><strong>Kolay İK Türkiye İK Raporu (2024):</strong> Şirketlerin <strong>%43’ü</strong> performans değerlendirme yapmıyor; bordro yazılımı kullananlar <strong>%41</strong>, Excel ile elle yönetenler <strong>%3</strong>. Sağlıklı veri altyapısı birçok kurumda henüz gelişim aşamasında.</li>
+              <li><strong>Marmara Üniversitesi Yüksek Lisans Tezi:</strong> 199 örgütten 204 katılımcıyla yapılan çalışmada İK analitiği olgunluğunun örgütsel çeviklik ve algılanan yönetici desteğiyle anlamlı biçimde ilişkili olduğu bulunmuştur.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">2.3</span> Eğitimde Ölçme Boşluğu (ATD Verileri)</h3>
+        <p>ASTD/ATD araştırmalarına göre kurumların <strong>%92’si</strong> Düzey 1’i (tepki) ölçerken Düzey 5’i (ROI) kullananlar yalnızca <strong>%17,9</strong>’dur (değerlendirme bütçesi eğitim bütçesinin ortalama <strong>%5,5’i</strong>). ATD (2023) araştırmasında ise kurumların <strong>%87’si</strong> eğitimin etkisini diğer etkenlerden ayırmayı (etki izolasyonu) zor bulmaktadır.</p>
+      </div>
+
+      <!-- 3. Temel Kavramlar: Metrik, KPI ve Analitiğin Düzeyleri -->
+      <div id="sec-3" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Temel Kavramlar: Metrik, KPI ve Analitiğin 4 Düzeyi</h2>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">3.1</span> Üç Kritik Ayrım</h3>
+        <ul class="styled-list">
+          <li><strong>Metrik vs. Gösterge vs. <button type="button" class="concept-term" data-concept="kpi">KPI</button>:</strong> <em>Metrik</em> sayısal ölçümdür (“tamamlama oranı %96”). <em>Gösterge</em> bir durumu izlemek için kullanılan metriktir. <em>KPI (Anahtar Performans Göstergesi)</em> ise stratejik bir hedefe doğrudan bağlı az sayıdaki kritik göstergedir. Her metrik KPI değildir.</li>
+          <li><strong>Faaliyet vs. Etki Metrikleri:</strong> Faaliyet metrikleri <em>“ne yaptık?”</em> (saat, katılım, harcama); etki metrikleri <em>“ne değişti?”</em> (öğrenme, davranış transferi, FCR, devir) sorusuna yanıt verir.</li>
+          <li><strong><button type="button" class="concept-term" data-concept="oncu_geciken">Öncü vs. Geciken Göstergeler</button>:</strong> <em>Öncü gösterge</em> sonucu önceden haber veren erken işarettir (ilk 30 günde modül tamamlama, yönetici görüşmesi). <em>Geciken gösterge</em> sonucun kendisidir ve geç ortaya çıkar (ilk 90 gün devir oranı, FCR).</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">3.2</span> İK Analitiğinin Dört Düzeyi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Düzey</th>
+                <th>Temel Soru</th>
+                <th>Ege Çağrı Örneği</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Betimleyici (Descriptive)</strong></td>
+                <td>Ne oldu?</td>
+                <td>Tamamlama oranı %96, çalışan başına 24 saat eğitim verildi.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Teşhis Edici (Diagnostic)</strong></td>
+                <td>Neden oldu?</td>
+                <td>Modülü ilk 30 günde tamamlayanlarda erken devir %6,9, tamamlamayanlarda %30.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Tahmin Edici (Predictive)</strong></td>
+                <td>Ne olacak?</td>
+                <td>İlk 30 günde modülü tamamlamayan yeni çalışanın ayrılma riski yüksektir.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Yönlendirici (Prescriptive)</strong></td>
+                <td>Ne yapmalıyız?</td>
+                <td>Risk altındaki yeni çalışana ilk hafta yönetici görüşmesi ve mentor atamak.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <div class="callout-title">🧭 ADDIE’ye Gönderme: <button type="button" class="concept-term" data-concept="baseline">Baseline (Başlangıç Değeri)</button></div>
+          <p>Hangi metrikle ölçeceğimiz ve başlangıç değerinin (baseline) ne olduğu ADDIE’nin <strong>analiz</strong> adımında belirlenmelidir. Ölçümü eğitim bittikten sonra düşünmek Elif’in ve Burcu’nun düştüğü hatadır.</p>
+        </div>
+      </div>
+
+      <!-- 4. Ortak Veri Seti: Ege Çağrı -->
+      <div id="sec-4" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Hesaplamalar İçin Ortak Veri Seti: Ege Çağrı</h2>
+          </div>
+        </div>
+        <p>Bölümdeki tüm hesaplamalar aşağıdaki yıllık veri setine dayanmaktadır (ezberlemenize gerek yoktur; <strong>Analitik Lab</strong> sekmesinde tek tıkla yükleyebilirsiniz):</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Veri Kalemi</th>
+                <th>Değer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Çalışan sayısı: yıl başı / yıl sonu / ortalama</td><td>480 / 520 / 500</td></tr>
+              <tr><td>Yıllık gelir; toplam bordro</td><td>240.000.000 TL; 120.000.000 TL</td></tr>
+              <tr><td>Eğitim: hedef kitle; eğitim alan benzersiz çalışan</td><td>500; 460</td></tr>
+              <tr><td>Eğitim kaydı (kayıt olunan); tamamlanan</td><td>1.250; 1.200</td></tr>
+              <tr><td>Toplam eğitim saati; doğrudan maliyet; planlanan bütçe</td><td>12.000 saat; 2.400.000 TL; 2.600.000 TL</td></tr>
+              <tr><td>Tepki: ortalama memnuniyet; “işimde kullanabilirim” (ilgililik)</td><td>4,6 / 5; 3,9 / 5</td></tr>
+              <tr><td>Eğitim tavsiye anketi (NPS dağılımı)</td><td>%60 promoter, %28 pasif, %12 detractor</td></tr>
+              <tr><td>Öğrenme: ön test; son test ortalaması (100 üzerinden)</td><td>52; 81</td></tr>
+              <tr><td>Geçme puanını (70) aşanlar (1.200 sınava giren içinde)</td><td>1.056</td></tr>
+              <tr><td>Yetkinlik düzeyi (1–4 ölçeği): başlangıç / son / hedef</td><td>2,1 / 2,7 / 3,0</td></tr>
+              <tr><td>Davranış: 90. günde gözlenen; hedef davranışı gösteren</td><td>300; 204</td></tr>
+              <tr><td>Eğitimden sonra 30 gün içinde yönetici pekiştirme görüşmesi</td><td>276 (460 eğitim alan içinde)</td></tr>
+              <tr><td>İş sonuçları: İlk çağrıda çözüm oranı (FCR) önce / sonra</td><td>%68 / %76</td></tr>
+              <tr><td>Ortalama görüşme süresi (AHT) önce / sonra</td><td>6,8 dk / 6,2 dk</td></tr>
+              <tr><td>İK sonuçları: yıl içinde ayrılan; gönüllü ayrılan</td><td>160 (120’si yıl başı çalışanı, 40’ı yeni); gönüllü 120</td></tr>
+              <tr><td>Yıl içinde işe alınan; ilk 90 günde ayrılan (bu yıl / önceki yıl)</td><td>200; 30 / 50</td></tr>
+              <tr><td>İşe alım ve adaptasyon maliyeti (erken ayrılan başına)</td><td>30.000 TL (tahmin)</td></tr>
+              <tr><td>Verimliliğe ulaşma süresi (önce / sonra)</td><td>12 hafta / 9 hafta</td></tr>
+              <tr><td>Çalışan bağlılığı tavsiye anketi (eNPS dağılımı)</td><td>%45 promoter, %35 pasif, %20 detractor</td></tr>
+              <tr><td>Takım lideri ve üstü açık pozisyonlar; iç kaynaktan doldurulan</td><td>20; 14</td></tr>
+              <tr><td>Kritik pozisyon sayısı; hazır halefi olanlar</td><td>10; 6</td></tr>
+              <tr><td>Kayıp iş günü (devamsızlık); yıllık planlanan iş günü/çalışan</td><td>3.000; 250</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. Birinci Grup: Eğitim ve Geliştirme Metrikleri -->
+      <div id="sec-5" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">5</div>
+            <h2 class="section-title">Birinci Grup: Eğitim ve Geliştirme Metrikleri</h2>
+          </div>
+        </div>
+
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger">
+            <span>5.1. Kapsam, Tamamlama, Saat ve Maliyet Metrikleri</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="formula-box">
+              <div class="formula-title">Katılım (Kapsama) Oranı</div>
+              <div class="formula-math">(460 ÷ 500) × 100 = %92</div>
+              <p style="font-size:0.86rem;">Erişimin genişliğini gösterir; alt gruplara (yeni gelenler, yöneticiler) bölünerek incelenmelidir.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">Tamamlama Oranı</div>
+              <div class="formula-math">(1.200 ÷ 1.250) × 100 = %96</div>
+              <p style="font-size:0.86rem;">Kayıt olunan eğitimlerin bitirilme oranıdır; zorunlu eğitimlerde tek başına öğrenmeyi garanti etmez.</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">Çalışan Başına Eğitim Saati & Maliyet Oranları</div>
+              <div class="formula-math">Saat/Çalışan = 12.000 ÷ 500 = 24 saat | Maliyet/Çalışan = 2.400.000 ÷ 500 = 4.800 TL<br>Saat Başına Maliyet = 2.400.000 ÷ 12.000 = 200 TL | Bordroya Oran = %2,0 (Ciroya %1,0)<br>Bütçe Gerçekleşme = (2.400.000 ÷ 2.600.000) × 100 = %92,3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.2. Düzey 1 (Tepki): Memnuniyet, İlgililik ve Eğitim NPS</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <p>Ortalama memnuniyet <strong>4,6 / 5</strong> iken <em>“Öğrendiklerimi işimde kullanabilirim”</em> (ilgililik) maddesi <strong>3,9 / 5</strong> çıkmıştır. Bu fark sonraki düzeylerdeki uygulama sorunlarının erken işaretidir.</p>
+            <div class="formula-box">
+              <div class="formula-title"><button type="button" class="concept-term" data-concept="nps">Eğitim NPS (Net Tavsiye Skoru)</button></div>
+              <div class="formula-math">NPS = % Promoter (9-10) – % Detractor (0-6) = 60 – 12 = +48</div>
+              <p style="font-size:0.86rem;">Pasifler (7-8 puan veren %28) hesaba girmez. Skor –100 ile +100 arasında değişir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.3. Düzey 2 (Öğrenme): Normalleştirilmiş Kazanç & Yetkinlik Açığı</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <p>Mutlak kazanç: <code>81 – 52 = 29 puan</code>. Göreli kazanç: <code>(29 ÷ 52) × 100 = %55,8</code>.</p>
+            <div class="formula-box">
+              <div class="formula-title"><button type="button" class="concept-term" data-concept="normalized_gain">Normalleştirilmiş Kazanç (Hake, 1998)</button></div>
+              <div class="formula-math">(Son – Ön) ÷ (Maksimum – Ön) = (81 – 52) ÷ (100 – 52) = 29 ÷ 48 = 0,60</div>
+              <p style="font-size:0.86rem;">Farklı başlangıç puanlarına sahip grupları adil karşılaştırır (0,3 altı düşük, 0,3–0,7 orta, 0,7 üstü yüksek).</p>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">Başarı Oranı & <button type="button" class="concept-term" data-concept="yetkinlik_acigi">Yetkinlik Açığı Kapanma Oranı</button></div>
+              <div class="formula-math">Başarı Oranı = (1.056 ÷ 1.200) × 100 = %88<br>Yetkinlik Açığı Kapanma = (2,7 – 2,1) ÷ (3,0 – 2,1) × 100 = 0,6 ÷ 0,9 × 100 = %66,7</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.4. Düzey 3 (Davranış): Transfer Oranı ve Pekiştirme Oranı</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="formula-box">
+              <div class="formula-title"><button type="button" class="concept-term" data-concept="transfer_orani">Transfer (Uygulama) Oranı</button> & <button type="button" class="concept-term" data-concept="pekistirme_orani">Pekiştirme Oranı</button></div>
+              <div class="formula-math">Transfer Oranı (90. gün) = (204 ÷ 300) × 100 = %68<br>Pekiştirme Oranı (30 gün içi yönetici görüşmesi) = (276 ÷ 460) × 100 = %60</div>
+              <p style="font-size:0.86rem;">Pekiştirme oranı bir <strong>öncü göstergedir</strong>: eğitim alanların %40’ıyla yöneticisi henüz görüşmemiştir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger">
+            <span>5.5. Düzey 4 ve 5: İş Sonuçları (FCR, AHT) ve Onboarding ROI</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <p><strong>İlk Çağrıda Çözüm Oranı (FCR):</strong> %68’den %76’ya yükseldi → <strong>8 yüzde puan</strong> mutlak artış; <code>(8 ÷ 68) × 100 = %11,8</code> göreli artış. <em>(Raporlarda yüzde puan ile yüzde değişim mutlaka ayırt edilmelidir!)</em></p>
+            <p><strong>Ortalama Görüşme Süresi (AHT):</strong> 6,8 dk’dan 6,2 dk’ya indi (%8,8 kısalma). FCR ve müşteri memnuniyeti ile birlikte okunmalıdır.</p>
+            <div class="formula-box">
+              <div class="formula-title">Onboarding Programı ROI Hesabı (600.000 TL Maliyet)</div>
+              <div class="formula-math">Erken devir tasarrufu: (%25 - %15) × 200 × 30.000 TL = 600.000 TL<br>Verimlilik kısalması faydası: 3 hafta × 1.500 TL × 200 kişi = 900.000 TL<br>Brüt Fayda = 1.500.000 TL → %70 Etki İzolasyonu = 1.050.000 TL<br>Net Fayda = 450.000 TL | ROI = %75 (Temkinli %80 güvenle: %40)<br>BCR = 1,75 | Geri Ödeme Süresi = (600.000 ÷ 1.050.000) × 12 ≈ 6,9 ay</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. İkinci Grup: Genel İK Metrikleri -->
+      <div id="sec-6" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">6</div>
+            <h2 class="section-title">İkinci Grup: Eğitimin Etkilediği Genel İK Metrikleri</h2>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.1</span> Elde Tutma ve Devir Metrikleri</h3>
+        <div class="formula-box">
+          <div class="formula-title">Devir, Gönüllü Devir, <button type="button" class="concept-term" data-concept="elde_tutma">Elde Tutma</button> ve <button type="button" class="concept-term" data-concept="erken_devir">Erken Devir</button></div>
+          <div class="formula-math">Devir Oranı = (160 ÷ 500) × 100 = %32 | Gönüllü Devir = (120 ÷ 500) × 100 = %24<br>Elde Tutma Oranı = ((480 – 120) ÷ 480) × 100 = %75<br>Erken Devir (İlk 90 gün) = (30 ÷ 200) × 100 = %15 (Önceki yıl: 50 ÷ 200 = %25)<br>Erken Devir Maliyet Tasarrufu = (50 – 30) × 30.000 TL = 600.000 TL</div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.2</span> Verimlilik ve Devamsızlık</h3>
+        <div class="formula-box">
+          <div class="formula-title"><button type="button" class="concept-term" data-concept="verimlilik_suresi">Verimliliğe Ulaşma Süresi</button>, Çalışan Başına Gelir ve Devamsızlık</div>
+          <div class="formula-math">Verimliliğe Ulaşma Kısalması = ((12 – 9) ÷ 12) × 100 = %25 (3 hafta kazanç)<br>Çalışan Başına Gelir = 240.000.000 ÷ 500 = 480.000 TL<br>Devamsızlık Oranı = (3.000 ÷ (500 × 250)) × 100 = %2,4</div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.3</span> Bağlılık (eNPS), İç Doldurma ve Halef Kapsama</h3>
+        <div class="formula-box">
+          <div class="formula-title">eNPS, <button type="button" class="concept-term" data-concept="ic_doldurma">İç Doldurma ve Halef Kapsama Oranı</button></div>
+          <div class="formula-math">eNPS = %45 (Promoter) – %20 (Detractor) = +25<br>İç Doldurma Oranı = (14 ÷ 20) × 100 = %70<br>Halef (Yedek) Kapsama Oranı = (6 ÷ 10) × 100 = %60</div>
+        </div>
+      </div>
+
+      <!-- 7. Eğitim Karnesi (Scorecard) -->
+      <div id="sec-7" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">7</div>
+            <h2 class="section-title">Metrikleri Bir Araya Getirmek: Eğitim Karnesi</h2>
+          </div>
+        </div>
+        <p>İyi bir eğitim karnesi (scorecard) için 5 temel ilke:</p>
+        <ul class="styled-list">
+          <li><strong>Az ve öz gösterge:</strong> Yönetim için 8–12 gösterge yeterlidir; her biri bir iş hedefine bağlıdır.</li>
+          <li><strong>Dengeli karışım:</strong> Faaliyet + Etki ve Öncü + Geciken göstergeler bir arada sunulmalıdır.</li>
+          <li><strong>Hedef kitleye uygun görünüm:</strong> Üst yönetim iş sonuçlarını, birim yöneticileri ekip göstergelerini, İK ise süreç detaylarını görür.</li>
+          <li><strong>Kıyaslama noktası:</strong> Tek bir sayı anlam taşımaz; önceki dönem (baseline), hedef ve sektör ortalamasıyla kıyaslayın.</li>
+          <li><strong>Kısa hikâye + Veri sözlüğü:</strong> Formül, veri kaynağı ve sorumlu yazılı olmalı; sayılar <em>“ne oldu, neden oldu, ne yapacağız?”</em> kurgusuyla sunulmalıdır.</li>
+        </ul>
+      </div>
+
+      <!-- 8. Veri Kalitesi, Yorum Tuzakları, Etik ve KVKK -->
+      <div id="sec-8" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">8</div>
+            <h2 class="section-title">Veri Kalitesi, Yorum Tuzakları, Etik ve KVKK</h2>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">8.1</span> Altı Yorum Tuzağı</h3>
+        <ul class="styled-list">
+          <li><strong><button type="button" class="concept-term" data-concept="korelasyon_nedensellik">Korelasyonun nedensellik sanılması</button>:</strong> Modülü ilk 30 günde tamamlayanlarda devir %6,9, tamamlamayanlarda %30 ise bu modülün tek başına devri düşürdüğünü kanıtlamaz (seçilim etkisi: daha motive çalışanlar zaten erken tamamlıyor olabilir).</li>
+          <li><strong>Küçük örneklem:</strong> 5 kişilik ekipte 1 kişinin ayrılması %20 görünür; yüzdelerle birlikte kişi sayısını da yazın.</li>
+          <li><strong><button type="button" class="concept-term" data-concept="hayatta_kalma">Hayatta kalma yanlılığı (Survivorship bias)</button>:</strong> Yalnızca şirkette kalanları ölçüp ayrılanların deneyimini dışarıda bırakmak tabloyu olduğundan iyi gösterir.</li>
+          <li><strong>Tanım tutarsızlığı ve ortalama yanılgısı:</strong> Farklı birimlerin “eğitim saati”ni farklı tanımlaması ve 81’lik ortalamanın 100 ile 60’lık iki uç grubu gizlemesi.</li>
+          <li><strong><button type="button" class="concept-term" data-concept="goodhart">Goodhart Yasası</button>:</strong> <em>“Bir gösterge hedefe dönüştüğünde, iyi bir gösterge olmaktan çıkar”</em> (Strathern, 1997). Tamamlama oranı hedef yapılırsa çalışanlar okumadan tıklar.</li>
+          <li><strong>Veri siloları:</strong> LMS, HRIS ve operasyon yazılımlarında farklı çalışan ID’lerinin kullanılması.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">8.2</span> Etik ve <button type="button" class="concept-term" data-concept="kvkk">KVKK (6698 Sayılı Kanun)</button> İlkeleri</h3>
+        <div class="callout rose">
+          <div class="callout-title">🛡️ Çalışan Verisinde 4 Altın Kural</div>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Aydınlatma ve amaçla sınırlılık:</strong> Çalışanlar hangi verilerinin ne amaçla işlendiğini bilmeli ve veri yalnızca o amaçla kullanılmalıdır.</li>
+            <li><strong>Ölçülülük (Veri minimizasyonu):</strong> “Belki lazım olur” diye her veriyi toplamayın; özel nitelikli verilerden kaçının.</li>
+            <li><strong>Toplulaştırma (Anonimleştirme):</strong> Raporları bireysel değil yeterince büyük gruplar (ör. en az 10 kişi) üzerinden sunun.</li>
+            <li><strong>Adillik ve insan denetimi:</strong> “Ayrılma riski yüksek” tahmini çalışanı cezalandırmak (terfi vermemek) için değil, destek (koçluk/gelişim) sunmak için kullanılmalıdır.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9. Hikâyeye Dönüş: Burcu'nun Yeni Eğitim Karnesi -->
+      <div id="sec-9" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">9</div>
+            <h2 class="section-title">Hikâyeye Dönüş: Burcu’nun Yeni Eğitim Karnesi</h2>
+          </div>
+        </div>
+        <p>Burcu, İK analisti Mert ile LMS, HRIS ve çağrı merkezi verilerini ortak çalışan anahtarıyla birleştirdi; hukuk birimiyle KVKK aydınlatmasını yaptı ve en az 10 kişilik grup kuralı koydu. Ardından 30-60-90 gün onboarding müdahalesini uygulayıp şu karneyi yönetim kuruluna sundu:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gösterge</th>
+                <th>Önce</th>
+                <th>Sonra</th>
+                <th>Düzey / Tür</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tamamlama oranı</td><td>—</td><td>%96</td><td>Faaliyet</td></tr>
+              <tr><td>İlgililik puanı (5 üzerinden)</td><td>—</td><td>3,9</td><td>Düzey 1 (öncü)</td></tr>
+              <tr><td>Normalleştirilmiş öğrenme kazancı</td><td>—</td><td>0,60</td><td>Düzey 2</td></tr>
+              <tr><td>Transfer oranı (90. gün)</td><td>—</td><td>%68</td><td>Düzey 3</td></tr>
+              <tr><td>Pekiştirme (yönetici görüşmesi) oranı</td><td>—</td><td>%60</td><td>Düzey 3 (öncü)</td></tr>
+              <tr><td>İlk çağrıda çözüm oranı (FCR)</td><td>%68</td><td>%76</td><td>Düzey 4</td></tr>
+              <tr><td>Erken devir (ilk 90 gün)</td><td>%25</td><td>%15</td><td>Düzey 4 / İK</td></tr>
+              <tr><td>Verimliliğe ulaşma süresi</td><td>12 hafta</td><td>9 hafta</td><td>Düzey 4 / İK</td></tr>
+              <tr><td>Program ROI (etki izolasyonlu)</td><td>—</td><td>%75 (temkinli: %40)</td><td>Düzey 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 10. Dersin Kapanışı & Kaynakça -->
+      <div id="sec-10" class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">10</div>
+            <h2 class="section-title">Dersin Kapanışı & Kaynakça</h2>
+          </div>
+        </div>
+        <div class="callout emerald">
+          <div class="callout-title">🎓 Unutulmaması Gereken Üç Temel İlke</div>
+          <ol class="styled-list" style="margin-bottom:0;">
+            <li><strong>Doğru şeyi ölçün:</strong> Kolay ölçülen saat ve memnuniyet değil, iş sorununu çözüp çözmediğini gösteren metrikleri seçin ve ölçümü <em>analiz aşamasında</em> planlayın.</li>
+            <li><strong>Rakamları hikâyeyle birlikte sunun:</strong> Veri, yöneticilerin diliyle konuşan bir hikâyeye dönüştüğünde karar üretir; sınırlılıklar açıkça belirtilmelidir.</li>
+            <li><strong>Veriyi insanı geliştirmek için kullanın:</strong> İK analitiği çalışanları cezalandırmak için değil, daha adil kararlar almak ve gelişim fırsatları sunmak içindir.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">📚 Akademik ve Güncel Veri Kaynakları</h3>
+        <ul class="styled-list" style="font-size: 0.85rem;">
+          <li>Fitz-enz, J. (2010). <em>The New HR Analytics.</em> AMACOM. | Hake, R. R. (1998). <em>American Journal of Physics</em>, 66(1), 64–74.</li>
+          <li>Kirkpatrick, J. D., & Kirkpatrick, W. K. (2016). <em>Kirkpatrick’s Four Levels of Training Evaluation.</em> ATD Press.</li>
+          <li>Marler, J. H., & Boudreau, J. W. (2017). An evidence-based review of HR analytics. <em>IJHRM</em>, 28(1), 3–26.</li>
+          <li>Phillips, J. J. (1997). <em>Return on Investment in Training and Performance Improvement Programs.</em> Gulf Publishing.</li>
+          <li>Reichheld, F. F. (2003). The one number you need to grow. <em>Harvard Business Review</em>, 81(12), 46–54.</li>
+          <li>Strathern, M. (1997). “Improving ratings”. <em>European Review</em>, 5(3), 305–321. | 6698 sayılı KVKK.</li>
+          <li>Güncel Araştırmalar: ATD (2019, 2023, 2025), Aon (2026), Deloitte & Bersin (2018), Kolay İK (2024), LinkedIn Learning (2025), Marmara Üni. Tezi, PERYÖN-BCG-WFPMA (2026), SHRM Research (2023).</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: KAVRAM KARTLARI (3D FLASHCARDS, GLOSSARY & EK A FORMULA SHEET)
+         ====================================================================== -->
+    <section id="tab-cards" class="view-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🗂️</div>
+            <h2 class="section-title">Kavram Kartları, Sözlük & Formüller</h2>
+          </div>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-switch-btn active" id="btnModeCards">🎴 3D Kartlar</button>
+          <button type="button" class="mode-switch-btn" id="btnModeGlossary">📖 Sözlük</button>
+          <button type="button" class="mode-switch-btn" id="btnModeFormulas">📐 Formül Özeti</button>
+        </div>
+
+        <!-- 3D Flashcards View -->
+        <div id="flashcardsContainer">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill-btn active" data-deck-filter="all">Tümü (16)</button>
+            <button type="button" class="filter-pill-btn" data-deck-filter="review">Tekrar Edilecekler</button>
+            <button type="button" class="filter-pill-btn" data-deck-filter="known">Öğrenilenler</button>
+          </div>
+
+          <div class="flashcard-progress-row">
+            <span id="fcCounter">Kart 1 / 16</span>
+            <span id="fcMasteredCount" style="color:var(--accent-emerald);">Öğrenilen: 0 / 16</span>
+          </div>
+
+          <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Kartı çevirmek için dokunun">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-category" id="fcCatFront">Temel Kavram</span>
+                <div class="flashcard-term" id="fcTermFront">İK Analitiği</div>
+                <span class="flashcard-hint">👆 Tanımı ve formülü görmek için karta dokun</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-category" id="fcCatBack">Tanım</span>
+                <div class="flashcard-def" id="fcDefBack">...</div>
+                <div class="flashcard-ex-box" id="fcExBack">...</div>
+                <span class="flashcard-hint">🔄 Kavrama dönmek için dokun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button type="button" class="fc-btn" id="fcPrevBtn">⬅️ Önceki</button>
+            <button type="button" class="fc-btn" id="fcShuffleBtn">🔀 Karıştır</button>
+            <button type="button" class="fc-btn" id="fcNextBtn">Sonraki ➡️</button>
+          </div>
+
+          <div class="fc-master-row">
+            <button type="button" class="fc-btn review" id="fcReviewBtn">🔁 Tekrar Et</button>
+            <button type="button" class="fc-btn known" id="fcKnownBtn">✅ Biliyorum</button>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary View -->
+        <div id="glossaryContainer" style="display:none;">
+          <input type="search" class="search-input" id="glossarySearch" placeholder="Kavram, formül veya tanım ara (ör. Goodhart, Hake, eNPS, KVKK)..." />
+          <div id="glossaryList"></div>
+        </div>
+
+        <!-- Ek A: Formula Summary Sheet -->
+        <div id="formulasContainer" style="display:none;">
+          <p style="font-size:0.88rem; margin-bottom:10px;"><strong>Ek A: Formül Özeti (Başvuru Tablosu)</strong> – Ezberlemek için değil, hesaplama yaparken hızlı kontrol için tasarlanmıştır:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metrik</th>
+                  <th>Formül</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Katılım oranı</strong></td><td><code>(Eğitime katılan benzersiz çalışan ÷ Hedef kitle) × 100</code></td></tr>
+                <tr><td><strong>Tamamlama oranı</strong></td><td><code>(Tamamlanan eğitim ÷ Kayıt olunan eğitim) × 100</code></td></tr>
+                <tr><td><strong>Çalışan başına eğitim saati</strong></td><td><code>Toplam eğitim saati ÷ Ortalama çalışan sayısı</code></td></tr>
+                <tr><td><strong>Çalışan / saat başına maliyet</strong></td><td><code>Toplam maliyet ÷ Ortalama çalışan</code> | <code>Toplam maliyet ÷ Toplam saat</code></td></tr>
+                <tr><td><strong>Bordroya (cirodan) oran</strong></td><td><code>(Toplam eğitim maliyeti ÷ Toplam bordro ya da ciro) × 100</code></td></tr>
+                <tr><td><strong>Bütçe gerçekleşme oranı</strong></td><td><code>(Gerçekleşen harcama ÷ Planlanan bütçe) × 100</code></td></tr>
+                <tr><td><strong>NPS / eNPS</strong></td><td><code>% Promoter – % Detractor</code></td></tr>
+                <tr><td><strong>Normalleştirilmiş kazanç</strong></td><td><code>(Son test – Ön test) ÷ (Maksimum – Ön test)</code></td></tr>
+                <tr><td><strong>Yetkinlik açığı kapanma oranı</strong></td><td><code>(Son – Başlangıç) ÷ (Hedef – Başlangıç) × 100</code></td></tr>
+                <tr><td><strong>Transfer oranı</strong></td><td><code>(Hedef davranışı gösteren ÷ Gözlenen çalışan) × 100</code></td></tr>
+                <tr><td><strong>Pekiştirme oranı</strong></td><td><code>(30 gün içinde yönetici görüşmesi yapılan ÷ Eğitim alan çalışan) × 100</code></td></tr>
+                <tr><td><strong>Göreli değişim</strong></td><td><code>((Sonra – Önce) ÷ Önce) × 100</code> <em>(mutlak değişim: Sonra – Önce)</em></td></tr>
+                <tr><td><strong>Net fayda / ROI</strong></td><td><code>Parasal fayda – Maliyet</code> | <code>(Net fayda ÷ Maliyet) × 100</code></td></tr>
+                <tr><td><strong>BCR / Geri ödeme süresi</strong></td><td><code>Parasal fayda ÷ Maliyet</code> | <code>(Maliyet ÷ Yıllık parasal fayda) × 12</code></td></tr>
+                <tr><td><strong>Devir oranı</strong></td><td><code>(Ayrılan ÷ Ortalama çalışan) × 100</code>; ortalama = <code>(Başı + Sonu) ÷ 2</code></td></tr>
+                <tr><td><strong>Elde tutma oranı</strong></td><td><code>((Dönem başı çalışan – Dönem başı çalışanlardan ayrılan) ÷ Dönem başı çalışan) × 100</code></td></tr>
+                <tr><td><strong>Erken devir oranı</strong></td><td><code>(İlk 90 günde ayrılan ÷ Aynı dönemde işe alınan) × 100</code></td></tr>
+                <tr><td><strong>Verimliliğe ulaşma kısalması</strong></td><td><code>((Önceki süre – Yeni süre) ÷ Önceki süre) × 100</code></td></tr>
+                <tr><td><strong>Devamsızlık oranı</strong></td><td><code>(Kayıp iş günü ÷ Planlanan toplam iş günü) × 100</code></td></tr>
+                <tr><td><strong>İç doldurma / halef kapsama</strong></td><td><code>(İç doldurulan ÷ Toplam doldurulan) × 100</code> | <code>(Hazır halefi olan ÷ Kritik pozisyon) × 100</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: ANALİTİK LABORATUVARI (4-IN-1 CALCULATORS, TRAP GAME, WORKSHOP)
+         ====================================================================== -->
+    <section id="tab-lab" class="view-panel">
+
+      <!-- Simulator 1: 4-in-1 Live HR & L&D Metric Calculator -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🧮</div>
+            <h2 class="section-title">Canlı İK & E&G Metrik Hesaplayıcı</h2>
+          </div>
+        </div>
+        <p style="font-size:0.89rem;">Hazır veri setlerini yükleyin veya kendi rakamlarınızı girerek tüm metrikleri anında hesaplayın:</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-lab-preset="ege">📞 Ege Çağrı Veri Seti</button>
+          <button type="button" class="preset-btn" data-lab-preset="banka">🏦 Soru 2: Banka Verisi</button>
+        </div>
+
+        <div class="calc-tabs">
+          <button type="button" class="calc-tab-btn active" data-calc-panel="calcA">1. Faaliyet & Maliyet</button>
+          <button type="button" class="calc-tab-btn" data-calc-panel="calcB">2. Tepki & Öğrenme</button>
+          <button type="button" class="calc-tab-btn" data-calc-panel="calcC">3. İşgücü & Devir</button>
+          <button type="button" class="calc-tab-btn" data-calc-panel="calcD">4. Onboarding ROI</button>
+        </div>
+
+        <!-- Sub-Calculator A: Activity & Cost -->
+        <div id="calcA" class="calc-subpanel active">
+          <div class="input-grid">
+            <div class="field-group"><label class="field-label">Hedef Kitle (Çalışan)</label><input type="number" class="num-input" id="cA_target" value="500"></div>
+            <div class="field-group"><label class="field-label">Eğitim Alan Benzersiz Çalışan</label><input type="number" class="num-input" id="cA_unique" value="460"></div>
+            <div class="field-group"><label class="field-label">Kayıt Olunan Eğitim Sayısı</label><input type="number" class="num-input" id="cA_enrolled" value="1250"></div>
+            <div class="field-group"><label class="field-label">Tamamlanan Eğitim Sayısı</label><input type="number" class="num-input" id="cA_completed" value="1200"></div>
+            <div class="field-group"><label class="field-label">Toplam Eğitim Saati</label><input type="number" class="num-input" id="cA_hours" value="12000"></div>
+            <div class="field-group"><label class="field-label">Ortalama Çalışan Sayısı</label><input type="number" class="num-input" id="cA_avgEmp" value="500"></div>
+            <div class="field-group"><label class="field-label">Doğrudan Eğitim Maliyeti (TL)</label><input type="number" class="num-input" id="cA_cost" value="2400000"></div>
+            <div class="field-group"><label class="field-label">Toplam Bordro (TL)</label><input type="number" class="num-input" id="cA_payroll" value="120000000"></div>
+          </div>
+          <div class="metrics-output-grid" id="outCalcA"></div>
+        </div>
+
+        <!-- Sub-Calculator B: Reaction (NPS) & Learning (Hake & Competency Gap) -->
+        <div id="calcB" class="calc-subpanel">
+          <div class="input-grid">
+            <div class="field-group"><label class="field-label">NPS Promoter (%) (9-10 puan)</label><input type="number" class="num-input" id="cB_prom" value="60"></div>
+            <div class="field-group"><label class="field-label">NPS Detractor (%) (0-6 puan)</label><input type="number" class="num-input" id="cB_detr" value="12"></div>
+            <div class="field-group"><label class="field-label">Ön Test Ortalaması (0-100)</label><input type="number" class="num-input" id="cB_pre" value="52"></div>
+            <div class="field-group"><label class="field-label">Son Test Ortalaması (0-100)</label><input type="number" class="num-input" id="cB_post" value="81"></div>
+            <div class="field-group"><label class="field-label">Yetkinlik Başlangıç (1-4)</label><input type="number" step="0.1" class="num-input" id="cB_compStart" value="2.1"></div>
+            <div class="field-group"><label class="field-label">Yetkinlik Son / Hedef (1-4)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" step="0.1" class="num-input" id="cB_compEnd" value="2.7" title="Son">
+                <input type="number" step="0.1" class="num-input" id="cB_compTarget" value="3.0" title="Hedef">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">90. Gün Gözlenen Çalışan</label><input type="number" class="num-input" id="cB_obs" value="300"></div>
+            <div class="field-group"><label class="field-label">Hedef Davranışı Gösteren</label><input type="number" class="num-input" id="cB_transf" value="204"></div>
+          </div>
+          <div class="metrics-output-grid" id="outCalcB"></div>
+        </div>
+
+        <!-- Sub-Calculator C: Workforce, Turnover & Retention -->
+        <div id="calcC" class="calc-subpanel">
+          <div class="input-grid">
+            <div class="field-group"><label class="field-label">Yıl Başı / Yıl Sonu Çalışan</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_startEmp" value="480">
+                <input type="number" class="num-input" id="cC_endEmp" value="520">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Toplam Ayrılan / Yıl Başı Kadrodan Ayrılan</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_leftTotal" value="160">
+                <input type="number" class="num-input" id="cC_leftStart" value="120">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Yıl İçi İşe Alınan / İlk 90 Gün Ayrılan</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_hired" value="200">
+                <input type="number" class="num-input" id="cC_earlyLeft" value="30">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Verimlilik Süresi Önce / Sonra (Hafta)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_ttpOld" value="12">
+                <input type="number" class="num-input" id="cC_ttpNew" value="9">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">İç Doldurulan / Toplam Pozisyon</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_intFill" value="14">
+                <input type="number" class="num-input" id="cC_totFill" value="20">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Hazır Halef / Kritik Pozisyon</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cC_succReady" value="6">
+                <input type="number" class="num-input" id="cC_critPos" value="10">
+              </div>
+            </div>
+          </div>
+          <div class="metrics-output-grid" id="outCalcC"></div>
+        </div>
+
+        <!-- Sub-Calculator D: Onboarding ROI Simulator -->
+        <div id="calcD" class="calc-subpanel">
+          <div class="input-grid">
+            <div class="field-group"><label class="field-label">Yeni Çalışan Sayısı</label><input type="number" class="num-input" id="cD_newHires" value="200"></div>
+            <div class="field-group"><label class="field-label">Onboarding Maliyeti (TL)</label><input type="number" class="num-input" id="cD_cost" value="600000"></div>
+            <div class="field-group"><label class="field-label">Erken Devir Önce % / Sonra %</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cD_edOld" value="25">
+                <input type="number" class="num-input" id="cD_edNew" value="15">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Erken Ayrılma Birim Maliyeti (TL)</label><input type="number" class="num-input" id="cD_edCost" value="30000"></div>
+            <div class="field-group"><label class="field-label">Kısalan Verimlilik Süresi (Hafta) & Haftalık Değer (TL)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cD_wksSaved" value="3">
+                <input type="number" class="num-input" id="cD_wkVal" value="1500">
+              </div>
+            </div>
+            <div class="field-group"><label class="field-label">Etki İzolasyonu % / Güven Düzeyi %</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" class="num-input" id="cD_iso" value="70">
+                <input type="number" class="num-input" id="cD_conf" value="100">
+              </div>
+            </div>
+          </div>
+          <div class="metrics-output-grid" id="outCalcD"></div>
+        </div>
+      </div>
+
+      <!-- Simulator 2: Leading vs. Lagging Indicator Workshop (Soru 4) -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🚦</div>
+            <h2 class="section-title">Atölye: Öncü mü, Geciken Gösterge mi?</h2>
+          </div>
+        </div>
+        <p style="font-size:0.89rem;">Bölüm Sonu Soru 4’teki 6 göstergeyi <strong>Öncü (Erken İşaret)</strong> veya <strong>Geciken (Sonuç)</strong> olarak sınıflandırın ve gerekçesini görün:</p>
+        <div id="leadingLaggingContainer"></div>
+      </div>
+
+      <!-- Simulator 3: Data Trap Diagnostic Game -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🕵️</div>
+            <h2 class="section-title">Analitik Dedektifi: Yorum Tuzağını Yakala!</h2>
+          </div>
+        </div>
+        <p style="font-size:0.89rem;">Aşağıdaki gerçekçi İK senaryolarında hangi veri/yorum hatası yapıldığını teşhis edin:</p>
+        <div id="trapGameContainer"></div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: KENDİNİ SINA & CEVAP ANAHTARI
+         ====================================================================== -->
+    <section id="tab-quiz" class="view-panel">
+
+      <!-- Part A: 4 True/False Questions -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">✅</div>
+            <h2 class="section-title">Kendini Sına – Doğru mu, Yanlış mı?</h2>
+          </div>
+        </div>
+        <div class="callout" style="display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>Puanınız:</strong> <span id="quizScoreText">0 / 4 Doğru</span></span>
+          <button type="button" class="preset-btn" id="resetQuizBtn">Sıfırla</button>
+        </div>
+        <div id="tfQuizContainer"></div>
+      </div>
+
+      <!-- Part B: Interactive Bank Case Calculation Check (Soru 2) -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">🏦</div>
+            <h2 class="section-title">İnteraktif Hesaplama Alıştırması (Soru 2: Banka Vakası)</h2>
+          </div>
+        </div>
+        <p style="font-size:0.89rem;"><strong>Veriler:</strong> Ortalama 200 çalışan; eğitim maliyeti 1.000.000 TL; toplam saat 6.000; eğitim alan benzersiz çalışan 180; kayıt olunan 400, tamamlanan 340; ön test 40, son test 76; yıl başı 200 çalışandan 20’si ayrıldı; 90. günde gözlenen 100 çalışandan 60’ı hedef davranışı gösteriyor. Değerlerinizi girip kontrol edin:</p>
+
+        <div id="bankExerciseRows"></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="action-btn" id="checkBankBtn">Sonuçlarımı Kontrol Et</button>
+          <button type="button" class="preset-btn" id="fillBankBtn">Doğru Cevapları Doldur</button>
+        </div>
+      </div>
+
+      <!-- Part C: 5 Application Questions & Ek B Answer Key -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">📝</div>
+            <h2 class="section-title">Tartışma ve Uygulama Soruları (Ek B Cevap Anahtarı)</h2>
+          </div>
+        </div>
+        <div id="appQuestionsContainer"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Alt Gezinme Çubuğu">
+    <button type="button" class="bottom-nav-btn active" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Konu & Vaka</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="3"></rect><line x1="6" y1="9" x2="18" y2="9"></line><line x1="6" y1="14" x2="14" y2="14"></line></svg>
+      <span>Kart & Formül</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Analitik Lab</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Kendini Sına</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       INLINE CONCEPT POPOVER BOTTOM SHEET / MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="conceptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalConceptTitle">
+    <div class="concept-modal">
+      <div class="modal-drag-pill"></div>
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Kapat">✕</button>
+      <span class="modal-cat" id="modalConceptCat">Anahtar Kavram</span>
+      <h3 class="modal-title" id="modalConceptTitle">Kavram Başlığı</h3>
+      <p class="modal-body" id="modalConceptDef">Kavram açıklaması burada görünür.</p>
+      <div class="modal-example" id="modalConceptExample"><strong>Örnek:</strong> ...</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. KEY CONCEPTS & 3D FLASHCARDS DATA (16 CORE CONCEPTS)
+         ---------------------------------------------------------------------- */
+      const CONCEPTS_DATA = [
+        {
+          id: "ik_analitigi",
+          term: "İK Analitiği (People Analytics)",
+          category: "Temel Kavram",
+          definition: "Çalışanlara ve işgücüne ilişkin verileri sistematik biçimde toplayıp analiz ederek insanla ilgili kararları sezgi yerine kanıta dayandırma yaklaşımıdır.",
+          example: "Ege Çağrı'da LMS, HRIS ve çağrı merkezi verilerinin birleştirilerek eğitim yatırımlarının FCR ve erken devir üzerindeki etkisinin analiz edilmesi."
+        },
+        {
+          id: "kpi",
+          term: "KPI (Anahtar Performans Göstergesi)",
+          category: "Performans Yönetimi",
+          definition: "Stratejik bir iş hedefine doğrudan bağlı, yönetimin kararlarını belirleyen az sayıdaki kritik göstergedir. Her metrik KPI değildir.",
+          example: "12.000 eğitim saati bir faaliyet metriğidir; İlk Çağrıda Çözüm Oranı (FCR) ve Erken Devir Oranı ise stratejik KPI'lardır."
+        },
+        {
+          id: "oncu_geciken",
+          term: "Öncü ve Geciken Gösterge",
+          category: "Gösterge Türleri",
+          definition: "Öncü gösterge sonucu önceden haber veren ve hızlı müdahale imkânı tanıyan erken işarettir; geciken gösterge ise sonucun kendisidir ve geç ortaya çıkar.",
+          example: "Öncü: İlk 30 günde ürün modülünü tamamlama. Geciken: İlk 90 gün içindeki erken devir oranı."
+        },
+        {
+          id: "baseline",
+          term: "Baseline (Başlangıç Değeri)",
+          category: "ADDIE Analiz",
+          definition: "Eğitim veya müdahale öncesindeki mevcut ölçüm değeridir. Değişimi ve etkiyi kıyaslayabilmek için analiz aşamasında kaydedilmelidir.",
+          example: "Ege Çağrı'da eğitim öncesi FCR %68, erken devir %25 ve verimliliğe ulaşma süresi 12 hafta başlangıç (baseline) değerleridir."
+        },
+        {
+          id: "nps",
+          term: "NPS ve eNPS (Net Tavsiye Skoru)",
+          category: "Düzey 1 & Bağlılık",
+          definition: "0–10 ölçeğinde 9–10 veren Promoter yüzdesinden 0–6 veren Detractor yüzdesinin çıkarılmasıyla bulunur (% Promoter – % Detractor). Pasifler (7–8) hesaba katılmaz.",
+          example: "Ege Çağrı Eğitim NPS = %60 – %12 = +48; Çalışan Bağlılığı eNPS = %45 – %20 = +25."
+        },
+        {
+          id: "normalized_gain",
+          term: "Normalleştirilmiş Kazanç (Hake)",
+          category: "Düzey 2 Öğrenme",
+          definition: "Gerçekleşen öğrenme kazancının, ulaşılabilecek en yüksek olası kazanca oranıdır: (Son test – Ön test) ÷ (Maksimum – Ön test). Farklı başlangıç gruplarını adil kıyaslar.",
+          example: "Ön test 52, son test 81 ise: (81 – 52) ÷ (100 – 52) = 29 ÷ 48 = 0,60 (orta-yüksek kazanç)."
+        },
+        {
+          id: "yetkinlik_acigi",
+          term: "Yetkinlik Açığı Kapanma Oranı",
+          category: "Düzey 2 Öğrenme",
+          definition: "Başlangıç yetkinlik düzeyi ile hedeflenen yetkinlik düzeyi arasındaki farkın ne kadarının eğitimle kapandığını gösterir: (Son – Başlangıç) ÷ (Hedef – Başlangıç) × 100.",
+          example: "2,1'den 2,7'ye çıkış (hedef 3,0): (2,7 – 2,1) ÷ (3,0 – 2,1) × 100 = %66,7."
+        },
+        {
+          id: "transfer_orani",
+          term: "Transfer (Uygulama) Oranı",
+          category: "Düzey 3 Davranış",
+          definition: "Eğitimden belirli bir süre sonra (genellikle 1–6 ay) gözlenen çalışanların yüzde kaçının hedeflenen kritik davranışları gerçek iş ortamında sergilediğidir.",
+          example: "Ege Çağrı'da 90. günde dinlenen 300 temsilciden 204'ü hedef iletişim adımlarını uyguladı: (204 ÷ 300) × 100 = %68."
+        },
+        {
+          id: "pekistirme_orani",
+          term: "Pekiştirme Oranı",
+          category: "Düzey 3 Öncü Gösterge",
+          definition: "Eğitimden sonraki 30 gün içinde yöneticisiyle pekiştirme/geri bildirim görüşmesi yapılan çalışanların oranıdır. Transferin gerçekleşip gerçekleşmeyeceğinin öncü göstergesidir.",
+          example: "460 eğitim alan çalışandan 276'sıyla yönetici görüşmesi yapıldı: (276 ÷ 460) × 100 = %60."
+        },
+        {
+          id: "elde_tutma",
+          term: "Devir ve Elde Tutma Oranı",
+          category: "Genel İK Metrikleri",
+          definition: "Devir oranı dönem içinde ayrılanların ortalama çalışana oranıdır; elde tutma oranı ise dönem başındaki çalışanların dönem sonunda hâlâ şirkette kalma oranıdır.",
+          example: "Ege Çağrı'da Devir = 160 ÷ 500 = %32; Elde Tutma = ((480 – 120) ÷ 480) × 100 = %75."
+        },
+        {
+          id: "erken_devir",
+          term: "Erken Devir Oranı",
+          category: "Onboarding Metriği",
+          definition: "Yeni işe alınan çalışanların ilk 90 gün (veya ilk 6–12 ay) içinde işten ayrılma oranıdır: (İlk 90 günde ayrılan ÷ Aynı dönemde işe alınan) × 100.",
+          example: "Ege Çağrı'da 200 yeni çalışandan 30'u ilk 90 günde ayrıldı (%15). Önceki yıl 50 kişiydi (%25); 20 × 30.000 TL = 600.000 TL tasarruf sağlandı."
+        },
+        {
+          id: "verimlilik_suresi",
+          term: "Verimliliğe Ulaşma Süresi",
+          category: "Onboarding & OJT",
+          definition: "Yeni başlayan bir çalışanın önceden tanımlanmış hedef performans standardına ulaşması için geçen ortalama süredir (Time to Proficiency).",
+          example: "Ege Çağrı'da yeni temsilcilerin tam verimli olma süresi 12 haftadan 9 haftaya inerek %25 kısaldı."
+        },
+        {
+          id: "ic_doldurma",
+          term: "İç Doldurma ve Halef Kapsama",
+          category: "Kariyer & Rotasyon",
+          definition: "İç doldurma açık pozisyonların kurum içinden karşılanma oranıdır; halef kapsama ise kritik pozisyonların kaçı için hazır yedek bulunduğunu gösterir.",
+          example: "Ege Çağrı'da 20 liderlik pozisyonunun 14'ü içeriden doldu (%70); 10 kritik pozisyonun 6'sının hazır halefi var (%60)."
+        },
+        {
+          id: "korelasyon_nedensellik",
+          term: "Korelasyon ve Nedensellik",
+          category: "Veri Yorumlama",
+          definition: "İki değişkenin birlikte hareket etmesi (korelasyon), birinin diğerine neden olduğunu (nedensellik) kanıtlamaz; üçüncü bir faktör veya seçilim etkisi olabilir.",
+          example: "Modülü erken bitirenlerin az ayrılması, modülün devri düşürdüğünü tek başına kanıtlamaz; motive çalışanlar zaten modülü erken bitiriyor olabilir."
+        },
+        {
+          id: "hayatta_kalma",
+          term: "Hayatta Kalma Yanlılığı",
+          category: "Veri Yorumlama",
+          definition: "Yalnızca sistemde veya şirkette kalanları analiz edip ayrılanların verisini dışarıda bırakmaktan kaynaklanan yanıltıcı iyimserlik hatasıdır.",
+          example: "Şirketten ayrılan temsilcilerin memnuniyet ve eğitim verilerini analiz dışı bırakıp sadece kalanlara bakmak."
+        },
+        {
+          id: "goodhart",
+          term: "Goodhart Yasası",
+          category: "Veri Yorumlama",
+          definition: "Strathern (1997): 'Bir gösterge hedefe dönüştüğünde, iyi bir gösterge olmaktan çıkma eğilimindedir.' İnsanlar sonucu iyileştirmek yerine metriği şişirmeye odaklanır.",
+          example: "Eğitim tamamlama oranı yöneticiler için katı bir hedef yapılırsa, çalışanlar eğitim videolarını izlemeden hızlıca tıklayıp bitirir."
+        },
+        {
+          id: "kvkk",
+          term: "KVKK (6698 Sayılı Kanun)",
+          category: "Etik ve Hukuk",
+          definition: "Çalışan verilerinin işlenmesinde aydınlatma, amaçla sınırlılık, ölçülülük (veri minimizasyonu), toplulaştırma (anonim raporlama) ve veri güvenliği ilkelerini zorunlu kılar.",
+          example: "Burcu'nun analiz öncesi aydınlatma metni yayımlaması ve raporlarda en az 10 kişilik grup büyüklüğü şartı koyması."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. THEME & FONT SIZE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const fontIncBtn = document.getElementById("fontIncBtn");
+      const fontDecBtn = document.getElementById("fontDecBtn");
+
+      let currentTheme = localStorage.getItem("hr_metrics_theme") || "light";
+      let currentFontSize = parseInt(localStorage.getItem("hr_metrics_font") || "16", 10);
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        rootEl.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("hr_metrics_theme", theme);
+      }
+
+      function applyFontSize(size) {
+        currentFontSize = Math.min(20, Math.max(14, size));
+        rootEl.style.setProperty("--base-font-size", currentFontSize + "px");
+        localStorage.setItem("hr_metrics_font", String(currentFontSize));
+      }
+
+      applyTheme(currentTheme);
+      applyFontSize(currentFontSize);
+
+      themeBtn.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+      fontIncBtn.addEventListener("click", () => applyFontSize(currentFontSize + 1));
+      fontDecBtn.addEventListener("click", () => applyFontSize(currentFontSize - 1));
+
+      /* ----------------------------------------------------------------------
+         3. READING PROGRESS BAR & NAVIGATION
+         ---------------------------------------------------------------------- */
+      const progressBar = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+      }, { passive: true });
+
+      const allTabButtons = document.querySelectorAll("[data-tab]");
+      const viewPanels = document.querySelectorAll(".view-panel");
+
+      function switchTab(tabName) {
+        allTabButtons.forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName));
+        viewPanels.forEach(panel => panel.classList.toggle("active", panel.id === "tab-" + tabName));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      allTabButtons.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      /* ----------------------------------------------------------------------
+         4. ACCORDIONS, STORY TOGGLE & CONCEPT MODAL
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".accordion-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => trigger.parentElement.classList.toggle("open"));
+      });
+
+      const toggleStoryQBtn = document.getElementById("toggleStoryQBtn");
+      const storyQBox = document.getElementById("storyQBox");
+      toggleStoryQBtn.addEventListener("click", () => {
+        storyQBox.style.display = storyQBox.style.display === "none" ? "block" : "none";
+      });
+
+      const modalBackdrop = document.getElementById("conceptModalBackdrop");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalConceptCat = document.getElementById("modalConceptCat");
+      const modalConceptTitle = document.getElementById("modalConceptTitle");
+      const modalConceptDef = document.getElementById("modalConceptDef");
+      const modalConceptExample = document.getElementById("modalConceptExample");
+
+      function openConceptModal(conceptId) {
+        const found = CONCEPTS_DATA.find(c => c.id === conceptId);
+        if (!found) return;
+        modalConceptCat.textContent = found.category;
+        modalConceptTitle.textContent = found.term;
+        modalConceptDef.textContent = found.definition;
+        modalConceptExample.innerHTML = "<strong>Örnek:</strong> " + found.example;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeConceptModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.querySelectorAll(".concept-term").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openConceptModal(el.getAttribute("data-concept"));
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeConceptModal);
+      modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeConceptModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeConceptModal(); });
+
+      /* ----------------------------------------------------------------------
+         5. TAB 2: 3D FLASHCARDS, GLOSSARY & FORMULA SHEET
+         ---------------------------------------------------------------------- */
+      let knownSet = new Set(JSON.parse(localStorage.getItem("hr_metrics_known") || "[]"));
+      let activeFilter = "all";
+      let deck = [...CONCEPTS_DATA];
+      let cardIndex = 0;
+
+      const flashcardScene = document.getElementById("flashcardScene");
+      const fcCounter = document.getElementById("fcCounter");
+      const fcMasteredCount = document.getElementById("fcMasteredCount");
+      const fcCatFront = document.getElementById("fcCatFront");
+      const fcTermFront = document.getElementById("fcTermFront");
+      const fcCatBack = document.getElementById("fcCatBack");
+      const fcDefBack = document.getElementById("fcDefBack");
+      const fcExBack = document.getElementById("fcExBack");
+
+      function rebuildDeck() {
+        if (activeFilter === "known") {
+          deck = CONCEPTS_DATA.filter(c => knownSet.has(c.id));
+        } else if (activeFilter === "review") {
+          deck = CONCEPTS_DATA.filter(c => !knownSet.has(c.id));
+        } else {
+          deck = [...CONCEPTS_DATA];
+        }
+        if (deck.length === 0) deck = [...CONCEPTS_DATA];
+        cardIndex = 0;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const card = deck[cardIndex];
+        flashcardScene.classList.remove("flipped");
+        fcCounter.textContent = `Kart ${cardIndex + 1} / ${deck.length}`;
+        fcMasteredCount.textContent = `Öğrenilen: ${knownSet.size} / ${CONCEPTS_DATA.length}`;
+        fcCatFront.textContent = card.category + (knownSet.has(card.id) ? " • ✅" : "");
+        fcTermFront.textContent = card.term;
+        fcCatBack.textContent = card.term;
+        fcDefBack.textContent = card.definition;
+        fcExBack.innerHTML = "<strong>Örnek:</strong> " + card.example;
+      }
+
+      flashcardScene.addEventListener("click", () => flashcardScene.classList.toggle("flipped"));
+
+      document.querySelectorAll("[data-deck-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-deck-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-deck-filter");
+          rebuildDeck();
+        });
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        cardIndex = 0;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcKnownBtn").addEventListener("click", () => {
+        knownSet.add(deck[cardIndex].id);
+        localStorage.setItem("hr_metrics_known", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcReviewBtn").addEventListener("click", () => {
+        knownSet.delete(deck[cardIndex].id);
+        localStorage.setItem("hr_metrics_known", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      renderFlashcard();
+
+      // Mode Switch (3D Cards vs Glossary vs Formulas)
+      const btnModeCards = document.getElementById("btnModeCards");
+      const btnModeGlossary = document.getElementById("btnModeGlossary");
+      const btnModeFormulas = document.getElementById("btnModeFormulas");
+      const flashcardsContainer = document.getElementById("flashcardsContainer");
+      const glossaryContainer = document.getElementById("glossaryContainer");
+      const formulasContainer = document.getElementById("formulasContainer");
+      const glossaryList = document.getElementById("glossaryList");
+      const glossarySearch = document.getElementById("glossarySearch");
+
+      function renderGlossary(filter = "") {
+        const q = filter.trim().toLocaleLowerCase("tr-TR");
+        const filtered = CONCEPTS_DATA.filter(item =>
+          item.term.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.definition.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.category.toLocaleLowerCase("tr-TR").includes(q)
+        );
+        glossaryList.innerHTML = filtered.map(item => `
+          <div class="glossary-item">
+            <div class="glossary-item-head">
+              <span class="glossary-item-title">${item.term}</span>
+              <span class="glossary-badge">${item.category}</span>
+            </div>
+            <p style="font-size:0.89rem; margin-bottom:6px;">${item.definition}</p>
+            <div style="font-size:0.81rem; color:var(--text-muted);"><strong>Örnek:</strong> ${item.example}</div>
+          </div>
+        `).join("") || `<p style="text-align:center; color:var(--text-muted); padding:20px;">Eşleşen kavram bulunamadı.</p>`;
+      }
+
+      function setCardSubMode(mode) {
+        [btnModeCards, btnModeGlossary, btnModeFormulas].forEach(b => b.classList.remove("active"));
+        flashcardsContainer.style.display = "none";
+        glossaryContainer.style.display = "none";
+        formulasContainer.style.display = "none";
+
+        if (mode === "cards") {
+          btnModeCards.classList.add("active");
+          flashcardsContainer.style.display = "block";
+        } else if (mode === "glossary") {
+          btnModeGlossary.classList.add("active");
+          glossaryContainer.style.display = "block";
+          renderGlossary(glossarySearch.value);
+        } else {
+          btnModeFormulas.classList.add("active");
+          formulasContainer.style.display = "block";
+        }
+      }
+
+      btnModeCards.addEventListener("click", () => setCardSubMode("cards"));
+      btnModeGlossary.addEventListener("click", () => setCardSubMode("glossary"));
+      btnModeFormulas.addEventListener("click", () => setCardSubMode("formulas"));
+      glossarySearch.addEventListener("input", () => renderGlossary(glossarySearch.value));
+
+      /* ----------------------------------------------------------------------
+         6. TAB 3: ANALYTICS LAB – 4-IN-1 LIVE CALCULATORS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll("[data-calc-panel]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-calc-panel]").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".calc-subpanel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.getAttribute("data-calc-panel")).classList.add("active");
+        });
+      });
+
+      function fmtNum(val, dec = 1) {
+        if (!isFinite(val)) return "—";
+        return val.toLocaleString("tr-TR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function renderTiles(containerId, tiles) {
+        document.getElementById(containerId).innerHTML = tiles.map(t => `
+          <div class="metric-tile">
+            <span class="metric-tile-val" style="color:${t.color || 'var(--brand-primary)'};">${t.val}</span>
+            <span class="metric-tile-lbl">${t.lbl}</span>
+          </div>
+        `).join("");
+      }
+
+      function computeAllCalculators() {
+        // Calc A: Activity & Cost
+        const target = parseFloat(document.getElementById("cA_target").value) || 0;
+        const unique = parseFloat(document.getElementById("cA_unique").value) || 0;
+        const enrolled = parseFloat(document.getElementById("cA_enrolled").value) || 0;
+        const completed = parseFloat(document.getElementById("cA_completed").value) || 0;
+        const hours = parseFloat(document.getElementById("cA_hours").value) || 0;
+        const avgEmp = parseFloat(document.getElementById("cA_avgEmp").value) || 0;
+        const cost = parseFloat(document.getElementById("cA_cost").value) || 0;
+        const payroll = parseFloat(document.getElementById("cA_payroll").value) || 0;
+
+        renderTiles("outCalcA", [
+          { lbl: "Katılım Oranı", val: "%" + fmtNum(target > 0 ? (unique / target) * 100 : 0, 1) },
+          { lbl: "Tamamlama Oranı", val: "%" + fmtNum(enrolled > 0 ? (completed / enrolled) * 100 : 0, 1) },
+          { lbl: "Çalışan Başına Saat", val: fmtNum(avgEmp > 0 ? hours / avgEmp : 0, 1) + " sa" },
+          { lbl: "Çalışan Başına Maliyet", val: fmtNum(avgEmp > 0 ? cost / avgEmp : 0, 0) + " TL" },
+          { lbl: "Saat Başına Maliyet", val: fmtNum(hours > 0 ? cost / hours : 0, 2) + " TL" },
+          { lbl: "Bordroya Oran", val: "%" + fmtNum(payroll > 0 ? (cost / payroll) * 100 : 0, 2) }
+        ]);
+
+        // Calc B: Reaction & Learning
+        const prom = parseFloat(document.getElementById("cB_prom").value) || 0;
+        const detr = parseFloat(document.getElementById("cB_detr").value) || 0;
+        const pre = parseFloat(document.getElementById("cB_pre").value) || 0;
+        const post = parseFloat(document.getElementById("cB_post").value) || 0;
+        const cStart = parseFloat(document.getElementById("cB_compStart").value) || 0;
+        const cEnd = parseFloat(document.getElementById("cB_compEnd").value) || 0;
+        const cTarget = parseFloat(document.getElementById("cB_compTarget").value) || 0;
+        const obs = parseFloat(document.getElementById("cB_obs").value) || 0;
+        const transf = parseFloat(document.getElementById("cB_transf").value) || 0;
+
+        const nps = prom - detr;
+        const absGain = post - pre;
+        const hake = (100 - pre) > 0 ? (post - pre) / (100 - pre) : 0;
+        const compGap = (cTarget - cStart) > 0 ? ((cEnd - cStart) / (cTarget - cStart)) * 100 : 0;
+        const transfRate = obs > 0 ? (transf / obs) * 100 : 0;
+
+        renderTiles("outCalcB", [
+          { lbl: "Eğitim NPS", val: (nps >= 0 ? "+" : "") + fmtNum(nps, 0), color: nps >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)" },
+          { lbl: "Mutlak Kazanç", val: fmtNum(absGain, 0) + " puan" },
+          { lbl: "Normalleştirilmiş Kazanç", val: fmtNum(hake, 2), color: "var(--accent-emerald)" },
+          { lbl: "Yetkinlik Açığı Kapanma", val: "%" + fmtNum(compGap, 1) },
+          { lbl: "Transfer Oranı (Düzey 3)", val: "%" + fmtNum(transfRate, 1), color: "var(--accent-cyan)" }
+        ]);
+
+        // Calc C: Workforce & Turnover
+        const sEmp = parseFloat(document.getElementById("cC_startEmp").value) || 0;
+        const eEmp = parseFloat(document.getElementById("cC_endEmp").value) || 0;
+        const lTot = parseFloat(document.getElementById("cC_leftTotal").value) || 0;
+        const lStart = parseFloat(document.getElementById("cC_leftStart").value) || 0;
+        const hired = parseFloat(document.getElementById("cC_hired").value) || 0;
+        const eLeft = parseFloat(document.getElementById("cC_earlyLeft").value) || 0;
+        const ttpOld = parseFloat(document.getElementById("cC_ttpOld").value) || 0;
+        const ttpNew = parseFloat(document.getElementById("cC_ttpNew").value) || 0;
+        const intFill = parseFloat(document.getElementById("cC_intFill").value) || 0;
+        const totFill = parseFloat(document.getElementById("cC_totFill").value) || 0;
+        const succReady = parseFloat(document.getElementById("cC_succReady").value) || 0;
+        const critPos = parseFloat(document.getElementById("cC_critPos").value) || 0;
+
+        const avgW = (sEmp + eEmp) / 2;
+        const turnover = avgW > 0 ? (lTot / avgW) * 100 : 0;
+        const retention = sEmp > 0 ? ((sEmp - lStart) / sEmp) * 100 : 0;
+        const earlyTurn = hired > 0 ? (eLeft / hired) * 100 : 0;
+        const ttpCut = ttpOld > 0 ? ((ttpOld - ttpNew) / ttpOld) * 100 : 0;
+        const intRate = totFill > 0 ? (intFill / totFill) * 100 : 0;
+        const succRate = critPos > 0 ? (succReady / critPos) * 100 : 0;
+
+        renderTiles("outCalcC", [
+          { lbl: "Devir Oranı", val: "%" + fmtNum(turnover, 1), color: "var(--accent-amber)" },
+          { lbl: "Elde Tutma Oranı", val: "%" + fmtNum(retention, 1), color: "var(--accent-emerald)" },
+          { lbl: "Erken Devir (90 Gün)", val: "%" + fmtNum(earlyTurn, 1), color: "var(--accent-rose)" },
+          { lbl: "Verimlilik Süresi Kısalması", val: "%" + fmtNum(ttpCut, 1), color: "var(--accent-emerald)" },
+          { lbl: "İç Doldurma Oranı", val: "%" + fmtNum(intRate, 1) },
+          { lbl: "Halef Kapsama Oranı", val: "%" + fmtNum(succRate, 1) }
+        ]);
+
+        // Calc D: Onboarding ROI
+        const nHires = parseFloat(document.getElementById("cD_newHires").value) || 0;
+        const dCost = parseFloat(document.getElementById("cD_cost").value) || 0;
+        const edOld = parseFloat(document.getElementById("cD_edOld").value) || 0;
+        const edNew = parseFloat(document.getElementById("cD_edNew").value) || 0;
+        const edCost = parseFloat(document.getElementById("cD_edCost").value) || 0;
+        const wksSaved = parseFloat(document.getElementById("cD_wksSaved").value) || 0;
+        const wkVal = parseFloat(document.getElementById("cD_wkVal").value) || 0;
+        const iso = (parseFloat(document.getElementById("cD_iso").value) || 0) / 100;
+        const conf = (parseFloat(document.getElementById("cD_conf").value) || 0) / 100;
+
+        const savedEmployees = ((edOld - edNew) / 100) * nHires;
+        const turnBenefit = savedEmployees * edCost;
+        const prodBenefit = wksSaved * wkVal * nHires;
+        const grossBenefit = turnBenefit + prodBenefit;
+        const attrBenefit = grossBenefit * iso * conf;
+        const netBenefit = attrBenefit - dCost;
+        const roi = dCost > 0 ? (netBenefit / dCost) * 100 : 0;
+        const bcr = dCost > 0 ? attrBenefit / dCost : 0;
+        const payback = attrBenefit > 0 ? (dCost / attrBenefit) * 12 : 0;
+
+        renderTiles("outCalcD", [
+          { lbl: "Brüt Toplam Fayda", val: fmtNum(grossBenefit, 0) + " TL" },
+          { lbl: "Atfedilen Netleştirilmiş Fayda", val: fmtNum(attrBenefit, 0) + " TL", color: "var(--accent-cyan)" },
+          { lbl: "Net Fayda", val: fmtNum(netBenefit, 0) + " TL", color: netBenefit >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)" },
+          { lbl: "ROI (%)", val: "%" + fmtNum(roi, 1), color: roi >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)" },
+          { lbl: "BCR Oranı", val: fmtNum(bcr, 2) },
+          { lbl: "Geri Ödeme Süresi", val: fmtNum(payback, 1) + " Ay" }
+        ]);
+      }
+
+      document.querySelectorAll(".num-input").forEach(inp => {
+        inp.addEventListener("input", computeAllCalculators);
+      });
+
+      document.querySelectorAll("[data-lab-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-lab-preset]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.getAttribute("data-lab-preset");
+          if (p === "ege") {
+            document.getElementById("cA_target").value = 500;
+            document.getElementById("cA_unique").value = 460;
+            document.getElementById("cA_enrolled").value = 1250;
+            document.getElementById("cA_completed").value = 1200;
+            document.getElementById("cA_hours").value = 12000;
+            document.getElementById("cA_avgEmp").value = 500;
+            document.getElementById("cA_cost").value = 2400000;
+            document.getElementById("cA_payroll").value = 120000000;
+            document.getElementById("cB_pre").value = 52;
+            document.getElementById("cB_post").value = 81;
+            document.getElementById("cB_obs").value = 300;
+            document.getElementById("cB_transf").value = 204;
+            document.getElementById("cC_startEmp").value = 480;
+            document.getElementById("cC_endEmp").value = 520;
+            document.getElementById("cC_leftTotal").value = 160;
+            document.getElementById("cC_leftStart").value = 120;
+          } else if (p === "banka") {
+            document.getElementById("cA_target").value = 200;
+            document.getElementById("cA_unique").value = 180;
+            document.getElementById("cA_enrolled").value = 400;
+            document.getElementById("cA_completed").value = 340;
+            document.getElementById("cA_hours").value = 6000;
+            document.getElementById("cA_avgEmp").value = 200;
+            document.getElementById("cA_cost").value = 1000000;
+            document.getElementById("cA_payroll").value = 50000000;
+            document.getElementById("cB_pre").value = 40;
+            document.getElementById("cB_post").value = 76;
+            document.getElementById("cB_obs").value = 100;
+            document.getElementById("cB_transf").value = 60;
+            document.getElementById("cC_startEmp").value = 200;
+            document.getElementById("cC_endEmp").value = 200;
+            document.getElementById("cC_leftTotal").value = 20;
+            document.getElementById("cC_leftStart").value = 20;
+          }
+          computeAllCalculators();
+        });
+      });
+      computeAllCalculators();
+
+      /* ----------------------------------------------------------------------
+         7. TAB 3: LEADING VS. LAGGING INDICATOR WORKSHOP (SORU 4)
+         ---------------------------------------------------------------------- */
+      const LL_ITEMS = [
+        {
+          name: "1. Eğitim tamamlama oranı (%96)",
+          correct: "oncu",
+          rationale: "Öncü göstergedir: Eğitimin hemen ardından görülür ve sürecin işlediğini gösterir, ancak tek başına iş sonucunu garanti etmez."
+        },
+        {
+          name: "2. İlk 30 günde ürün modülü tamamlama oranı",
+          correct: "oncu",
+          rationale: "Öncü göstergedir: 90. günü beklemeden erken devir riskini önceden haber verir ve yönetici müdahalesine olanak tanır."
+        },
+        {
+          name: "3. Yönetici pekiştirme görüşmesi oranı (%60)",
+          correct: "oncu",
+          rationale: "Öncü göstergedir: Davranış transferinin ön koşuludur (gerekli destekler), hızlı ölçülür ve eksik kalan ekiplere müdahale edilebilir."
+        },
+        {
+          name: "4. İlk çağrıda çözüm oranı (FCR: %68 → %76)",
+          correct: "geciken",
+          rationale: "Geciken göstergedir: Eğitimin ve davranış değişiminin sahaya yansımasıyla zamanla ortaya çıkan temel operasyonel iş sonucudur."
+        },
+        {
+          name: "5. İlk 90 gün erken devir oranı (%15)",
+          correct: "geciken",
+          rationale: "Geciken göstergedir: Yeni başlayan grubun üzerinden 90 gün geçtikten sonra kesinleşen sonuç metriğidir."
+        },
+        {
+          name: "6. Çalışan Tavsiye Skoru (eNPS: +25)",
+          correct: "geciken",
+          rationale: "Büyük ölçüde geciken göstergedir (bağlılık sonucudur); ancak gelecekteki gönüllü devir için erken uyarı verdiğinden kısmen öncü özellik de taşır."
+        }
+      ];
+
+      const llContainer = document.getElementById("leadingLaggingContainer");
+      llContainer.innerHTML = LL_ITEMS.map((item, idx) => `
+        <div class="trap-card">
+          <div style="font-weight:700; color:var(--text-primary); font-size:0.93rem;">${item.name}</div>
+          <div class="trap-options">
+            <button type="button" class="trap-opt-btn" data-ll-idx="${idx}" data-ll-choice="oncu">⚡ Öncü Gösterge</button>
+            <button type="button" class="trap-opt-btn" data-ll-idx="${idx}" data-ll-choice="geciken">🏁 Geciken Gösterge</button>
+          </div>
+          <div class="quiz-feedback" id="llFeedback-${idx}"></div>
+        </div>
+      `).join("");
+
+      llContainer.querySelectorAll("[data-ll-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-ll-idx"), 10);
+          const choice = btn.getAttribute("data-ll-choice");
+          const item = LL_ITEMS[idx];
+          const isOk = choice === item.correct;
+          const card = btn.closest(".trap-card");
+          card.querySelectorAll(".trap-opt-btn").forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute("data-ll-choice") === item.correct) b.classList.add("correct");
+            else if (b === btn && !isOk) b.classList.add("wrong");
+          });
+          const fb = document.getElementById("llFeedback-" + idx);
+          fb.className = "quiz-feedback show " + (isOk ? "ok" : "err");
+          fb.textContent = (isOk ? "✅ Doğru! " : "❌ Dikkat: ") + item.rationale;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. TAB 3: DATA TRAP DIAGNOSTIC GAME
+         ---------------------------------------------------------------------- */
+      const TRAP_SCENARIOS = [
+        {
+          scenario: "Senaryo 1: Bir şirket 'yıllık e-öğrenme tamamlama oranını %99'a çıkarma' hedefi koyunca çalışanlar videoları sesi kapatıp hızla ileri sararak bitirmeye başladı.",
+          options: ["Goodhart Yasası", "Hayatta Kalma Yanlılığı", "Küçük Örneklem"],
+          answer: 0,
+          explanation: "Goodhart Yasası: Bir gösterge katı bir hedefe dönüştüğünde, çalışanlar öğrenmek yerine metriği şişirmeye yönelir."
+        },
+        {
+          scenario: "Senaryo 2: 5 kişilik bir satış ekibinden 1 kişi istifa edince rapora 'Ekibin devir oranı %20'ye fırladı, acil müdahale şart!' yazıldı.",
+          options: ["KVKK İhlali", "Küçük Örneklem Yanılgısı", "Yüzde Puan Hatası"],
+          answer: 1,
+          explanation: "Küçük Örneklem: 5 kişide 1 kişi %20 eder. Yüzdelerle birlikte mutlaka kişi sayıları (1/5) da raporlanmalıdır."
+        },
+        {
+          scenario: "Senaryo 3: Bir yönetici, ayrılma riski skoru yüksek çıkan çalışanları belirleyip 'nasılsa gidecekler' diyerek terfi ve eğitim listesinden çıkardı.",
+          options: ["Etki İzolasyonu", "Etik ve KVKK Kötüye Kullanımı", "Normalleştirilmiş Kazanç"],
+          answer: 1,
+          explanation: "Etik ve KVKK İhlali: Analitik modeller çalışanları cezalandırmak veya fırsatlarından mahrum bırakmak için değil, destek sunmak için kullanılmalıdır."
+        }
+      ];
+
+      const trapGameContainer = document.getElementById("trapGameContainer");
+      trapGameContainer.innerHTML = TRAP_SCENARIOS.map((t, idx) => `
+        <div class="trap-card">
+          <div style="font-weight:600; color:var(--text-primary); font-size:0.92rem;">${t.scenario}</div>
+          <div class="trap-options">
+            ${t.options.map((opt, oIdx) => `<button type="button" class="trap-opt-btn" data-trap-idx="${idx}" data-trap-opt="${oIdx}">${opt}</button>`).join("")}
+          </div>
+          <div class="quiz-feedback" id="trapFb-${idx}"></div>
+        </div>
+      `).join("");
+
+      trapGameContainer.querySelectorAll("[data-trap-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-trap-idx"), 10);
+          const optIdx = parseInt(btn.getAttribute("data-trap-opt"), 10);
+          const item = TRAP_SCENARIOS[idx];
+          const isOk = optIdx === item.answer;
+          const card = btn.closest(".trap-card");
+          card.querySelectorAll(".trap-opt-btn").forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add("correct");
+            else if (i === optIdx && !isOk) b.classList.add("wrong");
+          });
+          const fb = document.getElementById("trapFb-" + idx);
+          fb.className = "quiz-feedback show " + (isOk ? "ok" : "err");
+          fb.textContent = item.explanation;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. TAB 4: SELF-ASSESSMENT QUIZ, BANK CASE AUTO-GRADER & ANSWER KEY
+         ---------------------------------------------------------------------- */
+      const TF_QUESTIONS = [
+        {
+          q: "1. Yüksek eğitim saati ve tamamlama oranı, eğitimin iş sonuçlarını iyileştirdiğini gösterir.",
+          answer: false,
+          explanation: "Yanlış. Eğitim saati ve tamamlama oranı faaliyet metrikleridir; iş sonuçlarını göstermez. Düzey 3–4 ve ROI ayrıca ölçülmelidir."
+        },
+        {
+          q: "2. NPS, promoter yüzdesi ile detractor yüzdesi arasındaki farktır.",
+          answer: true,
+          explanation: "Doğru. NPS = % Promoter – % Detractor; pasifler (7–8 puan verenler) hesaba katılmaz."
+        },
+        {
+          q: "3. İki değişken arasında güçlü bir ilişki bulunması, birinin diğerine neden olduğunu kanıtlar.",
+          answer: false,
+          explanation: "Yanlış. Korelasyon nedensellik değildir; üçüncü bir etken ya da seçilim etkisi olabilir."
+        },
+        {
+          q: "4. Erken devir oranı, onboarding programının etkisini izlemek için kullanılabilir.",
+          answer: true,
+          explanation: "Doğru. Erken devir (ilk 90 gün), onboarding’in en doğrudan sonuç göstergelerinden biridir ve kohort bazlı izlenmelidir."
+        }
+      ];
+
+      let tfAnswers = {};
+      const tfQuizContainer = document.getElementById("tfQuizContainer");
+      const quizScoreText = document.getElementById("quizScoreText");
+
+      function renderTfQuiz() {
+        let score = 0;
+        TF_QUESTIONS.forEach((q, i) => { if (tfAnswers[i] === q.answer) score++; });
+        quizScoreText.textContent = `${score} / ${TF_QUESTIONS.length} Doğru`;
+
+        tfQuizContainer.innerHTML = TF_QUESTIONS.map((item, idx) => {
+          const answered = tfAnswers[idx] !== undefined;
+          const isOk = tfAnswers[idx] === item.answer;
+          const tCls = answered ? (item.answer === true ? "correct" : (tfAnswers[idx] === true ? "wrong" : "")) : "";
+          const fCls = answered ? (item.answer === false ? "correct" : (tfAnswers[idx] === false ? "wrong" : "")) : "";
+          return `
+            <div class="quiz-card">
+              <span class="quiz-q-num">Doğru / Yanlış</span>
+              <div class="quiz-q-text">${item.q}</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt-btn ${tCls}" data-tf-q="${idx}" data-tf-v="true" ${answered ? "disabled" : ""}>Doğru</button>
+                <button type="button" class="quiz-opt-btn ${fCls}" data-tf-q="${idx}" data-tf-v="false" ${answered ? "disabled" : ""}>Yanlış</button>
+              </div>
+              <div class="quiz-feedback ${answered ? "show " + (isOk ? "ok" : "err") : ""}">${item.explanation}</div>
+            </div>
+          `;
+        }).join("");
+
+        tfQuizContainer.querySelectorAll("[data-tf-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            tfAnswers[parseInt(btn.getAttribute("data-tf-q"), 10)] = btn.getAttribute("data-tf-v") === "true";
+            renderTfQuiz();
+          });
+        });
+      }
+
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        tfAnswers = {};
+        renderTfQuiz();
+      });
+      renderTfQuiz();
+
+      // Bank Case Auto-Grader (Soru 2)
+      const BANK_FIELDS = [
+        { id: "b_katilim", label: "Katılım oranı (%)", expected: 90, tol: 0.2, unit: "%90" },
+        { id: "b_tamamlama", label: "Tamamlama oranı (%)", expected: 85, tol: 0.2, unit: "%85" },
+        { id: "b_saat", label: "Çalışan başına eğitim saati", expected: 30, tol: 0.2, unit: "30 saat" },
+        { id: "b_maliyet", label: "Çalışan başına maliyet (TL)", expected: 5000, tol: 5, unit: "5.000 TL" },
+        { id: "b_saat_mal", label: "Saat başına maliyet (TL)", expected: 166.67, tol: 0.5, unit: "166,67 TL" },
+        { id: "b_mutlak", label: "Mutlak kazanç (puan)", expected: 36, tol: 0.2, unit: "36 puan" },
+        { id: "b_norm", label: "Normalleştirilmiş kazanç (0–1)", expected: 0.60, tol: 0.02, unit: "0,60" },
+        { id: "b_eldetutma", label: "Elde tutma oranı (%)", expected: 90, tol: 0.2, unit: "%90" },
+        { id: "b_transfer", label: "Transfer oranı (%)", expected: 60, tol: 0.2, unit: "%60" }
+      ];
+
+      const bankExerciseRows = document.getElementById("bankExerciseRows");
+      bankExerciseRows.innerHTML = BANK_FIELDS.map(f => `
+        <div class="bank-row">
+          <label for="${f.id}">${f.label}</label>
+          <input type="text" id="${f.id}" placeholder="?" inputmode="decimal" />
+          <span class="bank-status" id="st_${f.id}"></span>
+        </div>
+      `).join("");
+
+      document.getElementById("checkBankBtn").addEventListener("click", () => {
+        BANK_FIELDS.forEach(f => {
+          const raw = document.getElementById(f.id).value.replace(",", ".").replace("%", "").trim();
+          const num = parseFloat(raw);
+          const st = document.getElementById("st_" + f.id);
+          if (!isNaN(num) && Math.abs(num - f.expected) <= f.tol) {
+            st.textContent = "✅ " + f.unit;
+            st.style.color = "var(--accent-emerald)";
+          } else {
+            st.textContent = "❌ " + f.unit;
+            st.style.color = "var(--accent-rose)";
+          }
+        });
+      });
+
+      document.getElementById("fillBankBtn").addEventListener("click", () => {
+        BANK_FIELDS.forEach(f => {
+          document.getElementById(f.id).value = String(f.expected).replace(".", ",");
+          const st = document.getElementById("st_" + f.id);
+          st.textContent = "✅ " + f.unit;
+          st.style.color = "var(--accent-emerald)";
+        });
+      });
+
+      // 5 Discussion & Application Questions (Ek B Answer Key)
+      const APP_QUESTIONS = [
+        {
+          q: "Soru 1: Burcu’nun ilk raporundaki göstergeleri (saat, tamamlama, memnuniyet) sınıflandırın. Yönetimin hangi sorularına cevap veremezler? Her Kirkpatrick düzeyi için bir metrik ekleyerek raporu yeniden tasarlayın.",
+          a: `<p><strong>Yanıt Rehberi:</strong> Rapordaki 12.000 saat ve 2,4 milyon TL <em>faaliyet (girdi)</em> metrikleridir; %96 tamamlama <em>faaliyet (çıktı)</em> metriğidir; 4,6’lık memnuniyet ise <em>Düzey 1 (tepki)</em> metriğidir. Bunların hiçbiri Sibel Hanım’ın sorularına (FCR, erken devir, verimlilik) cevap vermez çünkü öğrenme, transfer ve iş sonucunu ölçmezler.</p>
+          <p style="margin-bottom:0;"><strong>Yeniden Tasarım:</strong> Faaliyet (katılım/tamamlama, saat, maliyet) + Düzey 1 (ilgililik puanı, NPS) + Düzey 2 (normalleştirilmiş kazanç) + Düzey 3 (transfer ve pekiştirme oranı) + Düzey 4 (FCR, erken devir, verimliliğe ulaşma süresi) + Düzey 5 (etki izolasyonlu ROI).</p>`
+        },
+        {
+          q: "Soru 2: Banka hesaplamaları (200 çalışan, 1.000.000 TL maliyet, 6.000 saat...)",
+          a: `<ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Katılım oranı:</strong> (180 ÷ 200) × 100 = <strong>%90</strong></li>
+            <li><strong>Tamamlama oranı:</strong> (340 ÷ 400) × 100 = <strong>%85</strong></li>
+            <li><strong>Çalışan başına eğitim saati:</strong> 6.000 ÷ 200 = <strong>30 saat</strong></li>
+            <li><strong>Çalışan başına maliyet:</strong> 1.000.000 ÷ 200 = <strong>5.000 TL</strong> | <strong>Saat başına maliyet:</strong> 1.000.000 ÷ 6.000 ≈ <strong>166,67 TL</strong></li>
+            <li><strong>Mutlak kazanç:</strong> 76 – 40 = <strong>36 puan</strong> | <strong>Normalleştirilmiş kazanç:</strong> (76 – 40) ÷ (100 – 40) = 36 ÷ 60 = <strong>0,60</strong></li>
+            <li><strong>Elde tutma oranı:</strong> ((200 – 20) ÷ 200) × 100 = <strong>%90</strong> | <strong>Transfer oranı:</strong> (60 ÷ 100) × 100 = <strong>%60</strong></li>
+          </ul>`
+        },
+        {
+          q: "Soru 3: Ege Çağrı onboarding programı için ROI, BCR, geri ödeme süresi ve %80 güven düzeyli temkinli ROI hesabı",
+          a: `<ul class="styled-list" style="margin-bottom:0;">
+            <li><strong>Erken devir kazancı:</strong> (%25 – %15) × 200 = 20 kişi × 30.000 TL = <strong>600.000 TL</strong></li>
+            <li><strong>Verimliliğe ulaşma kazancı:</strong> 3 hafta × 1.500 TL × 200 kişi = <strong>900.000 TL</strong></li>
+            <li><strong>Brüt fayda:</strong> 1.500.000 TL → <strong>%70 etki izolasyonu:</strong> 1.050.000 TL</li>
+            <li><strong>Net fayda:</strong> 1.050.000 – 600.000 = <strong>450.000 TL</strong> | <strong>ROI:</strong> (450.000 ÷ 600.000) × 100 = <strong>%75</strong></li>
+            <li><strong>BCR:</strong> 1.050.000 ÷ 600.000 = <strong>1,75</strong> | <strong>Geri ödeme süresi:</strong> (600.000 ÷ 1.050.000) × 12 ≈ <strong>6,9 ay</strong></li>
+            <li><strong>Temkinli senaryo (%80 güven):</strong> Fayda 840.000 TL, Net fayda 240.000 TL, <strong>ROI = %40</strong>.</li>
+          </ul>`
+        },
+        {
+          q: "Soru 4: Göstergeleri öncü ya da geciken olarak sınıflandırın ve gerekçelendirin.",
+          a: `<p style="margin-bottom:0;"><strong>Öncü göstergeler:</strong> Eğitim tamamlama oranı, ilk 30 günde modül tamamlama ve yönetici pekiştirme görüşmesi oranı (erken ölçülür, sonucu haber verir ve müdahale imkânı tanır). <strong>Geciken göstergeler:</strong> İlk çağrıda çözüm oranı (FCR) ve ilk 90 gün devir oranı (süreç tamamlandıktan sonra ortaya çıkan iş sonuçlarıdır). <strong>eNPS</strong> büyük ölçüde geciken olmakla birlikte gelecekteki devir için erken uyarı verdiğinden kısmen öncü sayılabilir.</p>`
+        },
+        {
+          q: "Soru 5: Bireysel ayrılma riski tahmininde etik ve KVKK sorunları nelerdir? Nasıl sorumlu yaklaşılır?",
+          a: `<p style="margin-bottom:0;"><strong>Sorunlar:</strong> Aydınlatma ve amaçla sınırlılık ihlali, ölçülülük (bireysel profilleme yerine toplulaştırma gerekliliği), algoritmik önyargı, 'riskli' etiketlenen çalışana terfi/eğitim verilmemesi (kötüye kullanım) ve güven kaybı. <strong>Sorumlu Yaklaşım:</strong> En az 10 kişilik toplulaştırılmış gruplarla çalışmak, şeffaf aydınlatma yapmak, veriyi minimize etmek, insan denetimi bulundurmak ve skoru cezalandırmak için değil gelişim/koçluk desteği sunmak için kullanmak.</p>`
+        }
+      ];
+
+      const appQuestionsContainer = document.getElementById("appQuestionsContainer");
+      appQuestionsContainer.innerHTML = APP_QUESTIONS.map((item, idx) => `
+        <div class="app-q-card">
+          <div style="font-weight:700; color:var(--text-primary); margin-bottom:10px; font-size:0.94rem;">${item.q}</div>
+          <button type="button" class="action-btn" data-app-btn="${idx}">Ek B Yanıt Rehberini Gör / Gizle</button>
+          <div class="app-q-answer" id="appAns-${idx}">${item.a}</div>
+        </div>
+      `).join("");
+
+      appQuestionsContainer.querySelectorAll("[data-app-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("appAns-" + btn.getAttribute("data-app-btn")).classList.toggle("open");
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
