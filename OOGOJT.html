@@ -1,0 +1,3151 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>İşbaşı Eğitimi (On-the-Job Training) | İnteraktif Ders Notu</title>
+  <meta name="description" content="Eğitim ve Geliştirme Uygulamalar Bölüm 2: İşbaşı Eğitimi (OJT), Örtük Bilgi, TWI Dört Adımlı Yöntem, Yetkinlik Matrisi ve Usta Eğitmen İnteraktif Ders Notu ve Kelime Kartları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand-primary: #0f766e;
+      --brand-primary-hover: #115e59;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+
+      --accent-blue: #2563eb;
+      --accent-blue-soft: #eff6ff;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #fff1f2;
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: #f5f3ff;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ecfdf5;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.14);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --base-font-size: 16px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --bottom-nav-height: 68px;
+      --top-header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-glass: rgba(19, 28, 49, 0.92);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26334d;
+      --border-strong: #334155;
+
+      --brand-primary: #2dd4bf;
+      --brand-primary-hover: #5eead4;
+      --brand-soft: rgba(13, 148, 136, 0.18);
+      --brand-border: rgba(45, 212, 191, 0.35);
+
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(37, 99, 235, 0.18);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(217, 119, 6, 0.16);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(225, 29, 72, 0.16);
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(124, 58, 237, 0.16);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-top: var(--top-header-height);
+      padding-bottom: calc(var(--bottom-nav-height) + 28px);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 48px;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       TOP HEADER & READING PROGRESS BAR
+       ========================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-header-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 900px) {
+      .top-header {
+        padding: 0 32px;
+      }
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--accent-amber));
+      transition: width 0.15s ease-out;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #0f766e, #d97706);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Desktop Navigation */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .desktop-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR (THUMB-FRIENDLY)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 900;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .bottom-nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2.1;
+      transition: transform 0.2s;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--brand-primary);
+    }
+
+    .bottom-nav-btn.active svg {
+      transform: translateY(-2px);
+    }
+
+    .bottom-nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 32px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & VIEW PANELS
+       ========================================================================== */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 24px;
+      }
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       HERO BANNER & QUICK TOC
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ccfbf1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        padding: 32px 28px;
+      }
+      .hero-card h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .hero-subtitle {
+      color: #fde68a;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-tip {
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .toc-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .toc-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-pill {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-pill:hover, .toc-pill:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       CARDS, CALLOUTS & ACCORDIONS
+       ========================================================================== */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 640px) {
+      .section-card {
+        padding: 26px 26px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-border);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--brand-primary);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .callout.blue {
+      border-left-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+    }
+
+    .callout.rose {
+      border-left-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .callout.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .callout p, .callout li {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Styled Lists */
+    .styled-list {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+      color: var(--text-secondary);
+    }
+
+    .styled-list li {
+      margin-bottom: 7px;
+    }
+
+    .styled-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       INLINE KEY CONCEPT HIGHLIGHT & TRIGGER
+       ========================================================================== */
+    .concept-term {
+      display: inline;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border-bottom: 2px dashed var(--brand-primary);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: inherit;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .concept-term:hover, .concept-term:active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TABLES
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin: 14px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE ACCORDIONS
+       ========================================================================== */
+    .accordion-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--brand-soft);
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--brand-primary);
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* ==========================================================================
+       STATS GRID
+       ========================================================================== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 600px) {
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+    }
+
+    .stat-val.warn {
+      color: var(--accent-rose);
+    }
+
+    .stat-val.good {
+      color: var(--accent-emerald);
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TAB 2: KAVRAM KARTLARI (3D FLASHCARDS & SEARCHABLE GLOSSARY)
+       ========================================================================== */
+    .mode-switch {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .mode-switch-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--bg-card);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .flashcard-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 290px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .flashcard-scene {
+        height: 310px;
+      }
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .flashcard-front {
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--brand-soft) 100%);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(145deg, #0f766e 0%, #1e3a8a 100%);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      border-color: transparent;
+      overflow-y: auto;
+    }
+
+    .flashcard-category {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .flashcard-back .flashcard-category {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .flashcard-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-back .flashcard-hint {
+      color: #ccfbf1;
+    }
+
+    .flashcard-term {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .flashcard-def {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #f8fafc;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .flashcard-ex-box {
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.3);
+      padding: 8px 11px;
+      border-radius: 10px;
+      color: #fde68a;
+      max-width: 95%;
+    }
+
+    .flashcard-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fc-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fc-btn:hover, .fc-btn:active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .fc-master-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fc-btn.known {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .fc-btn.review {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .glossary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .glossary-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .glossary-item-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--brand-primary);
+    }
+
+    .glossary-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TAB 3: TWI 4-STEP SIMULATOR, COMPETENCY MATRIX & ROI CALCULATOR
+       ========================================================================== */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .twi-step-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .twi-step-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .twi-step-btn {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .twi-step-btn.active {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .twi-step-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .twi-step-name {
+      display: block;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    .twi-detail-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Competency Matrix 0-4 */
+    .matrix-levels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .matrix-lvl-btn {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .matrix-lvl-btn.active {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      transform: translateY(-2px);
+    }
+
+    .matrix-lvl-num {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+    }
+
+    .matrix-lvl-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ROI Calculator */
+    .calc-control {
+      margin-bottom: 16px;
+    }
+
+    .calc-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .calc-value-pill {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand-primary);
+      height: 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .roi-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .roi-metric-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .roi-metric-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       TAB 4: QUIZ & APPLICATION QUESTIONS WITH ANSWER KEYS
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--accent-emerald-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .quiz-feedback.err {
+      background: var(--accent-rose-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-rose);
+    }
+
+    .app-q-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .app-q-answer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.9rem;
+    }
+
+    .app-q-answer.open {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CONCEPT POPOVER BOTTOM SHEET / MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .concept-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 20px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-drag-pill {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-drag-pill {
+        display: none;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-elevated);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .modal-example {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent-amber);
+    }
+
+    .action-btn {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--brand-primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER & READING PROGRESS BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-title">
+      <span class="brand-badge">UYGULAMA • 2</span>
+      <span>İşbaşı Eğitimi</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Ana Menü">
+      <button type="button" class="desktop-nav-btn active" data-tab="notes">📖 Ders & Vaka</button>
+      <button type="button" class="desktop-nav-btn" data-tab="cards">🗂️ Kavram Kartları</button>
+      <button type="button" class="desktop-nav-btn" data-tab="tools">🛠️ TWI & Araçlar</button>
+      <button type="button" class="desktop-nav-btn" data-tab="quiz">✅ Kendini Sına</button>
+    </nav>
+
+    <!-- Accessibility & Theme Controls -->
+    <div class="header-controls">
+      <button type="button" class="icon-btn" id="fontDecBtn" title="Yazıyı Küçült" aria-label="Yazıyı Küçült">A-</button>
+      <button type="button" class="icon-btn" id="fontIncBtn" title="Yazıyı Büyüt" aria-label="Yazıyı Büyüt">A+</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Tema Değiştir" aria-label="Karanlık/Aydınlık Tema">🌙</button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         TAB 1: DERS & VAKA (LECTURE NOTES & CASE STUDY)
+         ====================================================================== -->
+    <section id="tab-notes" class="view-panel active">
+
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <span class="hero-tag">Eğitim ve Geliştirme | Uygulamalar – Bölüm 2</span>
+        <h1>İşbaşı Eğitimi (On-the-Job Training)</h1>
+        <p class="hero-subtitle">En iyi öğretmen bazen yan makinedeki ustadır, ama yalnızca iyi öğretirse</p>
+        <div class="hero-tip">
+          <span>💡</span>
+          <span><strong>Mobil Çalışma İpucu:</strong> Metin içinde altı kesikli çizgili <span style="text-decoration: underline dotted; font-weight:700;">anahtar kavramlara</span> dokunarak tanım ve Egemen Makine örneklerini anında görebilirsiniz.</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump TOC -->
+      <div class="toc-strip" aria-label="Hızlı Bölüm Geçişi">
+        <a href="#sec-hedefler" class="toc-pill">🎯 Hedefler</a>
+        <a href="#sec-1" class="toc-pill">1. Hasan Usta & Burak</a>
+        <a href="#sec-2" class="toc-pill">2. OJT & Örtük Bilgi</a>
+        <a href="#sec-3" class="toc-pill">3. Planlı vs Plansız</a>
+        <a href="#sec-4" class="toc-pill">4. OJT Yöntemleri</a>
+        <a href="#sec-5" class="toc-pill">5. TWI & Matris</a>
+        <a href="#sec-6" class="toc-pill">6. Usta Eğitmen</a>
+        <a href="#sec-7" class="toc-pill">7. Değerlendirme</a>
+        <a href="#sec-8" class="toc-pill">8. Sık Hatalar</a>
+        <a href="#sec-9" class="toc-pill">9. Yeni Yöntem</a>
+        <a href="#sec-10" class="toc-pill">10. Özet & Kaynakça</a>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div id="sec-hedefler" class="section-card">
+        <div class="section-header">
+          <div class="section-num">🎯</div>
+          <h2 class="section-title">Bu Bölümün Sonunda Şunları Yapabileceksiniz</h2>
+        </div>
+        <ul class="styled-list">
+          <li><button type="button" class="concept-term" data-concept="ojt">İşbaşı eğitimini (OJT)</button> tanımlayabilir, neden bu kadar yaygın ve önemli olduğunu açıklayabilirsiniz.</li>
+          <li>İşbaşı ve işbaşı dışı eğitimin avantaj ve risklerini karşılaştırabilir, planlı ile plansız işbaşı eğitimini ayırt edebilirsiniz.</li>
+          <li>İşbaşı eğitiminin başlıca yöntemlerini sayabilirsiniz.</li>
+          <li><button type="button" class="concept-term" data-concept="twi">Dört Adımlı Eğitim Yöntemi</button> ile bir görev için işbaşı eğitimi planlayabilirsiniz.</li>
+          <li>Deneyimli bir çalışanın neden otomatik olarak iyi bir eğitmen olmadığını ve <button type="button" class="concept-term" data-concept="train_the_trainer">usta eğitmenin nasıl hazırlanacağını</button> açıklayabilirsiniz.</li>
+        </ul>
+      </div>
+
+      <!-- 1. Önce Bir Hikâye: “Ben Sana Göstermiştim!” -->
+      <div id="sec-1" class="section-card">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <h2 class="section-title">Önce Bir Hikâye: “Ben Sana Göstermiştim!”</h2>
+        </div>
+        <p><em>(Egemen Makine ve kişiler kurgusaldır; ama benzer olaylar birçok atölyede ve fabrikada yaşanır.)</em></p>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val">25 Yıl</span>
+            <span class="stat-lbl">Hasan Usta Kıdemi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">2 Hafta</span>
+            <span class="stat-lbl">Plansız Gözlem</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val warn">40.000 TL</span>
+            <span class="stat-lbl">Tek Parti Hurda Zararı</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val warn">2 Yıl</span>
+            <span class="stat-lbl">Emekliliğe Kalan Süre</span>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">Usta ve Çırak</span> Egemen Makine Atölyesi</h3>
+        <p>Egemen Makine, Manisa’da otomotiv yan sanayiine hassas metal parça üreten orta ölçekli bir firma. Atölyenin en kıdemli CNC operatörü <strong>Hasan Usta</strong>, 25 yıldır bu işi yapıyor. Makineyi öyle iyi tanıyor ki sesinden arızayı anlıyor. Atölye müdürü, meslek lisesinden yeni mezun olan <strong>Burak</strong>’ı işe aldığında Hasan’a şöyle diyor: <em>“Burak’ı yanına al, sana verdiğim işi yaparken ona da öğret.”</em></p>
+        <p>Hasan’ın cevabı kısa: <strong>“Yanımda dursun, izlesin, yaparken görür.”</strong> Atölyede yıllardır işbaşı eğitimi böyle yapılıyor.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">İlk İki Hafta</span> “Elim Alıştı, Zamanla Anlarsın”</h3>
+        <p>Burak ilk hafta boyunca Hasan’ı izliyor. Hasan hızlı çalışıyor, aynı anda telefonuyla, başka ustalarla ve üretim hedefiyle ilgileniyor. Bir şeyleri yaparken kısa cümlelerle konuşuyor: <em>“Şunu şöyle bağlıyorsun, bunu böyle ayarlıyorsun.”</em></p>
+        <p>En kritik adım parçanın <strong>sıfır noktasını</strong> doğru almak. Burak <em>“Neden böyle yapıyorsunuz usta?”</em> diye soruyor. Hasan: <strong>“Elim alıştı, zamanla sen de anlarsın.”</strong> Hasan bu işi gözüyle ve elinin hissiyle yapıyor; adım adım tarif etmesi isteniyor, ama tarif edemiyor. İkinci hafta Hasan, Burak’a <em>“Şu parçayı sen çalıştır”</em> diyor ve kendisi yan makinedeki acil işe geçiyor.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">Kaza</span> 40.000 TL Hurda ve Bilgi Kaybı Riski</h3>
+        <p>Burak sıfır noktasını yanlış alıyor. Özel alaşımdan üretilen parti hurdaya çıkıyor ve makine bir gün duruyor. Toplam zarar yaklaşık <strong>40.000 TL</strong>. Hasan çok kızıyor: <strong>“Ben sana göstermiştim!”</strong> Burak ise sessizce şunu söylüyor: <strong>“Siz yaparken baktım usta. Ama bana bir kez bile yaptırmadınız.”</strong></p>
+        <p>İki hafta sonra Burak, <em>“Ben bu işe uygun değilim”</em> diyerek başka bir bölüme geçmek istiyor. Önceki yıl işe alınan üç operatörün ikisi de benzer sorunlar yaşamış ve hurda maliyeti yükselmiş. Üstelik Hasan iki yıl sonra emekli olacak; sıfır noktası gibi birçok püf noktası yalnızca onun kafasında ve elinde.</p>
+
+        <div class="callout amber">
+          <div class="callout-title">🤔 Düşünelim</div>
+          <ol class="styled-list" style="margin-bottom: 10px;">
+            <li>Burak’ın hurda çıkarması sizce kimin hatası: Burak’ın mı, Hasan’ın mı, yoksa sistemin mi?</li>
+            <li>Hasan çok iyi bir usta olduğu halde neden iyi bir eğitmen olamadı?</li>
+            <li>Hasan emekli olduğunda atölyenin bilgisi ne olacak? Bu bilgiyi aktarmak için ne yapılabilir?</li>
+          </ol>
+          <button type="button" class="action-btn" id="toggleStoryAnswersBtn">Cevapları Göster / Gizle</button>
+          <div id="storyAnswersBox" style="display:none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--accent-amber);">
+            <p><strong>1. Kimin hatası?</strong> Asıl sorun <em>sistemdeydi</em>: planlanmamış bir eğitim, hazırlanmamış bir eğitmen ve “yaptırma ile takip” adımlarının eksikliği. Kimse Hasan’a nasıl öğreteceğini öğretmemişti.</p>
+            <p><strong>2. Neden iyi eğitmen olamadı?</strong> Uzmanlık laneti, bilinçsiz yetkinlik (“elim alıştı”) ve öğretme becerisinin ayrı bir beceri olması; ayrıca zaman ve ödül sisteminin olmaması.</p>
+            <p><strong>3. Hasan emekli olursa?</strong> Örtük bilgisi onunla birlikte gider. Bunu önlemek için bilginin video, soru-cevap ve iş talimatlarıyla açığa çıkarılıp belgelenmesi ve planlı işbaşı eğitimiyle aktarılması gerekir.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. İşbaşı Eğitimi Nedir? -->
+      <div id="sec-2" class="section-card">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <h2 class="section-title">İşbaşı Eğitimi Nedir?</h2>
+        </div>
+        <p><button type="button" class="concept-term" data-concept="ojt">İşbaşı eğitimi (On-the-Job Training, OJT)</button>, çalışanın bir görevi öğrenmesinin gerçek iş ortamında, iş yaparken ve genellikle deneyimli bir çalışanın (usta, yönetici, kıdemli iş arkadaşı) rehberliğinde gerçekleştiği eğitim yaklaşımıdır.</p>
+        
+        <ul class="styled-list">
+          <li><strong>Yer:</strong> Öğrenme, işin yapıldığı yerde, gerçek araç-gereçle gerçekleşir.</li>
+          <li><strong>Zaman:</strong> Eğitim iş sırasında yapılır; çoğu zaman iş ile eğitim iç içe geçer.</li>
+          <li><strong>Kişi:</strong> Öğreten genellikle profesyonel bir eğitmen değil, işini iyi bilen bir çalışandır.</li>
+        </ul>
+        <p>Türkiye’de bu yaklaşımın kökleri usta-çırak geleneğidir. Bugün de işletmelerde mesleki eğitim <strong>3308 sayılı Mesleki Eğitim Kanunu</strong> ile düzenlenmektedir.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">2.1</span> Neden Bu Kadar Önemli?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Neden?</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Öğrenmenin büyük bölümü işte olur</strong></td>
+                <td><button type="button" class="concept-term" data-concept="model_70_20_10">70-20-10 yaklaşımı</button>, öğrenmenin kabaca %70’inin iş deneyiminden, %20’sinin başkalarından (geri bildirim, mentorluk) ve %10’unun resmi eğitimlerden geldiğini söyler.</td>
+              </tr>
+              <tr>
+                <td><strong>Transfer kolaydır</strong></td>
+                <td>Öğrenilen şey, öğrenildiği yerde ve aynı araçlarla uygulanır; “eğitimde öğrendim ama işte yapamadım” sorunu azalır.</td>
+              </tr>
+              <tr>
+                <td><strong>Örtük bilgi aktarılır</strong></td>
+                <td>Ustanın “elinin hissi”, “sesinden anlaması” gibi kitaplarda yazmayan bilgiler ancak birlikte çalışarak aktarılabilir.</td>
+              </tr>
+              <tr>
+                <td><strong>Hızlıdır ve esnektir</strong></td>
+                <td>Sınıf eğitimi organize etmeye gerek yoktur; eğitim ihtiyaç anında ve kişiye özel verilebilir.</td>
+              </tr>
+              <tr>
+                <td><strong>Maliyet avantajı</strong></td>
+                <td>Eğitim salonu, dış eğitmen, seyahat gibi maliyetler azalır (ancak ustanın zamanı gizli bir maliyettir).</td>
+              </tr>
+              <tr>
+                <td><strong>Bilgi kaybını önler</strong></td>
+                <td>Emekli olacak ya da ayrılacak deneyimli çalışanların bilgisinin kuruma aktarılması için en önemli yoldur.</td>
+              </tr>
+              <tr>
+                <td><strong>Onboarding’in ana yöntemidir</strong></td>
+                <td>30-60-90 gün planının “öğren” ve “katkı sağla” aşamaları çoğunlukla işbaşı eğitimiyle gerçekleşir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout blue">
+          <div class="callout-title">📊 70-20-10 Modeli: Dikkatli Kullanın</div>
+          <p>Lombardo ve Eichinger’e dayanan bu yaklaşım yöneticilerin gelişimini inceleyen araştırmalardan çıkmıştır. Oranlar kesin bilimsel değerler değil, kabaca bir ağırlık göstergesidir. Mesajı şudur: Öğrenme yalnızca sınıfta olmaz; iş deneyimi ve başkalarıyla etkileşim çok önemlidir. İşbaşı öğrenmeyi “şansa bırakmak” büyük bir fırsatı kaçırmaktır.</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">2.2</span> Örtük Bilgi: Hasan’ın Elindeki Bilgi</h3>
+        <p>Polanyi’nin ifadesiyle bireyler <em>“söyleyebileceklerinden fazlasını bilirler.”</em> Nonaka ve Takeuchi (1995) bilgiyi ikiye ayırır:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Özellik</th>
+                <th><button type="button" class="concept-term" data-concept="explicit_knowledge">Açık (Explicit) Bilgi</button></th>
+                <th><button type="button" class="concept-term" data-concept="tacit_knowledge">Örtük (Tacit) Bilgi</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tanım</strong></td>
+                <td>Yazılabilen, anlatılabilen, belgelenebilen bilgi</td>
+                <td>Deneyimle edinilen, sezgisel, ifade etmesi zor bilgi</td>
+              </tr>
+              <tr>
+                <td><strong>Örnek (Hasan)</strong></td>
+                <td>“Parça ölçüsü şu, tork değeri bu”</td>
+                <td>“Elimle hissediyorum”, “sesinden anlıyorum”</td>
+              </tr>
+              <tr>
+                <td><strong>Aktarım yolu</strong></td>
+                <td>Talimat, kılavuz, sunum</td>
+                <td>Birlikte çalışma, gözlem, uygulama, geri bildirim, hikâye anlatımı</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. İşbaşı ve İşbaşı Dışı Eğitim -->
+      <div id="sec-3" class="section-card">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <h2 class="section-title">İşbaşı ve İşbaşı Dışı Eğitim</h2>
+        </div>
+        <p>“Hangisi daha iyi?” sorusundan çok <strong>“Hangisi ne zaman daha uygun?”</strong> sorusu önemlidir:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Boyut</th>
+                <th>İşbaşı Eğitimi (OJT)</th>
+                <th>İşbaşı Dışı Eğitim (Off-the-Job)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yer</strong></td>
+                <td>İş yeri, gerçek iş ortamı</td>
+                <td>Sınıf, eğitim merkezi, simülasyon alanı, online</td>
+              </tr>
+              <tr>
+                <td><strong>Eğitmen</strong></td>
+                <td>Usta, yönetici, kıdemli çalışan</td>
+                <td>Profesyonel eğitmen, dış uzman</td>
+              </tr>
+              <tr>
+                <td><strong>Örnekler</strong></td>
+                <td>Usta-çırak, iş gölgeleme, iş rotasyonu, koçluk</td>
+                <td>Seminer, atölye, e-öğrenme, sınıf eğitimi, simülasyon</td>
+              </tr>
+              <tr>
+                <td><strong>Güçlü yanı</strong></td>
+                <td>Gerçekçi, uygulamalı, hızlı transfer, düşük maliyet</td>
+                <td>Planlı, standart, hata yapma özgürlüğü, teorik temel</td>
+              </tr>
+              <tr>
+                <td><strong>Zayıf yanı</strong></td>
+                <td>Kalite eğitmene bağlı, üretim aksayabilir, hata riski, standart eksikliği</td>
+                <td>Maliyetli, işten ayrılma gerekir, transfer sorunu olabilir</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">İşbaşı Eğitimi Ne Zaman Uygundur?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Uygun Olan Durumlar</th>
+                <th>Dikkatli Olunması / Uygun Olmayan Durumlar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Beceriye dayalı, uygulamalı görevler (makine kullanımı, kasada satış, hasta bakımı)</td>
+                <td>Hata maliyeti ya da güvenlik riski çok yüksek işler (önce simülasyon veya kontrollü ortam gerekir)</td>
+              </tr>
+              <tr>
+                <td>Kuruma ve sisteme özgü işler (özel yazılım, özel ekipman)</td>
+                <td>Çok sayıda kişiye aynı anda aynı bilgiyi vermek gerekiyorsa</td>
+              </tr>
+              <tr>
+                <td>Az sayıda kişiye, kişiselleştirilmiş eğitim</td>
+                <td>Kapsamlı teorik bilgi gerektiren konular</td>
+              </tr>
+              <tr>
+                <td>Bilgi kaybı riski olan uzmanlık alanları</td>
+                <td>Müşteri ya da hasta üzerinde ilk deneme riski varsa (önce rol oynama veya simülasyon)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Gerçekte çoğu kurum <strong>karma (hibrit)</strong> bir yaklaşım kullanır: önce temel bilgi ve güvenlik eğitimi sınıfta veya simülasyonda verilir, ardından işbaşında uygulanarak pekiştirilir.</p>
+
+        <h3 class="sub-heading"><span class="sub-badge">3.1</span> Planlı ve Plansız İşbaşı Eğitimi</h3>
+        <p>Jacobs (2003), işbaşı eğitimini <button type="button" class="concept-term" data-concept="structured_ojt">yapılandırılmış (structured)</button> hale getirmeyi savunur:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Boyut</th>
+                <th>Plansız İşbaşı Eğitimi</th>
+                <th>Planlı (Yapılandırılmış) İşbaşı Eğitimi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Genel anlayış</strong></td>
+                <td>“Yanıma otur, izle, öğrenirsin”</td>
+                <td>“Şu görevleri, şu sırayla, şu standartta öğreneceksin”</td>
+              </tr>
+              <tr>
+                <td><strong>Hedef</strong></td>
+                <td>Belirsiz</td>
+                <td>Öğrenme hedefleri ve beklenen yetkinlik net</td>
+              </tr>
+              <tr>
+                <td><strong>Eğitmen</strong></td>
+                <td>Rastgele; eğitim almamış</td>
+                <td>Seçilmiş ve hazırlanmış</td>
+              </tr>
+              <tr>
+                <td><strong>İçerik</strong></td>
+                <td>Eğitmenin aklındakiler; kişiden kişiye değişir</td>
+                <td>Standart iş talimatı, kontrol listesi</td>
+              </tr>
+              <tr>
+                <td><strong>Takip</strong></td>
+                <td>Yok ya da sadece hatalarda</td>
+                <td>Planlı geri bildirim, yetkinlik onayı</td>
+              </tr>
+              <tr>
+                <td><strong>Sonuç</strong></td>
+                <td>Tutarsız kalite; Hasan ve Burak örneği</td>
+                <td>Tutarlı, ölçülebilir, tekrarlanabilir</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. İşbaşı Eğitiminin Başlıca Yöntemleri -->
+      <div id="sec-4" class="section-card">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <h2 class="section-title">İşbaşı Eğitiminin Başlıca Yöntemleri</h2>
+        </div>
+        <p>İşbaşı eğitimi tek bir yöntem değil, sekiz temel yöntemden oluşan bir ailedir:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Yöntem</th>
+                <th>Kısaca</th>
+                <th>Örnek</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Usta-çırak / çıraklık</strong></td>
+                <td>Çırak, ustanın yanında uzun süreli ve düzenli olarak mesleği öğrenir.</td>
+                <td>Kuaförlükte, tesisatçılıkta, kaynakçılıkta çıraklık</td>
+              </tr>
+              <tr>
+                <td><strong><button type="button" class="concept-term" data-concept="job_shadowing">İş gölgeleme (job shadowing)</button></strong></td>
+                <td>Çalışan, deneyimli birinin yanında gün boyu gezinerek görevi gözlemler. Gözlem ağırlıklıdır.</td>
+                <td>Yeni mezunun bir müdürü bir gün takip etmesi</td>
+              </tr>
+              <tr>
+                <td><strong>Koçluk (coaching)</strong></td>
+                <td>Deneyimli biri (genellikle yönetici), yönlendirici sorular ve geri bildirim ile destek olur.</td>
+                <td>Satış müdürünün satış temsilcisiyle görüşmesi</td>
+              </tr>
+              <tr>
+                <td><strong>Mentorluk</strong></td>
+                <td>Daha deneyimli biri, uzun vadeli kariyer ve gelişim desteği verir; gönüllü ve geniş kapsamlıdır.</td>
+                <td>Kıdemli mühendisin genç mühendise rehberlik etmesi</td>
+              </tr>
+              <tr>
+                <td><strong>İş rotasyonu</strong></td>
+                <td>Çalışan, belirli aralıklarla farklı görev ya da birimlerde çalışarak çok yönlü beceri kazanır.</td>
+                <td>Yönetici adayının sırayla üretim, kalite ve satın almada çalışması</td>
+              </tr>
+              <tr>
+                <td><strong>Görev zenginleştirme / özel görev</strong></td>
+                <td>Çalışana yeni, daha zorlu görevler ya da projeler verilir; öğrenme bu “zorlanma” ile gerçekleşir.</td>
+                <td>Teknik uzmanın bir proje liderliği üstlenmesi</td>
+              </tr>
+              <tr>
+                <td><strong>Vekâlet / yedek yetiştirme (understudy)</strong></td>
+                <td>Bir kişi, üst görevdekinin yedeği olarak yetiştirilir; zaman zaman vekâlet eder.</td>
+                <td>Müdür yardımcısının müdürün izinde yerine bakması</td>
+              </tr>
+              <tr>
+                <td><strong>Yapılandırılmış iş talimatıyla eğitim</strong></td>
+                <td>Görev adım adım parçalanır; eğitmen standart bir yöntemle (ör. Dört Adımlı Yöntem) öğretir.</td>
+                <td>Operatörün makine kurulumunu öğrenmesi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. Etkili Bir İşbaşı Eğitimi Nasıl Tasarlanır? -->
+      <div id="sec-5" class="section-card">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <h2 class="section-title">Etkili Bir İşbaşı Eğitimi Nasıl Tasarlanır?</h2>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.1</span> ADDIE Mantığıyla 7 Adımlı Plan</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Adım</th>
+                <th>Ne Yapılır?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Analiz: Hangi görev?</strong></td><td>Eğitilecek görevi ve neden gerekli olduğunu belirleyin. Özellikle kritik, hata maliyeti yüksek ve sık yapılan görevleri seçin (görev analizi).</td></tr>
+              <tr><td><strong>2. Görevi parçalayın</strong></td><td>Görevi küçük adımlara ve her adımın <button type="button" class="concept-term" data-concept="ana_nokta_neden">ana noktalarına</button> (neye dikkat edilmeli, neden?) ayırın.</td></tr>
+              <tr><td><strong>3. İş talimatı ve kontrol listesi</strong></td><td>Adımları, ana noktaları ve görselleri içeren kısa bir iş talimatı hazırlayın.</td></tr>
+              <tr><td><strong>4. Eğitmeni seçin ve hazırlayın</strong></td><td>En iyi operatör değil, en iyi öğretebilecek kişiyi seçin; eğitmen eğitimi verin.</td></tr>
+              <tr><td><strong>5. Eğitimi uygulayın</strong></td><td><button type="button" class="concept-term" data-concept="twi">Dört Adımlı Eğitim Yöntemini (TWI)</button> kullanın.</td></tr>
+              <tr><td><strong>6. Yetkinliği onaylayın</strong></td><td>Yeni gelen görevi bağımsız yapabildiğinde bunu <button type="button" class="concept-term" data-concept="yetkinlik_matrisi">yetkinlik matrisi</button> ile kayıt altına alın.</td></tr>
+              <tr><td><strong>7. Değerlendirin ve iyileştirin</strong></td><td>Hata oranı, süre, geri bildirim gibi verilerle süreci düzeltin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.2</span> Dört Adımlı Eğitim Yöntemi (TWI – Job Instruction)</h3>
+        <div class="callout rose">
+          <div class="callout-title">🔥 Temel İlke: “Öğrenen öğrenmediyse, öğreten öğretmemiştir.”</div>
+          <p>İkinci Dünya Savaşı sırasında ABD’de geliştirilen TWI (Training Within Industry) yöntemine göre eğitimin başarısızlığı yalnızca öğrenenin değil, eğitim sürecinin sorumluluğudur. Hasan’ın <em>“Ben sana göstermiştim”</em> cümlesi bu ilkeyle tam çelişir.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Adım</th>
+                <th>Ne Yapılır?</th>
+                <th>Hasan’ın Yeni Yaklaşımı (Sıfır Noktası Örneği)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Hazırla</strong></td>
+                <td>Çalışanı rahatlatın; işi ve neden önemli olduğunu anlatın; ne bildiğini öğrenin; ilgisini çekin; doğru yerde durmasını sağlayın.</td>
+                <td>Burak’a “Bu adım yanlış olursa 40 bin liralık parça gidiyor, o yüzden önemli” demek; okulda ne öğrendiğini sormak.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Göster ve anlat</strong></td>
+                <td>İşi adım adım, yavaşça gösterin; her adımda <button type="button" class="concept-term" data-concept="ana_nokta_neden">ana noktaları ve nedenlerini</button> anlatın. Fazla bilgi yüklemeyin.</td>
+                <td>Sıfır noktasını yavaş yaparak adımları saymak: “Önce şunu ölçüyorum, çünkü…”. Ölçüm yöntemini yazılı hale getirmek.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Yaptır</strong></td>
+                <td>Çalışanın işi yapmasını sağlayın; hataları hemen ve nazikçe düzeltin; yaparken adımları ve nedenlerini kendisine anlattırın.</td>
+                <td>Burak sıfır noktasını makinede, Hasan’ın gözetiminde defalarca yapar; yaparken sesli anlatır; hata yaparsa Hasan hemen düzeltir.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Takip et</strong></td>
+                <td>Çalışanı kendi başına bırakın; kime soracağını belirtin; sık sık kontrol edin; soru sormaya teşvik edin; kontrolü giderek azaltın.</td>
+                <td>İlk parçayı Burak üretir, Hasan ilk ölçümü kontrol eder; ilk haftada günde birkaç kez, sonra azalarak kontrol; hatasız çalışınca “bağımsız” onayı.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-badge">5.3</span> Yetkinlik Onayı ve Yetkinlik Matrisi</h3>
+        <p>“Ne zaman yeterli olduk?” sorusunun belirsiz kalmaması için <button type="button" class="concept-term" data-concept="yetkinlik_matrisi">yetkinlik (beceri) matrisi</button> kullanılır:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Seviye</th>
+                <th>Anlamı</th>
+                <th>Örnek İşaret (CNC Operatörü, “Sıfır Noktası Alma”)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>Henüz eğitim almadı</td><td>Görev tanıtılmadı</td></tr>
+              <tr><td><strong>1</strong></td><td>İzledi, adımları anlatabilir</td><td>Adımları ve nedenlerini söyleyebiliyor</td></tr>
+              <tr><td><strong>2</strong></td><td>Gözetim altında yapabilir</td><td>Usta yanında doğru yapıyor, bazen hatırlatma gerekiyor</td></tr>
+              <tr><td><strong>3</strong></td><td>Bağımsız yapabilir</td><td>Tek başına, hatasız ve standart sürede yapıyor</td></tr>
+              <tr><td><strong>4</strong></td><td>Başkasına öğretebilir</td><td>Yeni gelene doğru biçimde öğretebiliyor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Usta Eğitmen: İyi Uzman, İyi Öğretmen midir? -->
+      <div id="sec-6" class="section-card">
+        <div class="section-header">
+          <div class="section-num">6</div>
+          <h2 class="section-title">Usta Eğitmen: İyi Uzman, İyi Öğretmen midir?</h2>
+        </div>
+        <p>İşbaşı eğitiminin en büyük yanılgısı şudur: <strong>“İşi en iyi bilen, en iyi öğretendir.”</strong> Hasan 25 yıllık bir ustaydı ama iyi bir eğitmen değildi. Bunun 4 temel nedeni vardır:</p>
+        <ul class="styled-list">
+          <li><strong><button type="button" class="concept-term" data-concept="uzmanlik_laneti">Uzmanlık laneti (curse of knowledge)</button>:</strong> Bir iş uzun süre yapıldığında adımlar otomatik hale gelir. Uzman, yeni başlayanın neyi bilmediğini unutur ve “bunu herkes bilir” diye atlar.</li>
+          <li><strong><button type="button" class="concept-term" data-concept="bilincsiz_yetkinlik">Bilinçsiz yetkinlik</button>:</strong> Yetkinlik basamaklarının (Noel Burch) son aşamasında iş o kadar iyi yapılır ki nasıl yapıldığının farkında olunmaz. Hasan’ın <em>“elim alıştı”</em> demesi bunun işaretidir.</li>
+          <li><strong>Öğretme becerisi ayrı bir beceridir:</strong> Açıklama yapmak, soru sormak, sabırla yaptırmak, geri bildirim vermek iş yetkinliğinden farklı becerilerdir.</li>
+          <li><strong>Zaman ve iş baskısı:</strong> Usta kendi işine odaklıdır; eğitimi “ek yük” olarak görür.</li>
+        </ul>
+
+        <h3 class="sub-heading"><span class="sub-badge">6.1</span> Usta Eğitmen Nasıl Hazırlanır?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Konu</th>
+                <th>Uygulama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Doğru kişiyi seçin</strong></td><td>Yalnızca en iyi performans gösteren değil; öğretme isteği olan, sabırlı, iletişimi iyi ve örnek davranan kişiler seçilmelidir.</td></tr>
+              <tr><td><strong><button type="button" class="concept-term" data-concept="train_the_trainer">Eğitmen eğitimi (Train-the-Trainer)</button></strong></td><td>Kısa bir eğitimle Dört Adımlı Yöntem, açık soru sorma, geri bildirim verme ve öğrenene saygı öğretilmelidir.</td></tr>
+              <tr><td><strong>Araç verin</strong></td><td>İş talimatları, kontrol listeleri, yetkinlik matrisi ve görsel materyaller hazırlayın.</td></tr>
+              <tr><td><strong>Zaman tanıyın</strong></td><td>Eğitmen ustanın iş yükü azaltılmalıdır; “hem işini yap hem öğret” çoğu zaman ikisini de bozar.</td></tr>
+              <tr><td><strong>Ödüllendirin ve tanıyın</strong></td><td>Bu rol terfi, ek ödeme, unvan (ör. “usta öğretici”) veya tanıma ile desteklenmelidir.</td></tr>
+              <tr><td><strong>Geri bildirim alın</strong></td><td>Yeni gelenlerden ve ustalardan düzenli geri bildirim alın.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <div class="callout-title">🔍 Örtük Bilgiyi Açığa Çıkarmak İçin 5 İpucu</div>
+          <ul class="styled-list" style="margin-bottom:0;">
+            <li>Ustaya <em>“Bunu yaparken neye bakıyorsun?”</em>, <em>“Ne olursa durursun?”</em> gibi sorular sorun.</li>
+            <li>İşi video ile kaydedin ve ustayla birlikte izleyip yorumlayın.</li>
+            <li>Ustanın işini yaparken sesli düşünmesini isteyin.</li>
+            <li>Hikâyeler isteyin: <em>“En kötü hata hangisiydi, ne öğrendin?”</em></li>
+            <li>Bir yeni gelenin “aptalca” sorularını not edin; bunlar ustanın atladığı adımları gösterir.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7. İşbaşı Eğitimi Nasıl Değerlendirilir? -->
+      <div id="sec-7" class="section-card">
+        <div class="section-header">
+          <div class="section-num">7</div>
+          <h2 class="section-title">İşbaşı Eğitimi Nasıl Değerlendirilir?</h2>
+        </div>
+        <p>Kirkpatrick’in dört düzeyi ve Phillips’in ROI modeli işbaşı eğitimine doğrudan uygulanabilir:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Düzey</th>
+                <th>Soru</th>
+                <th>Örnek Ölçme Araçları</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Tepki</strong></td><td>Yeni gelen ve usta eğitimden memnun mu?</td><td>Kısa anket, yüz yüze görüşme</td></tr>
+              <tr><td><strong>2. Öğrenme</strong></td><td>Görevi ve ana noktalarını öğrendi mi?</td><td>Adımları sesli anlattırma, gözlem listesi, kısa uygulama sınavı</td></tr>
+              <tr><td><strong>3. Davranış</strong></td><td>Görevi bağımsız ve standartta yapıyor mu?</td><td>Yetkinlik matrisi, gözlem, kontrol listesi, hata kaydı</td></tr>
+              <tr><td><strong>4. Sonuç</strong></td><td>İş sonuçları nasıl etkilendi?</td><td>Hurda/yeniden işleme oranı, iş kazaları, verimliliğe ulaşma süresi</td></tr>
+              <tr><td><strong>5. ROI</strong></td><td>Program kendini amorti etti mi?</td><td>Önlenen hurda ve zaman kaybı ile program (usta zamanı dahil) maliyeti karşılaştırması</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Not:</strong> İşbaşı eğitiminin gizli maliyeti <strong>ustanın zamanıdır</strong>. ROI hesabında bu zaman da maliyet olarak yer almalıdır.</p>
+      </div>
+
+      <!-- 8. Sık Yapılan Hatalar -->
+      <div id="sec-8" class="section-card">
+        <div class="section-header">
+          <div class="section-num">8</div>
+          <h2 class="section-title">İşbaşı Eğitiminde Sık Yapılan 10 Hata</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Hata</th>
+                <th>Neden Sorun ve Ne Yapılmalı?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. “İzle ve öğren” anlayışı</strong></td><td>Yalnızca izleyerek karmaşık beceri öğrenilmez. Yaptırma ve geri bildirim şarttır.</td></tr>
+              <tr><td><strong>2. Eğitimsiz usta</strong></td><td>İyi uzman iyi öğretmen değildir. Eğitmen eğitimi verin.</td></tr>
+              <tr><td><strong>3. “Nedenini” açıklamamak</strong></td><td>Adımı ezberleyen, değişen durumda hata yapar. Ana noktaları ve nedenleri anlatın.</td></tr>
+              <tr><td><strong>4. Yaptırmadan bırakmak</strong></td><td>Gösterdikten sonra hemen bağımsız bırakmak, Burak örneğinde olduğu gibi hurdaya yol açar.</td></tr>
+              <tr><td><strong>5. Standart ve talimat olmaması</strong></td><td>Her usta farklı öğretir; kalite tutarsız olur. İş talimatları ve kontrol listeleri hazırlayın.</td></tr>
+              <tr><td><strong>6. Kötü alışkanlıkları aktarmak</strong></td><td>Usta yanlış bir kısayol kullanıyorsa yeni gelen de öğrenir. Standartlara bağlı kalın.</td></tr>
+              <tr><td><strong>7. İş baskısı eğitimin yerini alır</strong></td><td>Üretim yoğunsa eğitim hemen ertelenir. Eğitim zamanını planlayın ve koruyun.</td></tr>
+              <tr><td><strong>8. Takip ve geri bildirim yokluğu</strong></td><td>Çalışan yaptığı hatayı fark etmez. Düzenli takip yapın.</td></tr>
+              <tr><td><strong>9. Yetkinlik onayı yapmamak</strong></td><td>Çalışanın görevde yeterli olup olmadığı belli değildir. Matris ve onay kullanın.</td></tr>
+              <tr><td><strong>10. Ustayı ödüllendirmemek</strong></td><td>Eğitmenlik ek iş olarak görülürse isteksizlik doğar. Zaman, tanıma ve ödül sağlayın.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 9. Hikâyeye Dönüş: Hasan’ın Yeni Eğitim Yöntemi -->
+      <div id="sec-9" class="section-card">
+        <div class="section-header">
+          <div class="section-num">9</div>
+          <h2 class="section-title">Hikâyeye Dönüş: Hasan’ın Yeni Eğitim Yöntemi</h2>
+        </div>
+        <p>Hurda olayının ardından atölye müdürü ve İK uzmanı birlikte bir çalışma yaptı: en kritik üç görev (takım bağlama, sıfır noktası alma, ilk parça ölçümü) belirlendi, Hasan’ın çalışması videoya alınıp örtük bilgisi yazıya döküldü ve ustalara yarım günlük eğitmen eğitimi verildi.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Boyut</th>
+                <th>Önce (Plansız)</th>
+                <th>Sonra (Planlı)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Eğitim yaklaşımı</strong></td><td>“İzle, öğrenirsin”</td><td>Dört adım: Hazırla, göster-anlat, yaptır, takip et</td></tr>
+              <tr><td><strong>Eğitmen</strong></td><td>Hazırlıksız usta</td><td>Eğitmen eğitimi almış usta</td></tr>
+              <tr><td><strong>Standart</strong></td><td>Yok; kişiden kişiye değişir</td><td>Yazılı iş talimatı ve kontrol listesi</td></tr>
+              <tr><td><strong>Yetkinlik onayı</strong></td><td>Yok</td><td>Yetkinlik matrisi ve onay</td></tr>
+              <tr><td><strong>Hasan’ın bilgisi</strong></td><td>Yalnızca kafasında</td><td>Belgelenmiş (talimat, video, liste)</td></tr>
+              <tr><td><strong>Yeni operatör hurda maliyeti (yıllık)</strong></td><td>360.000 TL</td><td>120.000 TL (240.000 TL tasarruf)</td></tr>
+              <tr><td><strong>Verimliliğe ulaşma süresi</strong></td><td>Yaklaşık 6 ay</td><td>Yaklaşık 3,5 ay</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout emerald">
+          <div class="callout-title">💰 Yatırım Getirisi (ROI) Özeti</div>
+          <p>Programın yıllık toplam maliyeti (talimatlar, video, eğitmen eğitimi, ustaların zamanı) <strong>80.000 TL</strong> oldu. Yıllık hurda azalışı <strong>240.000 TL</strong> sağladığı için <strong>Net Fayda = 160.000 TL</strong>, <strong>ROI = %200</strong>, <strong>BCR = 3</strong> ve <strong>Geri Ödeme Süresi = 4 ay</strong> olarak gerçekleşti!</p>
+        </div>
+      </div>
+
+      <!-- 10. Bölüm Özeti, Anahtar Kavramlar & Kaynakça -->
+      <div id="sec-10" class="section-card">
+        <div class="section-header">
+          <div class="section-num">10</div>
+          <h2 class="section-title">Bölüm Özeti & Kaynakça</h2>
+        </div>
+        <ul class="styled-list">
+          <li><strong>İşbaşı eğitimi (OJT)</strong>, görevin gerçek iş ortamında, iş yaparken ve deneyimli bir çalışan rehberliğinde öğrenildiği eğitimdir.</li>
+          <li><strong>70-20-10 yaklaşımı</strong> öğrenmenin önemli bölümünün iş deneyiminden geldiğini gösterir; OJT transferi kolaylaştırır ve örtük bilgiyi aktarır.</li>
+          <li>Çözüm, plansız işbaşı eğitimini <strong>planlı (yapılandırılmış)</strong> hale getirmektir.</li>
+          <li><strong>Dört Adımlı Eğitim Yöntemi (TWI):</strong> Hazırla, göster ve anlat, yaptır, takip et. <em>“Öğrenen öğrenmediyse öğreten öğretmemiştir.”</em></li>
+          <li><strong>Uzmanlık laneti</strong> ve <strong>bilinçsiz yetkinlik</strong> nedeniyle ustaların seçilmesi, eğitilmesi, desteklenmesi ve ödüllendirilmesi gerekir.</li>
+        </ul>
+
+        <h3 class="sub-heading">📚 Kaynakça (Önerilen Okumalar)</h3>
+        <ul class="styled-list" style="font-size: 0.86rem;">
+          <li>Dinero, D. (2005). <em>Training Within Industry: The Foundation of Lean.</em> Productivity Press.</li>
+          <li>Jacobs, R. L. (2003). <em>Structured On-the-Job Training: Unleashing Employee Expertise in the Workplace</em> (2. baskı). Berrett-Koehler.</li>
+          <li>Lombardo, M. M., & Eichinger, R. W. (1996). <em>The Career Architect Development Planner.</em> Lominger.</li>
+          <li>Nonaka, I., & Takeuchi, H. (1995). <em>The Knowledge-Creating Company.</em> Oxford University Press.</li>
+          <li>Polanyi, M. (1966). <em>The Tacit Dimension.</em> Doubleday.</li>
+          <li>3308 sayılı Mesleki Eğitim Kanunu (güncel metnine bakınız).</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: KAVRAM KARTLARI (3D FLASHCARDS & GLOSSARY)
+         ====================================================================== -->
+    <section id="tab-cards" class="view-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🗂️</div>
+          <h2 class="section-title">Anahtar Kavramlar & Kelime Kartları</h2>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-switch-btn active" id="btnModeCards">🎴 Kelime Kartları (3D)</button>
+          <button type="button" class="mode-switch-btn" id="btnModeGlossary">📖 Kavram Sözlüğü</button>
+        </div>
+
+        <!-- Flashcards View -->
+        <div id="flashcardsContainer">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill-btn active" data-deck-filter="all">Tümü (12)</button>
+            <button type="button" class="filter-pill-btn" data-deck-filter="review">Tekrar Edilecekler</button>
+            <button type="button" class="filter-pill-btn" data-deck-filter="known">Öğrenilenler</button>
+          </div>
+
+          <div class="flashcard-progress-row">
+            <span id="fcCounter">Kart 1 / 12</span>
+            <span id="fcMasteredCount" style="color:var(--accent-emerald);">Öğrenilen: 0 / 12</span>
+          </div>
+
+          <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Kartı çevirmek için dokunun">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-category" id="fcCatFront">Temel Kavram</span>
+                <div class="flashcard-term" id="fcTermFront">İşbaşı Eğitimi (OJT)</div>
+                <span class="flashcard-hint">👆 Tanımı ve örneği görmek için karta dokun</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-category" id="fcCatBack">Tanım</span>
+                <div class="flashcard-def" id="fcDefBack">Görevin gerçek iş ortamında, iş sırasında ve deneyimli biri rehberliğinde öğrenilmesi.</div>
+                <div class="flashcard-ex-box" id="fcExBack"><strong>Örnek:</strong> Egemen Makine'de CNC operatörünün tezgâh başında eğitilmesi.</div>
+                <span class="flashcard-hint">🔄 Kavrama dönmek için dokun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button type="button" class="fc-btn" id="fcPrevBtn">⬅️ Önceki</button>
+            <button type="button" class="fc-btn" id="fcShuffleBtn">🔀 Karıştır</button>
+            <button type="button" class="fc-btn" id="fcNextBtn">Sonraki ➡️</button>
+          </div>
+
+          <div class="fc-master-row">
+            <button type="button" class="fc-btn review" id="fcReviewBtn">🔁 Tekrar Et</button>
+            <button type="button" class="fc-btn known" id="fcKnownBtn">✅ Biliyorum</button>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary View -->
+        <div id="glossaryContainer" style="display:none;">
+          <input type="search" class="search-input" id="glossarySearch" placeholder="Kavram veya tanım ara (ör. örtük, TWI, uzmanlık laneti)..." />
+          <div id="glossaryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: TWI & ARAÇLAR (TWI SIMULATOR, COMPETENCY MATRIX, ROI CALC)
+         ====================================================================== -->
+    <section id="tab-tools" class="view-panel">
+
+      <!-- Tool 1: TWI 4-Step Interactive Explorer -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🛠️</div>
+          <h2 class="section-title">TWI Dört Adımlı Eğitim Yöntemi Simülatörü</h2>
+        </div>
+        <p style="font-size:0.9rem;">Senaryo seçin ve 4 adımın her birinde eğitmen ile öğrenenin ne yapması gerektiğini (<strong>Ana Noktalar ve Nedenler</strong> dahil) inceleyin:</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-twi-scenario="cnc">⚙️ Egemen Makine (CNC Sıfır Noktası)</button>
+          <button type="button" class="preset-btn" data-twi-scenario="coffee">☕ Kafe Barista (Cappuccino Hazırlama)</button>
+        </div>
+
+        <div class="twi-step-tabs" id="twiStepTabs">
+          <button type="button" class="twi-step-btn active" data-twi-step="1">
+            <span class="twi-step-num">1</span>
+            <span class="twi-step-name">Hazırla</span>
+          </button>
+          <button type="button" class="twi-step-btn" data-twi-step="2">
+            <span class="twi-step-num">2</span>
+            <span class="twi-step-name">Göster & Anlat</span>
+          </button>
+          <button type="button" class="twi-step-btn" data-twi-step="3">
+            <span class="twi-step-num">3</span>
+            <span class="twi-step-name">Yaptır</span>
+          </button>
+          <button type="button" class="twi-step-btn" data-twi-step="4">
+            <span class="twi-step-num">4</span>
+            <span class="twi-step-name">Takip Et</span>
+          </button>
+        </div>
+
+        <div class="twi-detail-box" id="twiDetailBox"></div>
+      </div>
+
+      <!-- Tool 2: Competency Matrix 0-4 Explorer -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">📊</div>
+          <h2 class="section-title">Yetkinlik (Beceri) Matrisi Gezgini (0–4)</h2>
+        </div>
+        <p style="font-size:0.9rem;">Bir yetkinlik seviyesine dokunarak operatörün bağımsızlık düzeyini ve kurumsal bilgi riskini inceleyin:</p>
+
+        <div class="matrix-levels" id="matrixLevels">
+          <button type="button" class="matrix-lvl-btn active" data-mlvl="0">
+            <span class="matrix-lvl-num">0</span>
+            <span class="matrix-lvl-tag">Tanıtılmadı</span>
+          </button>
+          <button type="button" class="matrix-lvl-btn" data-mlvl="1">
+            <span class="matrix-lvl-num">1</span>
+            <span class="matrix-lvl-tag">İzledi</span>
+          </button>
+          <button type="button" class="matrix-lvl-btn" data-mlvl="2">
+            <span class="matrix-lvl-num">2</span>
+            <span class="matrix-lvl-tag">Gözetimli</span>
+          </button>
+          <button type="button" class="matrix-lvl-btn" data-mlvl="3">
+            <span class="matrix-lvl-num">3</span>
+            <span class="matrix-lvl-tag">Bağımsız</span>
+          </button>
+          <button type="button" class="matrix-lvl-btn" data-mlvl="4">
+            <span class="matrix-lvl-num">4</span>
+            <span class="matrix-lvl-tag">Öğretebilir</span>
+          </button>
+        </div>
+
+        <div class="twi-detail-box" id="matrixDetailBox"></div>
+      </div>
+
+      <!-- Tool 3: Egemen Makine ROI Calculator -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">🧮</div>
+          <h2 class="section-title">Egemen Makine OJT ROI & BCR Hesaplayıcı</h2>
+        </div>
+        <p style="font-size:0.9rem;">Bölüm Sonu Soru 5’teki Egemen Makine verileriyle hazır yüklüdür. Kaydırıcıları değiştirerek etki izolasyonu ve usta zamanı maliyetinin ROI üzerindeki etkisini test edin:</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-roi-preset="egemen">⚙️ Egemen Makine (Soru 5)</button>
+          <button type="button" class="preset-btn" data-roi-preset="egemen_iso">🛡️ Egemen (%75 Etki İzolasyonlu)</button>
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Önceki Yıllık Hurda Maliyeti (TL)</span>
+            <span class="calc-value-pill" id="lblOldScrap">360.000 TL</span>
+          </div>
+          <input type="range" id="inpOldScrap" min="100000" max="600000" step="10000" value="360000" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Sonraki Yıllık Hurda Maliyeti (TL)</span>
+            <span class="calc-value-pill" id="lblNewScrap">120.000 TL</span>
+          </div>
+          <input type="range" id="inpNewScrap" min="0" max="400000" step="10000" value="120000" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Program Maliyeti (Talimat + Usta Zamanı)</span>
+            <span class="calc-value-pill" id="lblProgCost">80.000 TL</span>
+          </div>
+          <input type="range" id="inpProgCost" min="20000" max="250000" step="5000" value="80000" />
+        </div>
+
+        <div class="calc-control">
+          <div class="calc-control-header">
+            <span>Etki İzolasyon Oranı (Eğitime Atfedilen %)</span>
+            <span class="calc-value-pill" id="lblIsoPct">%100</span>
+          </div>
+          <input type="range" id="inpIsoPct" min="25" max="100" step="5" value="100" />
+        </div>
+
+        <div class="callout" style="margin-bottom: 10px;">
+          <div style="font-size:0.86rem; display:flex; justify-content:space-between;">
+            <span><strong>Eğitime Atfedilen Parasal Fayda:</strong></span>
+            <span id="resGrossSaved" style="font-weight:800; color:var(--brand-primary);">240.000 TL</span>
+          </div>
+        </div>
+
+        <div class="roi-results-grid">
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resNetBenefit" style="color:var(--accent-emerald);">160.000 TL</span>
+            <span class="roi-metric-lbl">Net Fayda (Fayda - Maliyet)</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resRoiPct" style="color:var(--accent-emerald);">%200</span>
+            <span class="roi-metric-lbl">ROI (%) Yatırım Getirisi</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resBcrRatio" style="color:var(--accent-blue);">3,00</span>
+            <span class="roi-metric-lbl">Fayda / Maliyet (BCR)</span>
+          </div>
+          <div class="roi-metric-card">
+            <span class="roi-metric-val" id="resPaybackMo" style="color:var(--accent-purple);">4,0 Ay</span>
+            <span class="roi-metric-lbl">Geri Ödeme Süresi</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: KENDİNİ SINA & CEVAP ANAHTARI (QUIZ & APPLICATION QUESTIONS)
+         ====================================================================== -->
+    <section id="tab-quiz" class="view-panel">
+
+      <!-- True / False Quiz -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">✅</div>
+          <h2 class="section-title">Kendini Sına – Doğru mu, Yanlış mı?</h2>
+        </div>
+        <div class="callout" style="display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>Puanınız:</strong> <span id="quizScoreText">0 / 4 Doğru</span></span>
+          <button type="button" class="preset-btn" id="resetQuizBtn">Sıfırla</button>
+        </div>
+
+        <div id="quizQuestionsContainer"></div>
+      </div>
+
+      <!-- 5 Application Questions with Instructor Answer Key -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-num">📝</div>
+          <h2 class="section-title">Tartışma ve Uygulama Soruları (Cevap Anahtarlı)</h2>
+        </div>
+        <p style="font-size:0.9rem;">Önce kendiniz yanıtlamayı deneyin, ardından <strong>“Örnek Yanıt Rehberini Gör”</strong> butonuna dokunarak dokümandaki değerlendirme ölçütlerini ve çözümleri inceleyin:</p>
+
+        <div id="applicationQuestionsContainer"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Alt Gezinme Çubuğu">
+    <button type="button" class="bottom-nav-btn active" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Ders & Vaka</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="3"></rect><line x1="6" y1="9" x2="18" y2="9"></line><line x1="6" y1="14" x2="14" y2="14"></line></svg>
+      <span>Kavram Kartı</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      <span>TWI & Araçlar</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Kendini Sına</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       INLINE CONCEPT POPOVER MODAL / BOTTOM SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="conceptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalConceptTitle">
+    <div class="concept-modal">
+      <div class="modal-drag-pill"></div>
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Kapat">✕</button>
+      <span class="modal-cat" id="modalConceptCat">Anahtar Kavram</span>
+      <h3 class="modal-title" id="modalConceptTitle">Kavram Başlığı</h3>
+      <p class="modal-body" id="modalConceptDef">Kavram açıklaması burada görünür.</p>
+      <div class="modal-example" id="modalConceptExample"><strong>Örnek:</strong> ...</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. KEY CONCEPTS & 3D FLASHCARDS DATA (12 CORE CONCEPTS)
+         ---------------------------------------------------------------------- */
+      const CONCEPTS_DATA = [
+        {
+          id: "ojt",
+          term: "İşbaşı Eğitimi (OJT)",
+          category: "Temel Kavram",
+          definition: "Çalışanın bir görevi öğrenmesinin gerçek iş ortamında, iş yaparken ve genellikle deneyimli bir çalışanın (usta, yönetici, kıdemli iş arkadaşı) rehberliğinde gerçekleştiği eğitim yaklaşımıdır.",
+          example: "Egemen Makine'de yeni mezun Burak'ın CNC tezgâhı başında Hasan Usta rehberliğinde sıfır noktası almayı öğrenmesi."
+        },
+        {
+          id: "structured_ojt",
+          term: "Yapılandırılmış İşbaşı Eğitimi",
+          category: "Planlı Eğitim",
+          definition: "Hedefleri, sırası, standart iş talimatları, hazırlanmış eğitmeni ve yetkinlik takibi önceden planlanmış işbaşı eğitimidir (Jacobs, 2003).",
+          example: "'Yanıma otur izle' yerine yazılı iş talimatı, kontrol listesi ve TWI 4 adımıyla verilen tutarlı eğitim."
+        },
+        {
+          id: "tacit_knowledge",
+          term: "Örtük (Tacit) Bilgi",
+          category: "Bilgi Yönetimi",
+          definition: "Deneyimle edinilen, sezgisel olan ve kelimelere dökülmesi zor bilgidir (Polanyi: 'Bireyler söyleyebileceklerinden fazlasını bilirler').",
+          example: "Hasan Usta'nın makine arızasını sesinden anlaması veya sıfır noktasını 'elimin hissiyle alıyorum' demesi."
+        },
+        {
+          id: "explicit_knowledge",
+          term: "Açık (Explicit) Bilgi",
+          category: "Bilgi Yönetimi",
+          definition: "Kolayca yazılabilen, sözle anlatılabilen, kılavuzlara ve talimatlara dökülüp belgelenebilen nesnel bilgidir (Nonaka & Takeuchi).",
+          example: "'Parça ölçüsü 45 mm, tork değeri 30 Nm' gibi yazılı teknik şartnameler ve iş talimatları."
+        },
+        {
+          id: "model_70_20_10",
+          term: "70-20-10 Yaklaşımı",
+          category: "Öğrenme Modeli",
+          definition: "Öğrenmenin kabaca %70'inin iş deneyiminden, %20'sinin başkalarıyla etkileşimden (geri bildirim, mentorluk) ve %10'unun resmi sınıf eğitimlerinden geldiğini gösteren yaklaşımdır.",
+          example: "Öğrenmenin %70'i iş içinde gerçekleştiği için işbaşı eğitimini şansa bırakmayıp planlamak gerekir."
+        },
+        {
+          id: "twi",
+          term: "TWI / Dört Adımlı Yöntem",
+          category: "Öğretim Yöntemi",
+          definition: "Training Within Industry kapsamında geliştirilen; (1) Hazırla, (2) Göster ve Anlat, (3) Yaptır, (4) Takip Et adımlarından oluşan iş öğretim yöntemidir.",
+          example: "İlkesi: 'Öğrenen öğrenmediyse, öğreten öğretmemiştir.' Burak'a görevi sesli anlattırarak yaptırmak bu yöntemin kalbidir."
+        },
+        {
+          id: "ana_nokta_neden",
+          term: "Ana Nokta ve Neden",
+          category: "TWI Adım 2",
+          definition: "Bir iş adımında hatayı önlemek için neye dikkat edilmesi gerektiği (ana nokta) ve bunun neden önemli olduğunun (neden) açıklanmasıdır.",
+          example: "Kahveyi eşit sıkıştırmak (ana nokta); çünkü suyun kahveden eşit geçmesi ve acılaşmaması için (neden)."
+        },
+        {
+          id: "uzmanlik_laneti",
+          term: "Uzmanlık Laneti (Curse of Knowledge)",
+          category: "Usta Eğitmen",
+          definition: "Bir işi uzun süre yapan uzmanın adımları otomatikleştirmesi sonucu yeni başlayanın neyi bilmediğini unutması ve kritik detayları 'herkes bilir' diye atlamasıdır.",
+          example: "25 yıllık usta Hasan'ın sıfır noktası alırken yaptığı ara kontrol adımlarını Burak'a söylemeyi atlaması."
+        },
+        {
+          id: "bilincsiz_yetkinlik",
+          term: "Bilinçsiz Yetkinlik",
+          category: "Yetkinlik Basamakları",
+          definition: "Noel Burch'un yetkinlik basamaklarının son aşamasıdır; kişinin işi o kadar ustalıkla ve otomatik yapması ki nasıl yaptığının farkında olmamasıdır.",
+          example: "Burak 'Neden böyle yapıyorsunuz?' diye sorduğunda Hasan Usta'nın 'Elim alıştı, zamanla anlarsın' demesi."
+        },
+        {
+          id: "yetkinlik_matrisi",
+          term: "Yetkinlik Matrisi",
+          category: "Takip ve Onay",
+          definition: "Çalışanların her bir görevdeki yeterlilik düzeyini (0'dan 4'e kadar) görünür kılan, eğitim ihtiyacını ve tek kişiye bağımlılık riskini gösteren tablodur.",
+          example: "Sıfır noktası alma görevinde yalnızca Hasan'ın Seviye 4 olması, emeklilik öncesi bilgi kaybı riskini gösterir."
+        },
+        {
+          id: "train_the_trainer",
+          term: "Eğitmen Eğitimi (Train-the-Trainer)",
+          category: "Usta Hazırlığı",
+          definition: "Deneyimli ustaların ve iç eğitmenlerin Dört Adımlı Yöntem, açık soru sorma ve geri bildirim verme gibi öğretme becerilerinin geliştirilmesidir.",
+          example: "Hasan Usta ve iki ustanın yarım günlük 'nasıl öğretilir?' eğitimi alarak iyi birer öğreticiye dönüşmesi."
+        },
+        {
+          id: "job_shadowing",
+          term: "İş Gölgeleme (Job Shadowing)",
+          category: "OJT Yöntemi",
+          definition: "Yeni veya gelişimdeki çalışanın, deneyimli bir çalışanın yanında gün boyu bulunarak görevleri ve karar süreçlerini yakından gözlemlediği yöntemdir.",
+          example: "Yeni mezun bir mühendis adayının kıdemli üretim müdürünü bir gün boyunca toplantı ve sahada takip etmesi."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. TWI 4-STEP SCENARIOS DATA
+         ---------------------------------------------------------------------- */
+      const TWI_SCENARIOS = {
+        cnc: {
+          title: "Egemen Makine: CNC Sıfır Noktası Alma",
+          steps: {
+            1: {
+              name: "Adım 1: Hazırla",
+              general: "Çalışanı rahatlatın; işin ne olduğunu ve neden kritik olduğunu anlatın; mevcut bilgisini yoklayın ve görüş açısı en iyi olan yerde durmasını sağlayın.",
+              practice: "Hasan Usta, Burak'a: 'Bu sıfır noktası adımı yanlış olursa 40.000 TL'lik özel alaşım parça hurdaya gidiyor, o yüzden çok kritik' der ve okulda CNC tezgâhında ne kadar pratik yaptığını sorar."
+            },
+            2: {
+              name: "Adım 2: Göster ve Anlat (Ana Nokta + Neden)",
+              general: "İşi normal hızda değil, adım adım ve yavaşça gösterin. Her adımda ANA NOKTAYI (neye dikkat edilmeli?) ve NEDENİNİ açıklayın. Aşırı bilgi yüklemeyin.",
+              practice: "Hasan Usta yazılı iş talimatını kullanarak yavaşça gösterir: 'Önce probu şu yüzeye değdirip iki kez ölçüyorum (Ana Nokta), çünkü talaş kalıntısı varsa sıfır noktası kayar ve parça ölçüsü bozulur (Neden).'"
+            },
+            3: {
+              name: "Adım 3: Yaptır (Sesli Anlattırma)",
+              general: "Çalışanın işi bizzat yapmasını sağlayın. Hataları anında ve nazikçe düzeltin. İkinci turda çalışandan işi yaparken adımları ve nedenlerini SESLİ anlatmasını isteyin.",
+              practice: "Burak sıfır noktasını Hasan Usta'nın gözetiminde defalarca alır. Yaparken 'Şimdi iki kez ölçüyorum çünkü...' diyerek nedenini sesli söyler; tereddüt ettiği yerde Hasan anında nazikçe düzeltir."
+            },
+            4: {
+              name: "Adım 4: Takip Et",
+              general: "Çalışanı kontrollü biçimde kendi başına bırakın; takıldığında kime soracağını belirtin; sık kontrol edin ve yetkinlik arttıkça kontrolü kademeli azaltın.",
+              practice: "İlk parçayı Burak işler, Hasan ilk ölçümü mutlaka kontrol eder. İlk hafta günde birkaç kez uğrar; Burak hatasız ve standart sürede yaptığında Yetkinlik Matrisinde Seviye 3 (Bağımsız) onayı verir."
+            }
+          }
+        },
+        coffee: {
+          title: "Kafe Barista: Cappuccino Hazırlama (Soru 2 Örneği)",
+          steps: {
+            1: {
+              name: "Adım 1: Hazırla",
+              general: "Yeni baristayı rahatlatın; müşteri memnuniyeti ve sipariş hızının önemini vurgulayın; daha önce espresso makinesi kullanıp kullanmadığını sorun.",
+              practice: "Eğitmen: 'Cappuccino kafemizin en çok tercih edilen içeceği. Doğru köpük ve sıcaklık müşteri sadakati için çok önemli. Daha önce evde veya işte kahve makinesi kullandın mı?'"
+            },
+            2: {
+              name: "Adım 2: Göster ve Anlat (Ana Nokta + Neden)",
+              general: "Öğütme, sıkıştırma (tamp), espresso çekimi ve süt köpürtme adımlarını ana noktaları ve nedenleriyle yavaşça gösterin.",
+              practice: "(a) Öğütme inceliği (Ana nokta) → Çok ince acı, çok kalın sulu olur (Neden). (b) Eşit bastırma → Suyun kahveden eşit geçmesi için. (c) Süt sıcaklığı (~60-65°C) → Fazla ısınırsa süt yanar ve tadı bozulur."
+            },
+            3: {
+              name: "Adım 3: Yaptır (Sesli Anlattırma)",
+              general: "Yeni barista içeceği bizzat hazırlar, her adımı ve nedenini sesli anlatır; usta hataları (ör. sütü fazla ısıtma) anında düzeltir.",
+              practice: "Barista adayı portafiltreyi sıkıştırırken 'Eşit bastırıyorum çünkü su tek yerden akmasın' der. Süt sürahisi fazla ısınınca eğitmen hemen müdahale edip doğru sıcaklığı hissettirir ve tekrar yaptırır."
+            },
+            4: {
+              name: "Adım 4: Takip Et",
+              general: "İlk birkaç gün servis öncesi içecekleri kontrol edin; yoğun saatlerde kime danışacağını söyleyin; kontrolü azaltarak bağımsız onayı verin.",
+              practice: "İlk 2 gün hazırlanan cappuccinoların köpük kıvamı kontrol edilir; baristaya soru sorması için teşvik verilir; standart yakalanınca yetkinlik listesinde Seviye 3 onayı işaretlenir."
+            }
+          }
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. COMPETENCY MATRIX (0-4) DATA
+         ---------------------------------------------------------------------- */
+      const MATRIX_LEVELS_DATA = {
+        0: {
+          title: "Seviye 0 – Henüz Eğitim Almadı",
+          meaning: "Çalışana bu görev henüz tanıtılmamıştır ve makinede/işte uygulama yapmamıştır.",
+          cncExample: "Burak'ın işe başladığı ilk sabah: CNC tezgâhında sıfır noktası alma görevi henüz gösterilmemiştir.",
+          riskNote: "⚠️ Bu seviyedeki bir çalışanın tezgâhı tek başına çalıştırmasına kesinlikle izin verilmemelidir."
+        },
+        1: {
+          title: "Seviye 1 – İzledi, Adımları Anlatabilir",
+          meaning: "Çalışan görevi ustadan izlemiş, iş talimatını okumuş ve adımları nedenleriyle birlikte sözlü olarak anlatabilmektedir.",
+          cncExample: "Burak sıfır noktası alma adımlarını ve neden iki kez ölçüm yapıldığını doğru sayabiliyor, ancak henüz el becerisi kazanmamıştır.",
+          riskNote: "ℹ️ TWI Yönteminde Adım 2 tamamlanmıştır; sıra Adım 3 (Gözetimli Yaptırma) aşamasındadır."
+        },
+        2: {
+          title: "Seviye 2 – Gözetim Altında Yapabilir",
+          meaning: "Çalışan görevi usta gözetiminde doğru yapabilmektedir; ancak hız, karar verme veya ara kontrollerde zaman zaman hatırlatma gerekir.",
+          cncExample: "Burak, Hasan Usta yanındayken sıfır noktasını doğru alıyor; ancak farklı bir metal alaşım geldiğinde ustaya danışma ihtiyacı duyuyor.",
+          riskNote: "🔍 TWI Adım 3–4 geçiş aşaması. Usta yan makineye giderse hata/hurda riski devam eder."
+        },
+        3: {
+          title: "Seviye 3 – Bağımsız Yapabilir (Hedef Yetkinlik)",
+          meaning: "Çalışan görevi tek başına, hatasız, iş güvenliği kurallarına uygun ve standart sürede yapabilmektedir.",
+          cncExample: "Burak, hiç yardım almadan tüm partilerin sıfır noktasını standart sürede ve sıfır hurda ile alıyor.",
+          riskNote: "✅ Operasyonel yetkinlik onayı verilmiştir. Kurumsal hedef her kritik görevde birden fazla Seviye 3 çalışan bulundurmaktır."
+        },
+        4: {
+          title: "Seviye 4 – Başkasına Öğretebilir (Usta Eğitici)",
+          meaning: "Çalışan işi ustalıkla yapmanın yanı sıra Eğitmen Eğitimi almış olup yeni gelenlere TWI 4 Adımlı Yöntem ile doğru biçimde öğretebilmektedir.",
+          cncExample: "Hasan Usta'nın örtük bilgisini yazılı talimata döktükten ve eğitmen eğitimi aldıktan sonra yeni operatörleri yetiştirmesi.",
+          riskNote: "🛡️ Bilgi Kaybı Kalkanı: Bir görevde yalnızca 1 kişi Seviye 4 ise ve diğerleri Seviye 1-2'de kalmışsa şirket kritik bilgi kaybı riski altındadır."
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         4. QUIZ & APPLICATION QUESTIONS DATA
+         ---------------------------------------------------------------------- */
+      const TF_QUIZ_DATA = [
+        {
+          q: "1. Deneyimli bir çalışan otomatik olarak iyi bir işbaşı eğitmenidir.",
+          answer: false,
+          explanation: "Yanlış! Uzmanlık laneti ('bunu herkes bilir' yanılgısı) ve bilinçsiz yetkinlik ('elim alıştı') nedeniyle iş yetkinliği ile öğretme becerisi birbirinden farklıdır; eğitmen eğitimi gerekir."
+        },
+        {
+          q: "2. İşbaşı eğitimi yalnızca “izleyerek öğrenme”dir.",
+          answer: false,
+          explanation: "Yanlış! Etkili işbaşı eğitiminde yalnızca izlemek yetmez; adım adım açıklama, gözetim altında yaptırma, anında geri bildirim ve düzenli takip esastır."
+        },
+        {
+          q: "3. Dört Adımlı Yöntemin “yaptır” adımında çalışan, işi yaparken adımları ve nedenlerini de anlatır.",
+          answer: true,
+          explanation: "Doğru! Çalışanın adımları ezberleyip ezberlemediğini ve neden öyle yaptığını gerçekten kavrayıp kavramadığını görmek için sesli anlattırma yapılır."
+        },
+        {
+          q: "4. İşbaşı eğitiminde transfer kolaydır çünkü öğrenme gerçek iş ortamında gerçekleşir.",
+          answer: true,
+          explanation: "Doğru! Öğrenilen beceri, uygulandığı gerçek araç-gereç ve iş ortamında öğrenildiği için 'sınıfta öğrendim ama işte yapamadım' sorunu en aza iner."
+        }
+      ];
+
+      const APPLICATION_QUESTIONS_DATA = [
+        {
+          title: "Soru 1: Hasan’ın Burak’a yaklaşımında Dört Adımlı Yöntemin hangi adımları eksikti? Her adım için Hasan’ın ne yapması gerektiğini yazın.",
+          guide: `
+            <p><strong>Değerlendirme Ölçütü:</strong> Dört adımın her biri için hikâyeden somut bir eksiklik gösterilmesi ve uygun öneri yapılması.</p>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>1. Hazırla:</strong> Hasan doğrudan işe girdi; işin önemini ve riskini anlatmadı. <em>Yapması gereken:</em> Sıfır noktasının neden kritik olduğunu (40 bin TL hurda riski) anlatmak, Burak'ın okulda ne öğrendiğini sormak.</li>
+              <li><strong>2. Göster ve anlat:</strong> Hızlı yaptı, kısa cümlelerle konuştu; "neden" demedi; tarif edemedi. <em>Yapması gereken:</em> Yavaş yapmak, her adımın ana noktasını ve nedenini anlatmak; örtük bilgiyi yazılı hale getirmek.</li>
+              <li><strong>3. Yaptır:</strong> Burak'a hiç yaptırmadı. <em>Yapması gereken:</em> Burak'ın işi gözetim altında yapmasını sağlamak, yaparken sesli anlattırmak ve hataları hemen düzeltmek.</li>
+              <li><strong>4. Takip et:</strong> Burak'ı yalnız bırakıp yan makineye gitti. <em>Yapması gereken:</em> İlk parçayı kontrol etmek, sık takip etmek, soru sorulabilecek kişi olmak ve kontrolü kademeli azaltmak.</li>
+            </ul>
+          `
+        },
+        {
+          title: "Soru 2: Bir kafede “cappuccino hazırlama” görevi için dört adımlı bir işbaşı eğitim planı hazırlayın (ana noktalar ve nedenleriyle).",
+          guide: `
+            <p><strong>Değerlendirme Ölçütü:</strong> Her adımda net eylemler ve özellikle “ana nokta + neden” bilgisinin yer alması.</p>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>1. Hazırla:</strong> Yeni baristayı rahatlatın; sipariş bekleme süresinin ve kalitenin neden önemli olduğunu anlatın; kahve makinesi deneyimini sorun.</li>
+              <li><strong>2. Göster ve anlat:</strong> (a) Kahve öğütme → <em>Ana nokta:</em> öğütme inceliği, <em>Neden:</em> çok ince acı, çok kalın sulu olur. (b) Portafiltre sıkıştırma → <em>Ana nokta:</em> eşit bastırma, <em>Neden:</em> suyun eşit geçmesi. (c) Espresso çekimi → <em>Ana nokta:</em> süre ve krema rengi, <em>Neden:</em> doğru ekstraksiyon. (d) Süt köpürtme → <em>Ana nokta:</em> sıcaklık (~60-65°C) ve mikro köpük kıvamı, <em>Neden:</em> tat ve doku.</li>
+              <li><strong>3. Yaptır:</strong> Yeni barista cappuccino hazırlar, her adımı ve nedenini sesli anlatır. Usta hataları anında düzeltir (ör. süt çok sıcak). Birkaç kez tekrarlanır.</li>
+              <li><strong>4. Takip et:</strong> İlk birkaç gün müşterilere servis edilen içecekleri kontrol edin; soru sorabileceği kişiyi belirtin; kontrolü kademeli azaltıp yetkinlik onayı verin.</li>
+            </ul>
+          `
+        },
+        {
+          title: "Soru 3: Şu durumlarda işbaşı mı, işbaşı dışı mı, yoksa karma bir eğitim mi önerirsiniz? (a) Yeni muhasebe programı, (b) Forklift kullanımı, (c) Genel iş sağlığı ve güvenliği, (d) Zor müşteriyle iletişim.",
+          guide: `
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>(a) Yeni muhasebe programı → İşbaşı (ağırlıklı):</strong> Kuruma özgüdür ve gerçek verilerle uygulamalı öğrenilir. Kısa bir temel menü tanıtımıyla desteklenebilir.</li>
+              <li><strong>(b) Forklift kullanımı → Karma (önce işbaşı dışı):</strong> Güvenlik ve kaza riski çok yüksektir. Önce kontrollü alanda teorik + pratik eğitim ve simülasyon, ardından gözetimli işbaşı pratiği gerekir.</li>
+              <li><strong>(c) Genel iş sağlığı ve güvenliği → İşbaşı dışı (ağırlıklı):</strong> Standart ve teorik bilgidir, çok sayıda kişiye aynı anda verilir (yasal zorunluluk). Sahada uygulamalarla pekiştirilir.</li>
+              <li><strong>(d) Zor müşteriyle iletişim → Karma:</strong> Müşteri üzerinde ilk deneme risklidir. Önce sınıfta rol oynama ve simülasyon; ardından gerçek müşterilerde gözlem ve koçluk.</li>
+            </ul>
+          `
+        },
+        {
+          title: "Soru 4: 70-20-10 yaklaşımı nedir? Bu yaklaşımın işbaşı eğitimi için ne anlama geldiğini ve hangi açılardan eleştirilebileceğini tartışın.",
+          guide: `
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Ne diyor?</strong> Öğrenmenin kabaca %70'i iş deneyimiyle, %20'si başkalarıyla etkileşimle (geri bildirim, mentorluk, koçluk), %10'u resmi eğitimlerle gerçekleşir.</li>
+              <li><strong>İşbaşı eğitimi için anlamı:</strong> Öğrenmenin büyük kısmı iş içinde gerçekleştiği için bunu şansa bırakmak yerine planlamak (hedef, eğitmen, geri bildirim) büyük fayda sağlar.</li>
+              <li><strong>Eleştiriler:</strong> Oranların güçlü bir ampirik/bilimsel dayanağı yoktur, kesin kural gibi kullanılmamalıdır. Her görev ve bağlam için aynı oran geçerli değildir. Ayrıca iş deneyimi kendi başına öğretmez; yansıtma, geri bildirim ve destek olmadan deneyim öğrenmeye dönüşmeyebilir.</li>
+            </ul>
+          `
+        },
+        {
+          title: "Soru 5: Egemen Makine’de yeni programdan önce yeni operatör kaynaklı yıllık hurda maliyeti 360.000 TL iken sonra 120.000 TL’ye düştü. Programın yıllık maliyeti 80.000 TL’dir. ROI, BCR ve geri ödeme süresini hesaplayın. Hesabın sınırlılıklarını tartışın.",
+          guide: `
+            <ul class="styled-list">
+              <li><strong>Parasal Faydalar:</strong> 360.000 – 120.000 = <strong>240.000 TL</strong></li>
+              <li><strong>Program Maliyeti:</strong> <strong>80.000 TL</strong></li>
+              <li><strong>Net Faydalar:</strong> 240.000 – 80.000 = <strong>160.000 TL</strong></li>
+              <li><strong>ROI (%):</strong> (160.000 ÷ 80.000) × 100 = <strong>%200</strong> (Harcanan her 1 TL, maliyeti çıkardıktan sonra 2 TL net kazanç sağlamıştır).</li>
+              <li><strong>BCR:</strong> 240.000 ÷ 80.000 = <strong>3</strong></li>
+              <li><strong>Geri Ödeme Süresi:</strong> (80.000 ÷ 240.000) × 12 = <strong>4 ay</strong></li>
+            </ul>
+            <p style="margin-bottom:0;"><strong>Sınırlılıklar:</strong> (1) Hurda düşüşünün tamamı eğitime bağlanamaz (hammadde kalitesi, sipariş yapısı vb.); <em>etki izolasyonu</em> gerekir. (2) Ustanın zaman maliyeti atlanırsa ROI yapay olarak yüksek çıkar. (3) Verimliliğe ulaşma süresinin 6 aydan 3,5 aya inmesi ve Hasan'ın bilgisinin kuruma aktarılması gibi soyut/stratejik faydalar ayrıca değerlendirilmelidir.</p>
+          `
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         5. THEME & FONT SIZE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const fontIncBtn = document.getElementById("fontIncBtn");
+      const fontDecBtn = document.getElementById("fontDecBtn");
+
+      let currentTheme = localStorage.getItem("ojt_theme") || "light";
+      let currentFontSize = parseInt(localStorage.getItem("ojt_font_size") || "16", 10);
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        rootEl.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("ojt_theme", theme);
+      }
+
+      function applyFontSize(size) {
+        currentFontSize = Math.min(20, Math.max(14, size));
+        rootEl.style.setProperty("--base-font-size", currentFontSize + "px");
+        localStorage.setItem("ojt_font_size", String(currentFontSize));
+      }
+
+      applyTheme(currentTheme);
+      applyFontSize(currentFontSize);
+
+      themeBtn.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+      fontIncBtn.addEventListener("click", () => applyFontSize(currentFontSize + 1));
+      fontDecBtn.addEventListener("click", () => applyFontSize(currentFontSize - 1));
+
+      /* ----------------------------------------------------------------------
+         6. READING PROGRESS BAR
+         ---------------------------------------------------------------------- */
+      const progressBar = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         7. TAB NAVIGATION (DESKTOP + MOBILE BOTTOM BAR)
+         ---------------------------------------------------------------------- */
+      const allTabButtons = document.querySelectorAll("[data-tab]");
+      const viewPanels = document.querySelectorAll(".view-panel");
+
+      function switchTab(tabName) {
+        allTabButtons.forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        viewPanels.forEach(panel => {
+          panel.classList.toggle("active", panel.id === "tab-" + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      allTabButtons.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      /* ----------------------------------------------------------------------
+         8. STORY REFLECTION TOGGLE & INLINE CONCEPT MODAL
+         ---------------------------------------------------------------------- */
+      const toggleStoryAnswersBtn = document.getElementById("toggleStoryAnswersBtn");
+      const storyAnswersBox = document.getElementById("storyAnswersBox");
+      toggleStoryAnswersBtn.addEventListener("click", () => {
+        storyAnswersBox.style.display = storyAnswersBox.style.display === "none" ? "block" : "none";
+      });
+
+      const modalBackdrop = document.getElementById("conceptModalBackdrop");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalConceptCat = document.getElementById("modalConceptCat");
+      const modalConceptTitle = document.getElementById("modalConceptTitle");
+      const modalConceptDef = document.getElementById("modalConceptDef");
+      const modalConceptExample = document.getElementById("modalConceptExample");
+
+      function openConceptModal(conceptId) {
+        const found = CONCEPTS_DATA.find(c => c.id === conceptId);
+        if (!found) return;
+        modalConceptCat.textContent = found.category;
+        modalConceptTitle.textContent = found.term;
+        modalConceptDef.textContent = found.definition;
+        modalConceptExample.innerHTML = "<strong>Örnek:</strong> " + found.example;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeConceptModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.querySelectorAll(".concept-term").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openConceptModal(el.getAttribute("data-concept"));
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeConceptModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeConceptModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeConceptModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. 3D FLASHCARDS & SEARCHABLE GLOSSARY
+         ---------------------------------------------------------------------- */
+      let knownSet = new Set(JSON.parse(localStorage.getItem("ojt_known_cards") || "[]"));
+      let activeFilter = "all";
+      let deck = [...CONCEPTS_DATA];
+      let cardIndex = 0;
+
+      const flashcardScene = document.getElementById("flashcardScene");
+      const fcCounter = document.getElementById("fcCounter");
+      const fcMasteredCount = document.getElementById("fcMasteredCount");
+      const fcCatFront = document.getElementById("fcCatFront");
+      const fcTermFront = document.getElementById("fcTermFront");
+      const fcCatBack = document.getElementById("fcCatBack");
+      const fcDefBack = document.getElementById("fcDefBack");
+      const fcExBack = document.getElementById("fcExBack");
+
+      function rebuildDeck() {
+        if (activeFilter === "known") {
+          deck = CONCEPTS_DATA.filter(c => knownSet.has(c.id));
+        } else if (activeFilter === "review") {
+          deck = CONCEPTS_DATA.filter(c => !knownSet.has(c.id));
+        } else {
+          deck = [...CONCEPTS_DATA];
+        }
+        if (deck.length === 0) deck = [...CONCEPTS_DATA];
+        cardIndex = 0;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const card = deck[cardIndex];
+        flashcardScene.classList.remove("flipped");
+        fcCounter.textContent = `Kart ${cardIndex + 1} / ${deck.length}`;
+        fcMasteredCount.textContent = `Öğrenilen: ${knownSet.size} / ${CONCEPTS_DATA.length}`;
+        fcCatFront.textContent = card.category + (knownSet.has(card.id) ? " • ✅" : "");
+        fcTermFront.textContent = card.term;
+        fcCatBack.textContent = card.term;
+        fcDefBack.textContent = card.definition;
+        fcExBack.innerHTML = "<strong>Örnek:</strong> " + card.example;
+      }
+
+      flashcardScene.addEventListener("click", () => flashcardScene.classList.toggle("flipped"));
+
+      document.querySelectorAll("[data-deck-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-deck-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-deck-filter");
+          rebuildDeck();
+        });
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        cardIndex = 0;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcKnownBtn").addEventListener("click", () => {
+        knownSet.add(deck[cardIndex].id);
+        localStorage.setItem("ojt_known_cards", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcReviewBtn").addEventListener("click", () => {
+        knownSet.delete(deck[cardIndex].id);
+        localStorage.setItem("ojt_known_cards", JSON.stringify([...knownSet]));
+        cardIndex = (cardIndex + 1) % deck.length;
+        renderFlashcard();
+      });
+
+      renderFlashcard();
+
+      // Mode Switch (3D Cards vs Searchable Glossary)
+      const btnModeCards = document.getElementById("btnModeCards");
+      const btnModeGlossary = document.getElementById("btnModeGlossary");
+      const flashcardsContainer = document.getElementById("flashcardsContainer");
+      const glossaryContainer = document.getElementById("glossaryContainer");
+      const glossaryList = document.getElementById("glossaryList");
+      const glossarySearch = document.getElementById("glossarySearch");
+
+      function renderGlossary(filter = "") {
+        const q = filter.trim().toLocaleLowerCase("tr-TR");
+        const filtered = CONCEPTS_DATA.filter(item =>
+          item.term.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.definition.toLocaleLowerCase("tr-TR").includes(q) ||
+          item.category.toLocaleLowerCase("tr-TR").includes(q)
+        );
+        glossaryList.innerHTML = filtered.map(item => `
+          <div class="glossary-item">
+            <div class="glossary-item-head">
+              <span class="glossary-item-title">${item.term}</span>
+              <span class="glossary-badge">${item.category}</span>
+            </div>
+            <p style="font-size:0.9rem; margin-bottom:6px;">${item.definition}</p>
+            <div style="font-size:0.82rem; color:var(--text-muted);"><strong>Örnek:</strong> ${item.example}</div>
+          </div>
+        `).join("") || `<p style="text-align:center; color:var(--text-muted); padding:20px;">Eşleşen kavram bulunamadı.</p>`;
+      }
+
+      btnModeCards.addEventListener("click", () => {
+        btnModeCards.classList.add("active");
+        btnModeGlossary.classList.remove("active");
+        flashcardsContainer.style.display = "block";
+        glossaryContainer.style.display = "none";
+      });
+
+      btnModeGlossary.addEventListener("click", () => {
+        btnModeGlossary.classList.add("active");
+        btnModeCards.classList.remove("active");
+        flashcardsContainer.style.display = "none";
+        glossaryContainer.style.display = "block";
+        renderGlossary(glossarySearch.value);
+      });
+
+      glossarySearch.addEventListener("input", () => renderGlossary(glossarySearch.value));
+
+      /* ----------------------------------------------------------------------
+         10. TWI 4-STEP SIMULATOR & COMPETENCY MATRIX EXPLORER
+         ---------------------------------------------------------------------- */
+      let currentTwiScenario = "cnc";
+      let currentTwiStep = 1;
+      const twiDetailBox = document.getElementById("twiDetailBox");
+
+      function renderTwiStep() {
+        const sc = TWI_SCENARIOS[currentTwiScenario];
+        const st = sc.steps[currentTwiStep];
+        twiDetailBox.innerHTML = `
+          <div style="font-size:0.78rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; margin-bottom:4px;">${sc.title}</div>
+          <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:10px;">${st.name}</h3>
+          <p style="font-size:0.92rem; margin-bottom:10px;"><strong>Genel Kural:</strong> ${st.general}</p>
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:11px 13px; font-size:0.9rem;">
+            <strong style="color:var(--brand-primary);">Uygulama Örneği:</strong> ${st.practice}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll("[data-twi-scenario]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-twi-scenario]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTwiScenario = btn.getAttribute("data-twi-scenario");
+          renderTwiStep();
+        });
+      });
+
+      document.querySelectorAll("[data-twi-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-twi-step]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTwiStep = parseInt(btn.getAttribute("data-twi-step"), 10);
+          renderTwiStep();
+        });
+      });
+      renderTwiStep();
+
+      // Competency Matrix 0-4
+      const matrixDetailBox = document.getElementById("matrixDetailBox");
+      function renderMatrixLevel(lvl) {
+        const m = MATRIX_LEVELS_DATA[lvl];
+        matrixDetailBox.innerHTML = `
+          <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:8px;">${m.title}</h3>
+          <p style="font-size:0.92rem; margin-bottom:8px;"><strong>Anlamı:</strong> ${m.meaning}</p>
+          <p style="font-size:0.9rem; margin-bottom:10px;"><strong>CNC Operatörü Örneği:</strong> ${m.cncExample}</p>
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:10px 12px; font-size:0.86rem; font-weight:600;">
+            ${m.riskNote}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll("[data-mlvl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-mlvl]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderMatrixLevel(parseInt(btn.getAttribute("data-mlvl"), 10));
+        });
+      });
+      renderMatrixLevel(0);
+
+      /* ----------------------------------------------------------------------
+         11. EGEMEN MAKİNE ROI & BCR CALCULATOR
+         ---------------------------------------------------------------------- */
+      const inpOldScrap = document.getElementById("inpOldScrap");
+      const inpNewScrap = document.getElementById("inpNewScrap");
+      const inpProgCost = document.getElementById("inpProgCost");
+      const inpIsoPct = document.getElementById("inpIsoPct");
+
+      const lblOldScrap = document.getElementById("lblOldScrap");
+      const lblNewScrap = document.getElementById("lblNewScrap");
+      const lblProgCost = document.getElementById("lblProgCost");
+      const lblIsoPct = document.getElementById("lblIsoPct");
+
+      const resGrossSaved = document.getElementById("resGrossSaved");
+      const resNetBenefit = document.getElementById("resNetBenefit");
+      const resRoiPct = document.getElementById("resRoiPct");
+      const resBcrRatio = document.getElementById("resBcrRatio");
+      const resPaybackMo = document.getElementById("resPaybackMo");
+
+      function fmtTL(v) {
+        return Math.round(v).toLocaleString("tr-TR") + " TL";
+      }
+
+      function updateEgemenROI() {
+        const oldScrap = parseFloat(inpOldScrap.value);
+        const newScrap = parseFloat(inpNewScrap.value);
+        const cost = parseFloat(inpProgCost.value);
+        const iso = parseFloat(inpIsoPct.value) / 100;
+
+        lblOldScrap.textContent = fmtTL(oldScrap);
+        lblNewScrap.textContent = fmtTL(newScrap);
+        lblProgCost.textContent = fmtTL(cost);
+        lblIsoPct.textContent = "%" + Math.round(iso * 100);
+
+        const rawSaved = Math.max(0, oldScrap - newScrap);
+        const attrBenefit = rawSaved * iso;
+        const net = attrBenefit - cost;
+        const roi = cost > 0 ? (net / cost) * 100 : 0;
+        const bcr = cost > 0 ? attrBenefit / cost : 0;
+        const payback = attrBenefit > 0 ? (cost / attrBenefit) * 12 : 0;
+
+        resGrossSaved.textContent = fmtTL(attrBenefit);
+        resNetBenefit.textContent = fmtTL(net);
+        resNetBenefit.style.color = net >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+
+        resRoiPct.textContent = "%" + roi.toFixed(0);
+        resRoiPct.style.color = roi >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+
+        resBcrRatio.textContent = bcr.toFixed(2).replace(".", ",");
+        resPaybackMo.textContent = payback > 0 ? payback.toFixed(1).replace(".", ",") + " Ay" : "—";
+      }
+
+      [inpOldScrap, inpNewScrap, inpProgCost, inpIsoPct].forEach(el => {
+        el.addEventListener("input", updateEgemenROI);
+      });
+
+      document.querySelectorAll("[data-roi-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-roi-preset]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.getAttribute("data-roi-preset");
+          if (p === "egemen") {
+            inpOldScrap.value = 360000;
+            inpNewScrap.value = 120000;
+            inpProgCost.value = 80000;
+            inpIsoPct.value = 100;
+          } else if (p === "egemen_iso") {
+            inpOldScrap.value = 360000;
+            inpNewScrap.value = 120000;
+            inpProgCost.value = 80000;
+            inpIsoPct.value = 75;
+          }
+          updateEgemenROI();
+        });
+      });
+      updateEgemenROI();
+
+      /* ----------------------------------------------------------------------
+         12. SELF-ASSESSMENT QUIZ & APPLICATION ANSWER KEYS
+         ---------------------------------------------------------------------- */
+      const quizQuestionsContainer = document.getElementById("quizQuestionsContainer");
+      const quizScoreText = document.getElementById("quizScoreText");
+      let tfUserAnswers = {};
+
+      function updateTfScore() {
+        let score = 0;
+        TF_QUIZ_DATA.forEach((item, idx) => {
+          if (tfUserAnswers[idx] === item.answer) score++;
+        });
+        quizScoreText.textContent = `${score} / ${TF_QUIZ_DATA.length} Doğru`;
+      }
+
+      function renderTfQuiz() {
+        quizQuestionsContainer.innerHTML = TF_QUIZ_DATA.map((item, idx) => {
+          const answered = tfUserAnswers[idx] !== undefined;
+          const isCorrect = tfUserAnswers[idx] === item.answer;
+          const trueClass = answered ? (item.answer === true ? "correct" : (tfUserAnswers[idx] === true ? "wrong" : "")) : "";
+          const falseClass = answered ? (item.answer === false ? "correct" : (tfUserAnswers[idx] === false ? "wrong" : "")) : "";
+
+          return `
+            <div class="quiz-card">
+              <span class="quiz-q-num">Doğru / Yanlış</span>
+              <div class="quiz-q-text">${item.q}</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt-btn ${trueClass}" data-tf-q="${idx}" data-tf-val="true" ${answered ? "disabled" : ""}>Doğru</button>
+                <button type="button" class="quiz-opt-btn ${falseClass}" data-tf-q="${idx}" data-tf-val="false" ${answered ? "disabled" : ""}>Yanlış</button>
+              </div>
+              <div class="quiz-feedback ${answered ? "show " + (isCorrect ? "ok" : "err") : ""}">
+                ${item.explanation}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        quizQuestionsContainer.querySelectorAll("[data-tf-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-tf-q"), 10);
+            const val = btn.getAttribute("data-tf-val") === "true";
+            tfUserAnswers[idx] = val;
+            updateTfScore();
+            renderTfQuiz();
+          });
+        });
+      }
+
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        tfUserAnswers = {};
+        updateTfScore();
+        renderTfQuiz();
+      });
+
+      renderTfQuiz();
+      updateTfScore();
+
+      // Render 5 Application Questions with Toggleable Answer Keys
+      const applicationQuestionsContainer = document.getElementById("applicationQuestionsContainer");
+      applicationQuestionsContainer.innerHTML = APPLICATION_QUESTIONS_DATA.map((qItem, idx) => `
+        <div class="app-q-card">
+          <div style="font-weight:700; color:var(--text-primary); margin-bottom:10px; font-size:0.95rem;">${qItem.title}</div>
+          <button type="button" class="action-btn" data-app-toggle="${idx}">Örnek Yanıt Rehberini Gör / Gizle</button>
+          <div class="app-q-answer" id="appAnswer-${idx}">
+            ${qItem.guide}
+          </div>
+        </div>
+      `).join("");
+
+      applicationQuestionsContainer.querySelectorAll("[data-app-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-app-toggle");
+          document.getElementById("appAnswer-" + idx).classList.toggle("open");
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
+`
